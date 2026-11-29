@@ -1848,10 +1848,14 @@
        ===================================================================== -->
   <script>
     window.__appBooted = true;
+    // =========================================================================
+    // KONFIGURASI KONEKSI BACKEND GOOGLE APPS SCRIPT (GITHUB PAGES / BLOGGER)
+    // Ganti 'TEMPEL_URL_WEB_APP_GAS_ANDA_DI_SINI' dengan URL Web App (/exec) Anda
+    // =========================================================================
+    const GAS_WEBAPP_URL = 'https://script.google.com/macros/s/AKfycbxRHJ7p2L8ELxuqlzytAaq5zZS8Vah3ir_M6IozsjDpZkQ277I15Tv9itYzt9D7_1miLw/exec';
+    const HAS_VALID_WEBAPP_URL = /^https:\/\/script\.google\.com\/macros\/s\/.+\/exec/i.test(GAS_WEBAPP_URL.trim());
     const HAS_GAS_RUNTIME = (typeof google !== 'undefined' && google.script && google.script.run);
-    // Opsional: isi URL Web App GAS (/exec) jika di-host di GitHub Pages
-    const GAS_WEBAPP_URL = '';
-    const IS_PREVIEW = !HAS_GAS_RUNTIME && !GAS_WEBAPP_URL;
+    const IS_PREVIEW = !HAS_GAS_RUNTIME && !HAS_VALID_WEBAPP_URL;
 
     function localIsoDate(d) {
       d = d || new Date();
@@ -2017,7 +2021,7 @@
         setTimeout(() => handleDecodedQrCode(qrParam, 'Scan QR Code (Tautan)'), 250);
       }
 
-      if (HAS_GAS_RUNTIME || GAS_WEBAPP_URL) {
+      if (HAS_GAS_RUNTIME || HAS_VALID_WEBAPP_URL) {
         refreshAllData(true);
       }
     });
@@ -2097,8 +2101,8 @@
             .apiHandler(action, reqPayload);
         });
       }
-      if (GAS_WEBAPP_URL) {
-        return fetch(GAS_WEBAPP_URL, {
+      if (HAS_VALID_WEBAPP_URL) {
+        return fetch(GAS_WEBAPP_URL.trim(), {
           method: 'POST',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, payload: reqPayload })
@@ -2126,7 +2130,7 @@
         renderPublicActivityFeed();
         renderJadwalTab();
         if (!silent) showToast('Data berhasil disinkronkan dengan Google Sheets.', 'success');
-      } else if (HAS_GAS_RUNTIME) {
+      } else if (HAS_GAS_RUNTIME || HAS_VALID_WEBAPP_URL) {
         const banner = document.getElementById('gasConnectionBanner');
         const msgEl = document.getElementById('gasConnectionBannerMsg');
         if (banner) banner.classList.remove('hide');
@@ -2251,7 +2255,7 @@
             appState.karyawan[idx] = {
               ...appState.karyawan[idx],
               nomorUnik: payload.nomorUnik || appState.karyawan[idx].nomorUnik,
-              nama: payload.namaLengkap, // Huruf besar & kecil dipertahankan
+              nama: payload.namaLengkap,
               unit: payload.unitInstalasi,
               foto: payload.urlFotoProfil || appState.karyawan[idx].foto
             };
@@ -2261,7 +2265,7 @@
           appState.karyawan.push({
             id: 'KRY-' + String(nextNum).padStart(3, '0'),
             nomorUnik: payload.nomorUnik || ('RSA-2026-' + String(nextNum).padStart(3, '0')),
-            nama: payload.namaLengkap, // Huruf besar & kecil dipertahankan
+            nama: payload.namaLengkap,
             unit: payload.unitInstalasi,
             foto: payload.urlFotoProfil || ''
           });
@@ -3473,7 +3477,6 @@
           grad.addColorStop(0.5, '#0C4A6E');
           grad.addColorStop(1, '#020617');
         } else {
-          // Sky Blue 3D Default
           grad.addColorStop(0, '#38BDF8');
           grad.addColorStop(0.5, '#0284C7');
           grad.addColorStop(1, '#0891B2');
@@ -3952,7 +3955,7 @@
       if (res && res.status === 'success') {
         appState.isAdmin = true;
         appState.adminToken = (res.data && res.data.token) || '';
-        if (HAS_GAS_RUNTIME) {
+        if (HAS_GAS_RUNTIME || HAS_VALID_WEBAPP_URL) {
           const fullRes = await callBackend('getAdminData');
           if (fullRes && fullRes.status === 'success' && Array.isArray(fullRes.data)) {
             appState.presensiList = fullRes.data;
@@ -4237,7 +4240,7 @@
         document.getElementById('modalKarTitle').innerText = 'Edit Data Karyawan';
         document.getElementById('mkarId').value = k.id;
         document.getElementById('mkarNomorUnik').value = k.nomorUnik || k.id;
-        document.getElementById('mkarNama').value = k.nama; // Mempertahankan huruf kapital & huruf kecil
+        document.getElementById('mkarNama').value = k.nama;
         document.getElementById('mkarUnit').value = k.unit;
       } else {
         const nextNum = appState.karyawan.length + 1;
@@ -4261,7 +4264,7 @@
         mode: idVal ? 'edit' : 'add',
         oldId: idVal,
         nomorUnik: document.getElementById('mkarNomorUnik').value.trim().toUpperCase(),
-        namaLengkap: document.getElementById('mkarNama').value.trim(), // Huruf besar & kecil dipertahankan
+        namaLengkap: document.getElementById('mkarNama').value.trim(),
         unitInstalasi: document.getElementById('mkarUnit').value.trim(),
         urlFotoProfil: appState.adminModalPhotoBase64
       });
@@ -4368,7 +4371,6 @@
             const col1 = String(r[1] || '').trim();
             const col2 = String(r[2] || '').trim();
 
-            // Lewati baris header
             if (i === 0 && (
               col0.toLowerCase().includes('nomor') ||
               col0.toLowerCase().includes('nama') ||
@@ -4380,7 +4382,7 @@
             if (col1) {
               parsed.push({
                 nomorUnik: col0 ? col0.toUpperCase() : ('RSA-2026-' + String(appState.karyawan.length + parsed.length + 1).padStart(3, '0')),
-                namaLengkap: col1, // Mempertahankan huruf kapital & huruf kecil asli dari Excel
+                namaLengkap: col1,
                 unitInstalasi: col2 || 'Umum'
               });
             } else if (col0) {
@@ -4419,7 +4421,6 @@
     async function submitImportedKaryawan() {
       let items = [...parsedXlsxKaryawanRows];
 
-      // Jika user mengisi textarea manual sebagai tambahan / alternatif
       const rawText = document.getElementById('bulkKaryawanTextarea').value.trim();
       if (rawText) {
         const lines = rawText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
@@ -4609,7 +4610,6 @@
 
       const wb = XLSX.utils.book_new();
 
-      // Sheet 1: Ringkasan Per Kegiatan (16 Kegiatan)
       const summaryRows = [
         ['No', 'Kategori', 'Nama_Kegiatan', 'Nama_Sheet', 'Jadwal', 'Jam_Selesai', 'Total_Hadir', 'Tepat_Waktu', 'Melebihi_30Mnt', 'Diakui']
       ];
@@ -4624,7 +4624,6 @@
       wsSummary['!cols'] = [{ wch: 5 }, { wch: 15 }, { wch: 45 }, { wch: 24 }, { wch: 24 }, { wch: 12 }, { wch: 12 }, { wch: 12 }, { wch: 14 }, { wch: 12 }];
       XLSX.utils.book_append_sheet(wb, wsSummary, 'Ringkasan_Per_Kegiatan');
 
-      // Sheet 2: Data Filter Aktif
       const activeList = getFilteredLaporanData();
       const activeRows = [
         ['No', 'Timestamp', 'Tanggal', 'Nomor_Unik', 'Nama_Karyawan', 'Unit_Instalasi', 'Kategori', 'Nama_Kegiatan', 'Koordinator_Imam', 'Metode', 'Status_Waktu', 'Validasi']
@@ -4636,7 +4635,6 @@
       wsActive['!cols'] = [{ wch: 5 }, { wch: 20 }, { wch: 13 }, { wch: 16 }, { wch: 30 }, { wch: 24 }, { wch: 15 }, { wch: 38 }, { wch: 24 }, { wch: 20 }, { wch: 22 }, { wch: 14 }];
       XLSX.utils.book_append_sheet(wb, wsActive, 'Laporan_Terfilter');
 
-      // Sheet Per Kegiatan yang memiliki data
       appState.masterKegiatan.forEach((k) => {
         const items = appState.presensiList.filter((p) => p.idKegiatan === k.id);
         if (items.length > 0) {
