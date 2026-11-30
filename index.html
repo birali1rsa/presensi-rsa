@@ -824,46 +824,46 @@
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-600 mb-1">URL Web App Google Apps Script (/exec)</label>
             <input type="url" id="setGasWebappUrl" class="input-3d w-full px-3.5 py-2.5 font-mono text-xs font-semibold">
+      <!-- Pengaturan Jadwal Kegiatan (Spiritual & Non-Spiritual) -->
+      <div class="clay-surface p-4 sm:p-5 space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="text-sm font-extrabold text-slate-900">Pengaturan Daftar &amp; Jadwal Kegiatan</h3>
+          <span class="text-[11px] font-bold text-skyMed-700 bg-sky-100 px-2.5 py-1 rounded-full">Tambah / Ubah / Hapus Kegiatan</span>
+        </div>
+
+        <!-- Form Tambah Kegiatan Baru -->
+        <form id="formTambahKegiatanBaru" onsubmit="tambahKegiatanBaru(event)" class="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
+            <select id="newKegKategori" class="input-3d w-full px-3 py-2 text-xs font-bold text-slate-800">
+              <option value="Spiritual">Spiritual</option>
+              <option value="Non-Spiritual">Non-Spiritual</option>
+            </select>
           </div>
-        </div>
+          <div class="sm:col-span-4">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Kegiatan Baru</label>
+            <input type="text" id="newKegNama" required placeholder="Contoh: KAJIAN RUTIN PEKANAN"
+              class="input-3d w-full px-3 py-2 text-xs font-bold text-slate-800">
+          </div>
+          <div class="sm:col-span-3">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Hari / Jadwal</label>
+            <input type="text" id="newKegJadwal" required placeholder="Contoh: Setiap Rabu (12.30)"
+              class="input-3d w-full px-3 py-2 text-xs font-semibold text-slate-800">
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Selesai</label>
+            <input type="time" id="newKegJam" value="13:30" required
+              class="input-3d w-full px-2.5 py-2 text-xs font-bold text-slate-800">
+          </div>
+          <div class="sm:col-span-12 flex justify-end">
+            <button type="submit" id="btnTambahKegiatan"
+              class="btn-3d bg-gradient-to-r from-sky-400 to-skyMed-600 text-white px-4 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-plus"></i>
+              <span>Tambah Kegiatan</span>
+            </button>
+          </div>
+        </form>
 
-        <div class="flex flex-wrap items-center justify-end gap-2">
-          <button type="button" onclick="sinkronkanDatabaseGas()"
-            class="px-4 py-2.5 rounded-xl bg-sky-100 text-skyMed-800 text-xs font-extrabold hover:bg-sky-200 transition flex items-center gap-1.5">
-            <i class="fa-solid fa-database"></i>
-            <span>Sinkronkan 16 Sheet Google Sheets</span>
-          </button>
-          <button type="submit"
-            class="btn-3d bg-gradient-to-r from-sky-400 to-skyMed-600 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-            <i class="fa-solid fa-check"></i>
-            <span>Simpan Pengaturan</span>
-          </button>
-        </div>
-      </form>
-
-      <!-- Mulai Periode Baru (Pergantian Semester 6 Bulan) -->
-      <div class="clay-surface p-4 sm:p-5 border-amber-300 space-y-3">
-        <div class="flex items-center gap-2 text-amber-800">
-          <i class="fa-solid fa-box-archive text-base"></i>
-          <h3 class="text-sm font-extrabold">Pergantian Periode Semester (6 Bulan)</h3>
-        </div>
-        <p class="text-xs text-slate-600">
-          Memulai periode baru akan mencadangkan seluruh laporan aktif ke folder Arsip Google Drive, mengosongkan tabel presensi 16 kegiatan, serta mengatur ulang kuota Kajian PRM/PCM ke 0/3 tanpa menghapus data pegawai.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-2.5">
-          <input type="text" id="inputPeriodeBaru" placeholder="Contoh: APRIL 2027 - SEPTEMBER 2027"
-            class="input-3d flex-1 px-3.5 py-2.5 text-xs sm:text-sm font-bold uppercase">
-          <button type="button" onclick="konfirmasiMulaiPeriodeBaru()"
-            class="px-4 py-2.5 rounded-xl bg-amber-600 text-white text-xs font-extrabold hover:bg-amber-700 transition flex items-center justify-center gap-1.5 shrink-0">
-            <i class="fa-solid fa-rotate"></i>
-            <span>Arsipkan &amp; Mulai Periode Baru</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Pengaturan 16 Jadwal Kegiatan (8 Spiritual + 8 Non-Spiritual) -->
-      <div class="clay-surface p-4 sm:p-5 space-y-3">
-        <h3 class="text-sm font-extrabold text-slate-900">Pengaturan Jadwal 16 Kegiatan</h3>
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
@@ -873,7 +873,7 @@
                 <th class="p-2.5">Hari / Jadwal</th>
                 <th class="p-2.5">Jam Selesai</th>
                 <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-center">Simpan</th>
+                <th class="p-2.5 text-center">Aksi</th>
               </tr>
             </thead>
             <tbody id="tbodyPengaturanKegiatan" class="divide-y divide-sky-100 text-xs">
@@ -1315,6 +1315,21 @@
         return { status: 'success', data: appState.karyawan };
       }
       if (action === 'saveKegiatan') {
+        if (payload.mode === 'add') {
+          const newItem = {
+            id: (payload.kategori === 'Spiritual' ? 'KEG-SP-' : 'KEG-NS-') + Date.now(),
+            kategori: payload.kategori,
+            nama: payload.namaKegiatan,
+            sheetName: (payload.kategori === 'Spiritual' ? 'SP - ' : 'NS - ') + payload.namaKegiatan.toUpperCase(),
+            jadwal: payload.jadwalHari,
+            jamSelesai: payload.jamSelesai,
+            toleransiMenit: 30,
+            kuotaPeriode: 0,
+            statusAktif: 'Aktif'
+          };
+          appState.kegiatan.push(newItem);
+          return { status: 'success', data: appState.kegiatan };
+        }
         const idx = appState.kegiatan.findIndex(k => k.id === payload.idKegiatan);
         if (idx > -1) {
           Object.assign(appState.kegiatan[idx], {
@@ -1324,6 +1339,10 @@
             statusAktif: payload.statusAktif
           });
         }
+        return { status: 'success', data: appState.kegiatan };
+      }
+      if (action === 'deleteKegiatan') {
+        appState.kegiatan = appState.kegiatan.filter(k => k.id !== payload.idKegiatan);
         return { status: 'success', data: appState.kegiatan };
       }
       if (action === 'saveSettings') {
@@ -2646,121 +2665,87 @@
               <option value="Nonaktif" ${k.statusAktif === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
             </select>
           </td>
-          <td class="p-2.5 text-center">
-            <button type="button" onclick="simpanBarisKegiatan('${escapeHtml(k.id)}')"
-              class="px-3 py-1.5 rounded-lg bg-skyMed-600 text-white text-xs font-extrabold hover:bg-skyMed-700">
-              Simpan
+          <td class="p-2.5 text-center whitespace-nowrap space-x-1">
+            <button type="button" onclick="simpanBarisKegiatan('${escapeHtml(k.id)}')" title="Simpan Perubahan"
+              class="px-2.5 py-1.5 rounded-lg bg-skyMed-600 text-white text-xs font-extrabold hover:bg-skyMed-700">
+              <i class="fa-solid fa-floppy-disk"></i>
+            </button>
+            <button type="button" onclick="hapusBarisKegiatan('${escapeHtml(k.id)}')" title="Hapus Kegiatan"
+              class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+              <i class="fa-solid fa-trash"></i>
             </button>
           </td>
         </tr>
       `).join('');
     }
 
-    function handleUploadLogoInstansi(event) {
-      const file = event.target.files && event.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        appState.pendingLogoBase64 = e.target.result;
-        showToast('Logo siap disimpan. Tekan Simpan Pengaturan.', 'info');
-      };
-      reader.readAsDataURL(file);
-    }
-
-    async function simpanPengaturanSistem(e) {
+    async function tambahKegiatanBaru(e) {
       e.preventDefault();
-      const gasUrl = document.getElementById('setGasWebappUrl').value.trim();
-      if (gasUrl) {
-        try {
-          localStorage.setItem('rsa_gas_webapp_url', gasUrl);
-        } catch (err) {}
-      }
+      const kategori = document.getElementById('newKegKategori').value;
+      const namaKegiatan = document.getElementById('newKegNama').value.trim();
+      const jadwalHari = document.getElementById('newKegJadwal').value.trim();
+      const jamSelesai = document.getElementById('newKegJam').value.trim();
 
-      const payloadData = {
-        appNama: document.getElementById('setAppNama').value.trim(),
-        instansiNama: document.getElementById('setInstansiNama').value.trim(),
-        instansiAlamat: document.getElementById('setInstansiAlamat').value.trim(),
-        kepalaJabatan: document.getElementById('setKepalaJabatan').value.trim(),
-        kepalaNama: document.getElementById('setKepalaNama').value.trim()
-      };
+      if (!namaKegiatan) return;
 
-      const pinBaru = document.getElementById('setAdminPinBaru').value.trim();
-      if (pinBaru) payloadData.adminPin = pinBaru;
-      if (appState.pendingLogoBase64) payloadData.instansiLogo = appState.pendingLogoBase64;
-
-      const res = await callBackend('saveSettings', { data: payloadData });
-      if (res && res.status === 'success') {
-        Object.assign(appState.settings, payloadData);
-        if (pinBaru) appState.adminPinLocal = pinBaru;
-        appState.pendingLogoBase64 = null;
-        renderHeaderBranding();
-        showToast('Pengaturan aplikasi berhasil disimpan.', 'success');
-      } else {
-        showToast((res && res.message) || 'Gagal menyimpan pengaturan.', 'error');
-      }
-    }
-
-    async function simpanBarisKegiatan(idKegiatan) {
-      const keg = appState.kegiatan.find(k => k.id === idKegiatan);
-      if (!keg) return;
-
-      const namaKegiatan = document.getElementById(`kegNama_${idKegiatan}`).value.trim();
-      const jadwalHari = document.getElementById(`kegJadwal_${idKegiatan}`).value.trim();
-      const jamSelesai = document.getElementById(`kegJam_${idKegiatan}`).value.trim();
-      const statusAktif = document.getElementById(`kegStatus_${idKegiatan}`).value;
+      const btn = document.getElementById('btnTambahKegiatan');
+      btn.disabled = true;
 
       const res = await callBackend('saveKegiatan', {
-        idKegiatan,
-        kategori: keg.kategori,
+        mode: 'add',
+        kategori,
         namaKegiatan,
         jadwalHari,
         jamSelesai,
-        toleransiMenit: keg.toleransiMenit || 30,
-        kuotaPeriode: keg.kuotaPeriode || 0,
-        statusAktif
+        toleransiMenit: 30,
+        kuotaPeriode: 0,
+        statusAktif: 'Aktif'
       });
 
+      btn.disabled = false;
+
       if (res && res.status === 'success') {
-        keg.nama = namaKegiatan;
-        keg.jadwal = jadwalHari;
-        keg.jamSelesai = jamSelesai;
-        keg.statusAktif = statusAktif;
+        if (Array.isArray(res.data)) {
+          appState.kegiatan = res.data.map(k => ({
+            id: k.id || k.idKegiatan,
+            kategori: k.kategori,
+            nama: k.nama || k.namaKegiatan,
+            sheetName: k.sheetName,
+            jadwal: k.jadwal || k.jadwalHari,
+            jamSelesai: k.jamSelesai,
+            toleransiMenit: Number(k.toleransiMenit) || 30,
+            kuotaPeriode: Number(k.kuotaPeriode) || 0,
+            statusAktif: k.statusAktif || 'Aktif'
+          }));
+        }
+        document.getElementById('newKegNama').value = '';
+        document.getElementById('newKegJadwal').value = '';
+        loadFormPengaturanAdmin();
         setKategoriPresensi(appState.selectedKategori);
-        showToast('Jadwal kegiatan berhasil diperbarui.', 'success');
-      }
-    }
-
-    async function sinkronkanDatabaseGas() {
-      showToast('Menyinkronkan 16 sheet Google Sheets...', 'info');
-      const res = await callBackend('setupDatabase');
-      if (res && res.status === 'success') {
-        showToast(res.message || '16 Sheet berhasil disinkronkan!', 'success');
+        populateFilterKegiatanLaporan();
+        showToast('Kegiatan baru berhasil ditambahkan.', 'success');
       } else {
-        showToast((res && res.message) || 'Gagal menyinkronkan database.', 'error');
+        showToast((res && res.message) || 'Gagal menambahkan kegiatan.', 'error');
       }
     }
 
-    function konfirmasiMulaiPeriodeBaru() {
-      const periodeBaru = document.getElementById('inputPeriodeBaru').value.trim().toUpperCase();
-      if (!periodeBaru) {
-        showToast('Masukkan nama periode semester baru terlebih dahulu.', 'error');
-        return;
-      }
+    function hapusBarisKegiatan(idKegiatan) {
+      const keg = appState.kegiatan.find(k => k.id === idKegiatan);
+      if (!keg) return;
 
       bukaKonfirmasiKustom(
-        'Mulai Periode Semester Baru?',
-        `Seluruh data periode saat ini akan diarsipkan ke Google Drive dan tabel aktif akan dikosongkan untuk periode "${periodeBaru}".`,
+        'Hapus Kegiatan?',
+        `Hapus kegiatan "${keg.nama}" dari daftar kegiatan?`,
         async () => {
-          const res = await callBackend('startNewPeriod', { periodeBaru });
+          const res = await callBackend('deleteKegiatan', { idKegiatan });
           if (res && res.status === 'success') {
-            appState.settings.periodeAktif = periodeBaru;
-            appState.presensiList = [];
-            document.getElementById('inputPeriodeBaru').value = '';
-            renderHeaderBranding();
-            renderTabelLaporanAdmin();
-            showToast(res.message || 'Periode baru berhasil dimulai!', 'success');
+            appState.kegiatan = appState.kegiatan.filter(k => k.id !== idKegiatan);
+            loadFormPengaturanAdmin();
+            setKategoriPresensi(appState.selectedKategori);
+            populateFilterKegiatanLaporan();
+            showToast('Kegiatan berhasil dihapus.', 'success');
           } else {
-            showToast((res && res.message) || 'Gagal memulai periode baru.', 'error');
+            showToast((res && res.message) || 'Gagal menghapus kegiatan.', 'error');
           }
         }
       );
