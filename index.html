@@ -168,17 +168,13 @@
     .cr80-vertical-card {
       width: 54mm;
       height: 85.6mm;
-      border-radius: 3.5mm;
+      border-radius: 3.8mm;
       overflow: hidden;
       position: relative;
       display: flex;
       flex-direction: column;
       box-sizing: border-box;
       user-select: none;
-    }
-
-    .mirror-mode {
-      transform: scaleX(-1);
     }
 
     /* Aturan Cetak A4 Presisi */
@@ -707,8 +703,8 @@
         <div class="lg:col-span-7 clay-surface p-4 sm:p-5 space-y-4">
           <div class="flex items-center justify-between flex-wrap gap-2">
             <h3 class="text-sm font-extrabold text-slate-900">Studio Kartu Identitas Vertikal Lanyard (CR80)</h3>
-            <span id="badgeActiveCardDesign" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">
-              <i class="fa-solid fa-circle-check mr-1"></i>Desain Aktif Pegawai
+            <span class="px-2.5 py-1 rounded-full bg-sky-100 text-skyMed-800 text-[10px] font-extrabold">
+              <i class="fa-solid fa-id-card mr-1"></i>Desain Baku RSA Bojonegoro
             </span>
           </div>
 
@@ -721,74 +717,40 @@
             </div>
 
             <div>
-              <label class="block text-xs font-bold text-slate-600 mb-1">Template Desain Biru &amp; Klinis (5 Gaya)</label>
-              <select id="selectStudioTheme" onchange="appState.studioTheme = this.value; updateActiveDesignBadge(); renderStudioCardPreview();"
-                class="input-3d w-full px-3 py-2.5 text-xs font-bold text-slate-800">
-                <option value="sky-diagonal">1. Biru Langit Diagonal RSA (Utama)</option>
-                <option value="ocean-gradient">2. Biru Samudra Modern</option>
-                <option value="royal-navy">3. Biru Dongker Eksekutif</option>
-                <option value="clinical-teal">4. Biru Toska Klinis</option>
-                <option value="unit-accent">5. Biru &amp; Aksen Warna Unit</option>
-              </select>
+              <label class="block text-xs font-bold text-slate-600 mb-1">Tata Letak Cetak Kartu</label>
+              <div class="grid grid-cols-2 gap-1 p-1 rounded-xl bg-sky-100">
+                <button type="button" id="btnSide1" onclick="setStudioSides(1)"
+                  class="py-2 rounded-lg text-[11px] font-extrabold bg-white text-skyMed-800 shadow-sm">
+                  1 Sisi
+                </button>
+                <button type="button" id="btnSide2" onclick="setStudioSides(2)"
+                  class="py-2 rounded-lg text-[11px] font-extrabold text-slate-600">
+                  2 Sisi
+                </button>
+              </div>
             </div>
           </div>
 
-          <!-- Pilihan Cepat Swatch Template -->
-          <div class="grid grid-cols-5 gap-2">
-            <button type="button" onclick="pilihTemplateStudio('sky-diagonal')" title="Biru Langit Diagonal RSA"
-              class="p-2 rounded-xl border-2 border-sky-400 bg-gradient-to-br from-sky-400 to-sky-600 text-white text-[10px] font-extrabold text-center shadow-sm">
-              Biru RSA
-            </button>
-            <button type="button" onclick="pilihTemplateStudio('ocean-gradient')" title="Biru Samudra Modern"
-              class="p-2 rounded-xl border border-sky-200 bg-gradient-to-br from-blue-500 to-indigo-700 text-white text-[10px] font-extrabold text-center shadow-sm">
-              Samudra
-            </button>
-            <button type="button" onclick="pilihTemplateStudio('royal-navy')" title="Biru Dongker Eksekutif"
-              class="p-2 rounded-xl border border-slate-300 bg-gradient-to-br from-slate-800 to-blue-950 text-white text-[10px] font-extrabold text-center shadow-sm">
-              Navy
-            </button>
-            <button type="button" onclick="pilihTemplateStudio('clinical-teal')" title="Biru Toska Klinis"
-              class="p-2 rounded-xl border border-teal-200 bg-gradient-to-br from-teal-500 to-cyan-700 text-white text-[10px] font-extrabold text-center shadow-sm">
-              Toska
-            </button>
-            <button type="button" onclick="pilihTemplateStudio('unit-accent')" title="Biru & Aksen Warna Unit"
-              class="p-2 rounded-xl border border-indigo-200 bg-gradient-to-br from-sky-500 via-indigo-500 to-rose-500 text-white text-[10px] font-extrabold text-center shadow-sm">
-              Per Unit
-            </button>
-          </div>
-
-          <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 items-center">
-            <!-- Tata Letak 1 Sisi / 2 Sisi -->
-            <div class="col-span-2 sm:col-span-1 grid grid-cols-2 gap-1 p-1 rounded-xl bg-sky-100">
-              <button type="button" id="btnSide1" onclick="setStudioSides(1)"
-                class="py-2 rounded-lg text-[11px] font-extrabold bg-white text-skyMed-800 shadow-sm">
-                1 Sisi
-              </button>
-              <button type="button" id="btnSide2" onclick="setStudioSides(2)"
-                class="py-2 rounded-lg text-[11px] font-extrabold text-slate-600">
-                2 Sisi
-              </button>
-            </div>
-
-            <!-- Upload Foto Pasfoto Pratinjau -->
-            <label class="cursor-pointer py-2.5 px-3 rounded-xl bg-white border border-sky-200 text-xs font-extrabold text-skyMed-800 flex items-center justify-center gap-1.5 hover:bg-sky-50">
-              <i class="fa-solid fa-user-tie text-skyMed-600"></i>
-              <span>Foto Kartu</span>
-              <input type="file" accept="image/*" onchange="handleStudioCustomPhoto(event)" class="hidden">
+          <!-- Tombol Logo RSA & Foto Pegawai pada Kartu -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <label class="cursor-pointer py-2.5 px-3.5 rounded-xl bg-sky-50 border border-sky-200 text-xs font-extrabold text-skyMed-800 flex items-center justify-center gap-2 hover:bg-sky-100 transition">
+              <i class="fa-solid fa-hospital text-skyMed-600"></i>
+              <span id="labelBtnLogoStudio">Upload Logo RSA</span>
+              <input type="file" accept="image/*" onchange="handleUploadLogoInstansi(event, true)" class="hidden">
             </label>
 
-            <!-- Saklar Cetak Cermin PVC -->
-            <label class="flex items-center justify-center gap-2 py-2.5 px-3 rounded-xl bg-white border border-sky-200 cursor-pointer">
-              <input type="checkbox" id="chkMirrorMode" onchange="renderStudioCardPreview()" class="accent-skyMed-600 w-4 h-4">
-              <span class="text-xs font-extrabold text-slate-700">Cermin PVC</span>
+            <label class="cursor-pointer py-2.5 px-3.5 rounded-xl bg-white border border-sky-200 text-xs font-extrabold text-skyMed-800 flex items-center justify-center gap-2 hover:bg-sky-50 transition">
+              <i class="fa-solid fa-user-tie text-skyMed-600"></i>
+              <span>Upload Foto Pegawai</span>
+              <input type="file" accept="image/*" onchange="handleStudioCustomPhoto(event)" class="hidden">
             </label>
           </div>
 
           <div class="flex flex-wrap gap-2 pt-2 border-t border-sky-100">
-            <button type="button" id="btnPakaiDesainIni" onclick="pakaiDesainIdCardIni()"
-              class="btn-3d bg-gradient-to-r from-emerald-500 to-teal-600 text-white px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2">
-              <i class="fa-solid fa-check-double"></i>
-              <span>Pakai Desain Ini</span>
+            <button type="button" onclick="downloadStudioQrCardPng()"
+              class="clay-pill text-skyMed-800 px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2 hover:bg-sky-100 transition">
+              <i class="fa-solid fa-download text-skyMed-600"></i>
+              <span>Simpan PNG Kartu Ini</span>
             </button>
 
             <button type="button" onclick="cetakMassalIdCardA4()"
@@ -802,11 +764,11 @@
         <!-- Pratinjau Langsung Kartu Vertikal CR80 -->
         <div class="lg:col-span-5 clay-surface p-4 flex flex-col items-center justify-center gap-3">
           <span class="px-3 py-1 rounded-full bg-white border border-sky-200 text-[10px] font-extrabold uppercase tracking-wider text-skyMed-700 shadow-sm">
-            <i class="fa-solid fa-eye mr-1"></i>Pratinjau Langsung Studio ID Card (Standar CR80)
+            <i class="fa-solid fa-eye mr-1"></i>Pratinjau ID Card (Standar CR80)
           </span>
           <div id="studioCardPreviewStage" class="flex flex-wrap items-center justify-center gap-4"></div>
           <p class="text-[11px] text-center text-slate-500 leading-relaxed max-w-xs">
-            Tema dan logo yang Anda terapkan dengan tombol <strong>Pakai Desain Ini</strong> langsung tampil pada halaman <strong>ID Card QR</strong> pegawai.
+            Logo RSA dan desain kartu ini otomatis diterapkan pada menu <strong>ID Card QR</strong> pegawai dan cetakan massal A4.
           </p>
         </div>
 
@@ -845,7 +807,7 @@
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-600 mb-1">Unggah Logo RSA Bojonegoro</label>
-            <input type="file" accept="image/*" onchange="handleUploadLogoInstansi(event)"
+            <input type="file" accept="image/*" onchange="handleUploadLogoInstansi(event, false)"
               class="input-3d w-full px-3 py-2 text-xs font-semibold">
           </div>
           <div>
@@ -1452,12 +1414,13 @@
           if (res.data.settings) {
             Object.assign(appState.settings, res.data.settings);
             try {
-              const localTpl = localStorage.getItem('rsa_card_template');
-              if (!res.data.settings.cardTemplate && localTpl) {
-                appState.settings.cardTemplate = localTpl;
+              const localLogo = localStorage.getItem('rsa_instansi_logo');
+              if (!res.data.settings.instansiLogo && localLogo) {
+                appState.settings.instansiLogo = localLogo;
               }
             } catch (e) {}
-            appState.studioTheme = appState.settings.cardTemplate || 'sky-diagonal';
+            appState.settings.cardTemplate = 'sky-diagonal';
+            appState.studioTheme = 'sky-diagonal';
           }
           if (Array.isArray(res.data.kegiatan) && res.data.kegiatan.length > 0) {
             appState.kegiatan = res.data.kegiatan.map(k => ({
@@ -2022,26 +1985,12 @@
       const stage = document.getElementById('empSingleCardStage');
       if (!kar || !stage) return;
 
-      const activeTpl = appState.settings.cardTemplate || appState.studioTheme || 'sky-diagonal';
-      stage.innerHTML = buildVerticalCardHtml(kar, 'empSingleQrContainer', false, activeTpl, true);
-      renderQrToElement(document.getElementById('empSingleQrContainer'), kar.nomorUnik, 120);
+      stage.innerHTML = buildVerticalCardHtml(kar, 'empSingleQrContainer', false, true);
+      renderQrToElement(document.getElementById('empSingleQrContainer'), kar.nomorUnik, 124);
     }
 
-    function downloadEmployeeQrCardPng() {
-      const sel = document.getElementById('selectPegawaiIdCard');
-      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
-      const qrCanvas = document.querySelector('#empSingleQrContainer canvas');
+    function renderCardPngForEmployee(kar, qrCanvas) {
       if (!kar || !qrCanvas) return;
-
-      const tpl = appState.settings.cardTemplate || appState.studioTheme || 'sky-diagonal';
-      const paletteMap = {
-        'sky-diagonal': ['#0095D9', '#38BDF8', '#E0F2FE', '#0369A1'],
-        'ocean-gradient': ['#0369A1', '#2563EB', '#DBEAFE', '#1D4ED8'],
-        'royal-navy': ['#0F172A', '#1E3A8A', '#E0E7FF', '#1E3A8A'],
-        'clinical-teal': ['#0D9488', '#14B8A6', '#CCFBF1', '#0F766E'],
-        'unit-accent': ['#0284C7', '#0EA5E9', '#E0F2FE', '#0369A1']
-      };
-      const [c1, c2, pillBg, pillTxt] = paletteMap[tpl] || paletteMap['sky-diagonal'];
 
       const finishDraw = (logoImgObj) => {
         const canvas = document.createElement('canvas');
@@ -2049,111 +1998,114 @@
         canvas.height = 856;
         const ctx = canvas.getContext('2d');
 
-        // Latar belakang putih bersih
-        ctx.fillStyle = '#F8FAFC';
+        // Latar belakang biru-putih lembut bagian bawah
+        const bgGrad = ctx.createLinearGradient(0, 0, 0, 856);
+        bgGrad.addColorStop(0, '#F0F9FF');
+        bgGrad.addColorStop(1, '#E0F2FE');
+        ctx.fillStyle = bgGrad;
         ctx.fillRect(0, 0, 540, 856);
 
-        // Bagian atas biru miring diagonal (sesuai desain CR80)
-        const grad = ctx.createLinearGradient(0, 0, 540, 420);
-        grad.addColorStop(0, c1);
-        grad.addColorStop(1, c2);
-        ctx.fillStyle = grad;
+        // Bagian atas biru cerah miring diagonal (identik dengan desain referensi)
+        const topGrad = ctx.createLinearGradient(0, 0, 540, 460);
+        topGrad.addColorStop(0, '#0088CC');
+        topGrad.addColorStop(1, '#19A7EB');
+        ctx.fillStyle = topGrad;
         ctx.beginPath();
         ctx.moveTo(0, 0);
         ctx.lineTo(540, 0);
-        ctx.lineTo(540, 290);
-        ctx.lineTo(0, 465);
+        ctx.lineTo(540, 214);
+        ctx.lineTo(0, 479);
         ctx.closePath();
         ctx.fill();
 
-        // Kotak Logo Kiri Atas
-        ctx.fillStyle = 'rgba(255,255,255,0.22)';
+        // Kotak Logo RSA Kiri Atas
+        ctx.fillStyle = logoImgObj ? '#FFFFFF' : 'rgba(255,255,255,0.22)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(34, 38, 68, 68, 18);
+        ctx.roundRect(34, 36, 68, 68, 18);
         ctx.fill();
+        ctx.stroke();
+
         if (logoImgObj) {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.beginPath();
-          ctx.roundRect(38, 42, 60, 60, 14);
-          ctx.fill();
-          ctx.drawImage(logoImgObj, 44, 48, 48, 48);
+          ctx.drawImage(logoImgObj, 41, 43, 54, 54);
         } else {
           ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 26px Inter, sans-serif';
+          ctx.font = 'bold 28px Inter, sans-serif';
           ctx.textAlign = 'center';
-          ctx.fillText('+', 68, 81);
+          ctx.fillText('+', 68, 80);
         }
 
         // Teks Header Kiri
         ctx.textAlign = 'left';
         ctx.fillStyle = '#E0F2FE';
         ctx.font = '800 15px Inter, sans-serif';
-        ctx.fillText('KARTU PRESENSI QR', 118, 64);
+        ctx.fillText('KARTU PRESENSI QR', 118, 62);
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 24px Inter, sans-serif';
-        ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 118, 96, 300);
+        ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 118, 94, 300);
 
         // Lencana CR80 Kanan Atas
         ctx.strokeStyle = 'rgba(255,255,255,0.55)';
         ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.roundRect(432, 46, 74, 34, 17);
+        ctx.roundRect(432, 44, 74, 34, 17);
         ctx.stroke();
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '800 14px Inter, sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText('CR80', 469, 68);
+        ctx.fillText('CR80', 469, 66);
 
-        // Bingkai Avatar Tengah
+        // Bingkai Avatar / Foto Tengah
         ctx.fillStyle = '#FFFFFF';
-        ctx.shadowColor = 'rgba(2,132,199,0.18)';
-        ctx.shadowBlur = 20;
+        ctx.shadowColor = 'rgba(2,132,199,0.16)';
+        ctx.shadowBlur = 22;
         ctx.beginPath();
-        ctx.roundRect(195, 165, 150, 150, 34);
+        ctx.roundRect(195, 148, 150, 150, 34);
         ctx.fill();
         ctx.shadowBlur = 0;
 
         // Ikon Avatar Default (Lingkaran kuning + segitiga biru)
         ctx.fillStyle = '#FDE047';
         ctx.beginPath();
-        ctx.arc(270, 222, 26, 0, Math.PI * 2);
+        ctx.arc(270, 206, 26, 0, Math.PI * 2);
         ctx.fill();
-        ctx.fillStyle = c1;
+        ctx.fillStyle = '#0095D9';
         ctx.beginPath();
-        ctx.moveTo(256, 260);
-        ctx.lineTo(284, 260);
-        ctx.lineTo(270, 286);
+        ctx.moveTo(256, 244);
+        ctx.lineTo(284, 244);
+        ctx.lineTo(270, 270);
         ctx.closePath();
         ctx.fill();
 
         // Pil Nomor Unik
-        ctx.fillStyle = pillBg;
+        ctx.fillStyle = '#E0F2FE';
         ctx.beginPath();
-        ctx.roundRect(155, 342, 230, 38, 19);
+        ctx.roundRect(155, 328, 230, 38, 19);
         ctx.fill();
-        ctx.fillStyle = pillTxt;
+        ctx.fillStyle = '#0369A1';
         ctx.font = '800 18px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(kar.nomorUnik, 270, 367);
+        ctx.fillText(kar.nomorUnik, 270, 353);
 
         // Nama & Unit
         ctx.fillStyle = '#0F172A';
         ctx.font = '800 24px Inter, sans-serif';
-        ctx.fillText(kar.nama, 270, 422, 480);
+        ctx.fillText(kar.nama, 270, 412, 480);
 
-        ctx.fillStyle = '#64748B';
+        ctx.fillStyle = '#475569';
         ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText(kar.unit, 270, 456, 480);
+        ctx.fillText(kar.unit, 270, 446, 480);
 
         // Kotak QR Code
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#BAE6FD';
         ctx.lineWidth = 3;
         ctx.beginPath();
-        ctx.roundRect(145, 492, 250, 250, 28);
+        ctx.roundRect(145, 488, 250, 250, 28);
         ctx.fill();
         ctx.stroke();
-        ctx.drawImage(qrCanvas, 165, 512, 210, 210);
+        ctx.drawImage(qrCanvas, 165, 508, 210, 210);
 
         // Footer Periode
         ctx.fillStyle = '#64748B';
@@ -2175,6 +2127,30 @@
       } else {
         finishDraw(null);
       }
+    }
+
+    function downloadEmployeeQrCardPng() {
+      const sel = document.getElementById('selectPegawaiIdCard');
+      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
+      const qrCanvas = document.querySelector('#empSingleQrContainer canvas');
+      renderCardPngForEmployee(kar, qrCanvas);
+    }
+
+    function downloadStudioQrCardPng() {
+      const sel = document.getElementById('selectStudioPegawai');
+      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
+      const qrCanvas = document.querySelector('#studioQrFront canvas');
+      renderCardPngForEmployee(kar, qrCanvas);
+    }
+
+    function handleAdminButtonClick() {
+      if (appState.isAdmin) {
+        kunciPanelAdmin(false);
+        return;
+      }
+      document.getElementById('inputPinAdmin').value = '';
+      document.getElementById('modalPinAdmin').classList.remove('hide');
+      setTimeout(() => document.getElementById('inputPinAdmin').focus(), 80);
     }
 
     function tutupModalPinAdmin() {
@@ -2257,9 +2233,10 @@
         renderDaftarMasterPegawai();
       } else if (tabName === 'idcard') {
         populateAllPegawaiDropdowns();
-        const selTheme = document.getElementById('selectStudioTheme');
-        if (selTheme) selTheme.value = appState.studioTheme || appState.settings.cardTemplate || 'sky-diagonal';
-        updateActiveDesignBadge();
+        const lblLogo = document.getElementById('labelBtnLogoStudio');
+        if (lblLogo) {
+          lblLogo.textContent = appState.settings.instansiLogo ? 'Ganti Logo RSA' : 'Upload Logo RSA';
+        }
         renderStudioCardPreview();
       } else if (tabName === 'pengaturan') {
         loadFormPengaturanAdmin();
@@ -2678,50 +2655,6 @@
     // =========================================================================
     // ADMIN MENU 3: STUDIO KARTU VERTIKAL LANYARD (CR80 & A4 8 KARTU)
     // =========================================================================
-    function pilihTemplateStudio(tplKey) {
-      appState.studioTheme = tplKey;
-      const sel = document.getElementById('selectStudioTheme');
-      if (sel) sel.value = tplKey;
-      updateActiveDesignBadge();
-      renderStudioCardPreview();
-    }
-
-    function updateActiveDesignBadge() {
-      const badge = document.getElementById('badgeActiveCardDesign');
-      if (!badge) return;
-      const activeSaved = appState.settings.cardTemplate || 'sky-diagonal';
-      if (appState.studioTheme === activeSaved) {
-        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-extrabold';
-        badge.innerHTML = '<i class="fa-solid fa-circle-check mr-1"></i>Sedang Dipakai Pegawai';
-      } else {
-        badge.className = 'px-2.5 py-1 rounded-full bg-amber-100 text-amber-800 text-[10px] font-extrabold';
-        badge.innerHTML = '<i class="fa-solid fa-eye mr-1"></i>Pratinjau (Klik Pakai Desain Ini)';
-      }
-    }
-
-    async function pakaiDesainIdCardIni() {
-      const chosen = appState.studioTheme || 'sky-diagonal';
-      const btn = document.getElementById('btnPakaiDesainIni');
-      if (btn) btn.disabled = true;
-
-      appState.settings.cardTemplate = chosen;
-      try {
-        localStorage.setItem('rsa_card_template', chosen);
-      } catch (e) {}
-
-      const res = await callBackend('saveSettings', { data: { cardTemplate: chosen } });
-      if (btn) btn.disabled = false;
-
-      updateActiveDesignBadge();
-      renderEmployeeSingleIdCard();
-
-      if (res && res.status === 'success') {
-        showToast('Desain ID Card berhasil diterapkan ke halaman Pegawai!', 'success');
-      } else {
-        showToast('Desain ID Card aktif di perangkat ini.', 'info');
-      }
-    }
-
     function setStudioSides(sides) {
       appState.studioSides = sides;
       document.getElementById('btnSide1').className = sides === 1
@@ -2744,90 +2677,26 @@
       reader.readAsDataURL(file);
     }
 
-    function getUnitAccentColors(unitName) {
-      const u = String(unitName || '').toLowerCase();
-      if (u.includes('igd') || u.includes('gawat')) {
-        return { topGrad: 'linear-gradient(135deg, #E11D48 0%, #FB7185 100%)', pillBg: '#FFE4E6', pillText: '#9F1239', accent: '#E11D48' };
-      }
-      if (u.includes('bersalin') || u.includes('vk') || u.includes('anak')) {
-        return { topGrad: 'linear-gradient(135deg, #0284C7 0%, #38BDF8 100%)', pillBg: '#E0F2FE', pillText: '#0369A1', accent: '#0284C7' };
-      }
-      if (u.includes('poli') || u.includes('rawat')) {
-        return { topGrad: 'linear-gradient(135deg, #0D9488 0%, #2DD4BF 100%)', pillBg: '#CCFBF1', pillText: '#115E59', accent: '#0D9488' };
-      }
-      if (u.includes('farmasi') || u.includes('lab')) {
-        return { topGrad: 'linear-gradient(135deg, #4F46E5 0%, #818CF8 100%)', pillBg: '#E0E7FF', pillText: '#3730A3', accent: '#4F46E5' };
-      }
-      return { topGrad: 'linear-gradient(135deg, #0284C7 0%, #0EA5E9 100%)', pillBg: '#E0F2FE', pillText: '#0369A1', accent: '#0284C7' };
-    }
-
-    function getCardTemplateConfig(tplKey, unitName) {
-      if (tplKey === 'ocean-gradient') {
-        return {
-          topGrad: 'linear-gradient(135deg, #0369A1 0%, #2563EB 100%)',
-          bottomBg: 'linear-gradient(180deg, #EFF6FF 0%, #FFFFFF 100%)',
-          pillBg: '#DBEAFE',
-          pillText: '#1D4ED8',
-          accent: '#1D4ED8'
-        };
-      }
-      if (tplKey === 'royal-navy') {
-        return {
-          topGrad: 'linear-gradient(135deg, #0F172A 0%, #1E3A8A 100%)',
-          bottomBg: 'linear-gradient(180deg, #F1F5F9 0%, #FFFFFF 100%)',
-          pillBg: '#E0E7FF',
-          pillText: '#1E3A8A',
-          accent: '#1E3A8A'
-        };
-      }
-      if (tplKey === 'clinical-teal') {
-        return {
-          topGrad: 'linear-gradient(135deg, #0D9488 0%, #14B8A6 100%)',
-          bottomBg: 'linear-gradient(180deg, #F0FDFA 0%, #FFFFFF 100%)',
-          pillBg: '#CCFBF1',
-          pillText: '#0F766E',
-          accent: '#0D9488'
-        };
-      }
-      if (tplKey === 'unit-accent') {
-        const u = getUnitAccentColors(unitName);
-        return {
-          topGrad: u.topGrad,
-          bottomBg: 'linear-gradient(180deg, #F8FAFC 0%, #FFFFFF 100%)',
-          pillBg: u.pillBg,
-          pillText: u.pillText,
-          accent: u.accent
-        };
-      }
-      // Default: 'sky-diagonal' (Persis seperti desain contoh biru diagonal CR80)
-      return {
-        topGrad: 'linear-gradient(135deg, #0095D9 0%, #38BDF8 100%)',
-        bottomBg: 'linear-gradient(180deg, #F0F9FF 0%, #FFFFFF 100%)',
-        pillBg: '#E0F2FE',
-        pillText: '#0369A1',
-        accent: '#0095D9'
-      };
-    }
-
-    function buildVerticalCardHtml(kar, qrElementId, isBackSide = false, overrideTheme = '', isLargePreview = false) {
-      const theme = overrideTheme || appState.studioTheme || appState.settings.cardTemplate || 'sky-diagonal';
-      const isMirror = (!isLargePreview && document.getElementById('chkMirrorMode')?.checked) ? 'mirror-mode' : '';
+    function buildVerticalCardHtml(kar, qrElementId, isBackSide = false, isLargePreview = false) {
       const s = appState.settings;
-      const cfg = getCardTemplateConfig(theme, kar.unit);
+      const topGrad = 'linear-gradient(135deg, #0088CC 0%, #19A7EB 100%)';
+      const bottomBg = 'linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%)';
 
       const scaleStyle = isLargePreview
-        ? 'width:68mm;height:108mm;border-radius:4.5mm;box-shadow:0 18px 36px -10px rgba(2,132,199,0.28);'
-        : 'box-shadow:0 10px 24px -6px rgba(2,132,199,0.22);';
+        ? 'width:68mm;height:108mm;border-radius:4.5mm;box-shadow:0 18px 36px -10px rgba(2,132,199,0.25);'
+        : 'box-shadow:0 10px 24px -6px rgba(2,132,199,0.20);';
 
-      const logoHtml = s.instansiLogo
-        ? `<img src="${escapeHtml(s.instansiLogo)}" alt="Logo RSA" style="width:100%;height:100%;object-fit:contain;background:#FFFFFF;border-radius:1.6mm;padding:0.5mm;">`
-        : `<i class="fa-solid fa-hospital" style="color:#FFFFFF;font-size:${isLargePreview ? '14px' : '11px'};"></i>`;
+      const hasLogo = Boolean(s.instansiLogo);
+      const logoBoxBg = hasLogo ? '#FFFFFF' : 'rgba(255,255,255,0.22)';
+      const logoHtml = hasLogo
+        ? `<img src="${escapeHtml(s.instansiLogo)}" alt="Logo RSA" style="width:100%;height:100%;object-fit:contain;padding:0.7mm;">`
+        : `<i class="fa-solid fa-hospital" style="color:#FFFFFF;font-size:${isLargePreview ? '15px' : '11px'};"></i>`;
 
       if (isBackSide) {
         return `
-          <div class="cr80-vertical-card ${isMirror}" style="${scaleStyle} background:${cfg.bottomBg}; color:#0F172A; border:1px solid #BAE6FD; justify-content:space-between; text-align:center;">
-            <div style="background:${cfg.topGrad}; color:#FFFFFF; padding:4mm 3.5mm; display:flex; align-items:center; justify-content:center; gap:2mm;">
-              <div style="width:6.5mm;height:6.5mm;border-radius:1.8mm;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
+          <div class="cr80-vertical-card" style="${scaleStyle} background:${bottomBg}; color:#0F172A; border:1px solid #BAE6FD; justify-content:space-between; text-align:center;">
+            <div style="background:${topGrad}; color:#FFFFFF; padding:4mm 3.5mm; display:flex; align-items:center; justify-content:center; gap:2mm;">
+              <div style="width:6.8mm;height:6.8mm;border-radius:1.8mm;background:${logoBoxBg};display:flex;align-items:center;justify-content:center;overflow:hidden;flex-shrink:0;">
                 ${logoHtml}
               </div>
               <div style="font-size:8px;font-weight:800;text-transform:uppercase;letter-spacing:0.4px;">
@@ -2836,7 +2705,7 @@
             </div>
 
             <div style="margin:auto 3.5mm; font-size:7px; line-height:1.48; text-align:left; background:#FFFFFF; border:1px solid #BAE6FD; padding:3mm; border-radius:2.5mm; color:#334155;">
-              <div style="font-weight:800; color:${cfg.pillText}; margin-bottom:1.5mm;">KETENTUAN KARTU PRESENSI:</div>
+              <div style="font-weight:800; color:#0369A1; margin-bottom:1.5mm;">KETENTUAN KARTU PRESENSI:</div>
               <div>1. Kartu ini adalah identitas resmi presensi kegiatan pegawai.</div>
               <div>2. Pindai QR Code saat mengikuti kegiatan Spiritual &amp; Non-Spiritual.</div>
               <div>3. Apabila menemukan kartu ini, mohon kembalikan ke bagian PSDI ${escapeHtml(s.instansiNama || 'RSA Bojonegoro')}.</div>
@@ -2851,64 +2720,64 @@
 
       const photoSrc = (!isLargePreview && appState.studioCustomPhoto) ? appState.studioCustomPhoto : kar.foto;
       const avatarContent = photoSrc
-        ? `<img src="${escapeHtml(photoSrc)}" style="width:100%;height:100%;object-fit:cover;border-radius:3.2mm;">`
-        : `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.2mm;">
-             <div style="width:${isLargePreview ? '6.5mm' : '5mm'};height:${isLargePreview ? '6.5mm' : '5mm'};border-radius:999px;background:#FDE047;"></div>
-             <div style="width:0;height:0;border-left:${isLargePreview ? '3.2mm' : '2.4mm'} solid transparent;border-right:${isLargePreview ? '3.2mm' : '2.4mm'} solid transparent;border-top:${isLargePreview ? '5mm' : '3.8mm'} solid ${cfg.accent};"></div>
+        ? `<img src="${escapeHtml(photoSrc)}" style="width:100%;height:100%;object-fit:cover;border-radius:3.5mm;">`
+        : `<div style="display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.4mm;">
+             <div style="width:${isLargePreview ? '6.8mm' : '5.2mm'};height:${isLargePreview ? '6.8mm' : '5.2mm'};border-radius:999px;background:#FDE047;"></div>
+             <div style="width:0;height:0;border-left:${isLargePreview ? '3.4mm' : '2.5mm'} solid transparent;border-right:${isLargePreview ? '3.4mm' : '2.5mm'} solid transparent;border-top:${isLargePreview ? '5.2mm' : '4mm'} solid #0095D9;"></div>
            </div>`;
 
-      const avatarBoxSize = isLargePreview ? 'width:18mm;height:18mm;border-radius:4.2mm;' : 'width:14mm;height:14mm;border-radius:3.5mm;';
-      const qrBoxSize = isLargePreview ? 'width:31mm;height:31mm;' : 'width:24mm;height:24mm;';
-      const logoBoxSize = isLargePreview ? 'width:8.5mm;height:8.5mm;border-radius:2.2mm;' : 'width:6.8mm;height:6.8mm;border-radius:1.8mm;';
+      const avatarBoxSize = isLargePreview ? 'width:18.5mm;height:18.5mm;border-radius:4.5mm;' : 'width:14.5mm;height:14.5mm;border-radius:3.6mm;';
+      const qrBoxSize = isLargePreview ? 'width:31.5mm;height:31.5mm;' : 'width:24.5mm;height:24.5mm;';
+      const logoBoxSize = isLargePreview ? 'width:8.6mm;height:8.6mm;border-radius:2.3mm;' : 'width:6.8mm;height:6.8mm;border-radius:1.8mm;';
 
       return `
-        <div class="cr80-vertical-card ${isMirror}" style="${scaleStyle} background:${cfg.bottomBg}; color:#0F172A; border:1px solid #BAE6FD; position:relative;">
-          <!-- Latar Belakang Biru Miring Diagonal di Bagian Atas -->
-          <div style="position:absolute;top:0;left:0;right:0;height:52%;background:${cfg.topGrad};clip-path:polygon(0 0, 100% 0, 100% 63%, 0 98%);z-index:0;"></div>
+        <div class="cr80-vertical-card" style="${scaleStyle} background:${bottomBg}; color:#0F172A; border:1px solid #BAE6FD; position:relative;">
+          <!-- Latar Belakang Biru Miring Diagonal Sesuai Desain Referensi -->
+          <div style="position:absolute;inset:0;background:${topGrad};clip-path:polygon(0 0, 100% 0, 100% 25%, 0 56%);z-index:0;"></div>
 
           <!-- Konten Utama Kartu -->
           <div style="position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:${isLargePreview ? '4.5mm 4mm 4mm 4mm' : '3.5mm 3mm 3mm 3mm'};text-align:center;">
 
             <!-- Baris Header: Logo RSA + Judul + Pil CR80 -->
             <div style="display:flex;align-items:center;justify-content:space-between;gap:1.5mm;text-align:left;">
-              <div style="display:flex;align-items:center;gap:2mm;min-width:0;">
-                <div style="${logoBoxSize} background:rgba(255,255,255,0.22); border:1px solid rgba(255,255,255,0.4); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
+              <div style="display:flex;align-items:center;gap:2.2mm;min-width:0;">
+                <div style="${logoBoxSize} background:${logoBoxBg}; border:1px solid rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
                   ${logoHtml}
                 </div>
                 <div style="min-width:0;">
                   <div style="font-size:${isLargePreview ? '6.5px' : '5.5px'};font-weight:800;letter-spacing:0.4px;color:#E0F2FE;text-transform:uppercase;line-height:1.1;">
                     KARTU PRESENSI QR
                   </div>
-                  <div style="font-size:${isLargePreview ? '10px' : '8px'};font-weight:900;color:#FFFFFF;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                  <div style="font-size:${isLargePreview ? '10.5px' : '8.2px'};font-weight:900;color:#FFFFFF;line-height:1.15;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
                     ${escapeHtml(s.instansiNama || 'RSA Bojonegoro')}
                   </div>
                 </div>
               </div>
-              <span style="padding:0.6mm 2mm;border-radius:999px;border:1px solid rgba(255,255,255,0.55);color:#FFFFFF;font-size:${isLargePreview ? '6.5px' : '5.5px'};font-weight:800;flex-shrink:0;">
+              <span style="padding:0.7mm 2.2mm;border-radius:999px;border:1px solid rgba(255,255,255,0.55);color:#FFFFFF;font-size:${isLargePreview ? '6.5px' : '5.5px'};font-weight:800;flex-shrink:0;">
                 CR80
               </span>
             </div>
 
             <!-- Bingkai Avatar / Foto Tengah -->
-            <div style="${avatarBoxSize} background:#FFFFFF; margin:${isLargePreview ? '2mm' : '1mm'} auto 0 auto; display:flex; align-items:center; justify-content:center; box-shadow:0 6px 14px rgba(2,132,199,0.18); overflow:hidden;">
+            <div style="${avatarBoxSize} background:#FFFFFF; margin:${isLargePreview ? '1.8mm' : '1mm'} auto 0 auto; display:flex; align-items:center; justify-content:center; box-shadow:0 8px 18px rgba(2,132,199,0.16); overflow:hidden;">
               ${avatarContent}
             </div>
 
             <!-- Pil Nomor Unik & Nama Pegawai -->
-            <div style="margin-top:${isLargePreview ? '1.5mm' : '0.8mm'};">
-              <span style="display:inline-block;padding:0.8mm 3mm;border-radius:999px;background:${cfg.pillBg};color:${cfg.pillText};font-family:monospace;font-size:${isLargePreview ? '8px' : '6.5px'};font-weight:800;letter-spacing:0.3px;">
+            <div style="margin-top:${isLargePreview ? '1.2mm' : '0.6mm'};">
+              <span style="display:inline-block;padding:0.9mm 3.2mm;border-radius:999px;background:#E0F2FE;color:#0369A1;font-family:monospace;font-size:${isLargePreview ? '8.2px' : '6.5px'};font-weight:800;letter-spacing:0.3px;">
                 ${escapeHtml(kar.nomorUnik)}
               </span>
-              <div style="font-size:${isLargePreview ? '10.5px' : '8.2px'};font-weight:800;color:#0F172A;line-height:1.2;margin-top:1.2mm;word-break:break-word;">
+              <div style="font-size:${isLargePreview ? '10.8px' : '8.4px'};font-weight:800;color:#0F172A;line-height:1.2;margin-top:1.4mm;word-break:break-word;">
                 ${escapeHtml(kar.nama)}
               </div>
-              <div style="font-size:${isLargePreview ? '8px' : '6.5px'};font-weight:600;color:#64748B;margin-top:0.5mm;">
+              <div style="font-size:${isLargePreview ? '8.2px' : '6.6px'};font-weight:600;color:#475569;margin-top:0.6mm;">
                 ${escapeHtml(kar.unit)}
               </div>
             </div>
 
             <!-- Kotak QR Code Tunggal -->
-            <div style="margin:${isLargePreview ? '1.5mm' : '0.8mm'} auto 0 auto; background:#FFFFFF; padding:${isLargePreview ? '2.2mm' : '1.6mm'}; border-radius:3mm; border:1px solid #BAE6FD; box-shadow:0 3px 10px rgba(2,132,199,0.08); display:inline-block;">
+            <div style="margin:${isLargePreview ? '1.4mm' : '0.8mm'} auto 0 auto; background:#FFFFFF; padding:${isLargePreview ? '2.2mm' : '1.6mm'}; border-radius:3.5mm; border:1px solid #BAE6FD; box-shadow:0 4px 12px rgba(2,132,199,0.08); display:inline-block;">
               <div id="${qrElementId}" class="qr-single-box" style="${qrBoxSize}"></div>
             </div>
 
@@ -2929,13 +2798,13 @@
       if (!kar || !stage) return;
 
       const isSingleSide = appState.studioSides === 1;
-      let html = buildVerticalCardHtml(kar, 'studioQrFront', false, appState.studioTheme, isSingleSide);
+      let html = buildVerticalCardHtml(kar, 'studioQrFront', false, isSingleSide);
       if (!isSingleSide) {
-        html += buildVerticalCardHtml(kar, 'studioQrBack', true, appState.studioTheme, false);
+        html += buildVerticalCardHtml(kar, 'studioQrBack', true, false);
       }
       stage.innerHTML = html;
 
-      renderQrToElement(document.getElementById('studioQrFront'), kar.nomorUnik, isSingleSide ? 120 : 96);
+      renderQrToElement(document.getElementById('studioQrFront'), kar.nomorUnik, isSingleSide ? 124 : 96);
     }
 
     function cetakMassalIdCardA4() {
@@ -2947,7 +2816,7 @@
         const chunk = appState.karyawan.slice(i, i + cardsPerPage);
         const cardsHtml = chunk.map((kar, idx) => {
           const qrId = `massQr_${i + idx}`;
-          return `<div class="crop-mark-wrapper">${buildVerticalCardHtml(kar, qrId, false, appState.studioTheme, false)}</div>`;
+          return `<div class="crop-mark-wrapper">${buildVerticalCardHtml(kar, qrId, false, false)}</div>`;
         }).join('');
         pages.push(`<div class="a4-card-grid print-page-break">${cardsHtml}</div>`);
       }
@@ -2963,14 +2832,14 @@
     // =========================================================================
     // ADMIN MENU 4: LOGO, PENGATURAN JADWAL & MULAI PERIODE BARU
     // =========================================================================
-    function handleUploadLogoInstansi(event) {
+    function handleUploadLogoInstansi(event, autoSaveImmediately = false) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
-        img.onload = () => {
+        img.onload = async () => {
           const maxDim = 256;
           let w = img.width;
           let h = img.height;
@@ -2991,10 +2860,28 @@
           const logoDataUrl = canvas.toDataURL('image/png');
           appState.pendingLogoBase64 = logoDataUrl;
           appState.settings.instansiLogo = logoDataUrl;
+          try {
+            localStorage.setItem('rsa_instansi_logo', logoDataUrl);
+          } catch (err) {}
+
+          const lblLogo = document.getElementById('labelBtnLogoStudio');
+          if (lblLogo) lblLogo.textContent = 'Ganti Logo RSA';
+
           renderHeaderBranding();
           renderStudioCardPreview();
           renderEmployeeSingleIdCard();
-          showToast('Logo berhasil dimuat ke Header & ID Card. Klik Simpan Identitas & Keamanan.', 'info');
+
+          if (autoSaveImmediately) {
+            const res = await callBackend('saveSettings', { data: { instansiLogo: logoDataUrl } });
+            if (res && res.status === 'success') {
+              appState.pendingLogoBase64 = null;
+              showToast('Logo RSA berhasil ditambahkan ke ID Card & tersimpan!', 'success');
+            } else {
+              showToast('Logo RSA diterapkan pada ID Card.', 'info');
+            }
+          } else {
+            showToast('Logo berhasil dimuat ke Header & ID Card. Klik Simpan Identitas & Keamanan.', 'info');
+          }
         };
         img.src = e.target.result;
       };
