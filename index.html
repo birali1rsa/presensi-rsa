@@ -824,16 +824,28 @@
           <div class="sm:col-span-2">
             <label class="block text-xs font-bold text-slate-600 mb-1">URL Web App Google Apps Script (/exec)</label>
             <input type="url" id="setGasWebappUrl" class="input-3d w-full px-3.5 py-2.5 font-mono text-xs font-semibold">
+          </div>
+        </div>
+
+        <div class="flex justify-end pt-1">
+          <button type="submit" id="btnSimpanPengaturanSistem"
+            class="btn-3d bg-gradient-to-r from-sky-400 to-skyMed-600 text-white px-5 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-2">
+            <i class="fa-solid fa-floppy-disk"></i>
+            <span>Simpan Identitas &amp; Keamanan</span>
+          </button>
+        </div>
+      </form>
+
       <!-- Pengaturan Jadwal Kegiatan (Spiritual & Non-Spiritual) -->
       <div class="clay-surface p-4 sm:p-5 space-y-4">
         <div class="flex items-center justify-between flex-wrap gap-2">
-          <h3 class="text-sm font-extrabold text-slate-900">Pengaturan Daftar &amp; Jadwal Kegiatan</h3>
-          <span class="text-[11px] font-bold text-skyMed-700 bg-sky-100 px-2.5 py-1 rounded-full">Tambah / Ubah / Hapus Kegiatan</span>
+          <h3 class="text-sm font-extrabold text-slate-900">Pengaturan Jadwal Kegiatan</h3>
+          <span class="text-[11px] font-bold text-skyMed-700 bg-sky-100 px-2.5 py-1 rounded-full">Perubahan Tersimpan Otomatis</span>
         </div>
 
         <!-- Form Tambah Kegiatan Baru -->
         <form id="formTambahKegiatanBaru" onsubmit="tambahKegiatanBaru(event)" class="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
-          <div class="sm:col-span-3">
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Kategori</label>
             <select id="newKegKategori" class="input-3d w-full px-3 py-2 text-xs font-bold text-slate-800">
               <option value="Spiritual">Spiritual</option>
@@ -845,14 +857,19 @@
             <input type="text" id="newKegNama" required placeholder="Contoh: KAJIAN RUTIN PEKANAN"
               class="input-3d w-full px-3 py-2 text-xs font-bold text-slate-800">
           </div>
-          <div class="sm:col-span-3">
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Hari / Jadwal</label>
-            <input type="text" id="newKegJadwal" required placeholder="Contoh: Setiap Rabu (12.30)"
+            <input type="text" id="newKegJadwal" required placeholder="Contoh: Setiap Rabu"
               class="input-3d w-full px-3 py-2 text-xs font-semibold text-slate-800">
           </div>
           <div class="sm:col-span-2">
+            <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Mulai</label>
+            <input type="time" id="newKegJamMulai" value="12:30" required
+              class="input-3d w-full px-2.5 py-2 text-xs font-bold text-slate-800">
+          </div>
+          <div class="sm:col-span-2">
             <label class="block text-[11px] font-bold text-slate-600 mb-1">Jam Selesai</label>
-            <input type="time" id="newKegJam" value="13:30" required
+            <input type="time" id="newKegJamSelesai" value="13:30" required
               class="input-3d w-full px-2.5 py-2 text-xs font-bold text-slate-800">
           </div>
           <div class="sm:col-span-12 flex justify-end">
@@ -871,15 +888,30 @@
                 <th class="p-2.5">Kategori</th>
                 <th class="p-2.5">Nama Kegiatan</th>
                 <th class="p-2.5">Hari / Jadwal</th>
+                <th class="p-2.5">Jam Mulai</th>
                 <th class="p-2.5">Jam Selesai</th>
                 <th class="p-2.5">Status</th>
-                <th class="p-2.5 text-center">Aksi</th>
+                <th class="p-2.5 text-center">Hapus</th>
               </tr>
             </thead>
             <tbody id="tbodyPengaturanKegiatan" class="divide-y divide-sky-100 text-xs">
             </tbody>
           </table>
         </div>
+      </div>
+
+      <!-- Arsip & Mulai Periode Semester Baru (6 Bulan) -->
+      <div class="clay-surface p-4 sm:p-5 space-y-3 border-amber-200">
+        <h3 class="text-sm font-extrabold text-slate-900">Arsip &amp; Mulai Periode Semester Baru (Per 6 Bulan)</h3>
+        <form onsubmit="mulaiPeriodeSemesterBaru(event)" class="flex flex-col sm:flex-row gap-2.5">
+          <input type="text" id="inputPeriodeBaru" required placeholder="Contoh: APRIL 2027 - SEPTEMBER 2027"
+            class="input-3d flex-1 px-3.5 py-2.5 text-xs sm:text-sm font-extrabold uppercase">
+          <button type="submit"
+            class="px-4 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-700 text-white text-xs font-extrabold flex items-center justify-center gap-2 shrink-0 transition">
+            <i class="fa-solid fa-box-archive"></i>
+            <span>Arsipkan &amp; Mulai Periode Baru</span>
+          </button>
+        </form>
       </div>
 
     </section>
@@ -1072,7 +1104,7 @@
     let appState = {
       isAdmin: false,
       adminToken: '',
-      adminPinLocal: 'admin2026',
+      adminPinLocal: 'birali2026',
       selectedKategori: 'Spiritual',
       selectedPegawaiId: '',
       metodePresensi: 'Cari Nama',
@@ -1092,23 +1124,23 @@
         kepalaNama: 'dr. Tomy Oeky Prasiska, MARS'
       },
       kegiatan: [
-        { id: 'KEG-SP-01', kategori: 'Spiritual', nama: 'BACA AL QURAN (SELASA - KAMIS - SABTU)', sheetName: 'SP - BACA AL QURAN', jadwal: 'Selasa, Kamis, Sabtu', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-02', kategori: 'Spiritual', nama: 'KAJIAN AL ISLAM DAN KEMUHAMMADIYAHAN (SABTU JAM 09.00 WIB)', sheetName: 'SP - KAJIAN AIK SABTU', jadwal: 'Sabtu Pukul 09.00 WIB', jamSelesai: '10:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-03', kategori: 'Spiritual', nama: 'KAJIAN GSSB (SETELAH SHALAT SUBUH BERJAMAAH)', sheetName: 'SP - KAJIAN GSSB', jadwal: 'Setelah Subuh Berjamaah', jamSelesai: '05:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-04', kategori: 'Spiritual', nama: 'KAJIAN KOMDIS (DIISI PSDI)', sheetName: 'SP - KAJIAN KOMDIS', jadwal: 'Sesuai Jadwal PSDI', jamSelesai: '13:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-05', kategori: 'Spiritual', nama: 'AHAD PAGI', sheetName: 'SP - AHAD PAGI', jadwal: 'Setiap Ahad Pagi', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-06', kategori: 'Spiritual', nama: 'BIMBINGAN IBADAH SESUAI TARJIH (SENIN DAN SELASA 12.30 MASJID)', sheetName: 'SP - BIMBINGAN TARJIH', jadwal: 'Senin & Selasa 12.30 Masjid', jamSelesai: '13:15', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-07', kategori: 'Spiritual', nama: "TAHSIN UST. ILUNG (SENIN - JUM'AT)", sheetName: 'SP - TAHSIN UST ILUNG', jadwal: "Senin - Jum'at", jamSelesai: '13:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-SP-08', kategori: 'Spiritual', nama: 'KAJIAN PRM / PCM SETEMPAT (Diakui hanya 3 kegiatan dalam 6 bulan)', sheetName: 'SP - KAJIAN PRM PCM', jadwal: 'PRM / PCM Setempat', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 3, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-01', kategori: 'Spiritual', nama: 'BACA AL QURAN (SELASA - KAMIS - SABTU)', sheetName: 'SP - BACA AL QURAN', jadwal: 'Selasa, Kamis, Sabtu', jamMulai: '07:00', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-02', kategori: 'Spiritual', nama: 'KAJIAN AL ISLAM DAN KEMUHAMMADIYAHAN (SABTU JAM 09.00 WIB)', sheetName: 'SP - KAJIAN AIK SABTU', jadwal: 'Sabtu Pukul 09.00 WIB', jamMulai: '09:00', jamSelesai: '10:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-03', kategori: 'Spiritual', nama: 'KAJIAN GSSB (SETELAH SHALAT SUBUH BERJAMAAH)', sheetName: 'SP - KAJIAN GSSB', jadwal: 'Setelah Subuh Berjamaah', jamMulai: '04:45', jamSelesai: '05:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-04', kategori: 'Spiritual', nama: 'KAJIAN KOMDIS (DIISI PSDI)', sheetName: 'SP - KAJIAN KOMDIS', jadwal: 'Sesuai Jadwal PSDI', jamMulai: '12:30', jamSelesai: '13:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-05', kategori: 'Spiritual', nama: 'AHAD PAGI', sheetName: 'SP - AHAD PAGI', jadwal: 'Setiap Ahad Pagi', jamMulai: '06:00', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-06', kategori: 'Spiritual', nama: 'BIMBINGAN IBADAH SESUAI TARJIH (SENIN DAN SELASA 12.30 MASJID)', sheetName: 'SP - BIMBINGAN TARJIH', jadwal: 'Senin & Selasa 12.30 Masjid', jamMulai: '12:30', jamSelesai: '13:15', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-07', kategori: 'Spiritual', nama: "TAHSIN UST. ILUNG (SENIN - JUM'AT)", sheetName: 'SP - TAHSIN UST ILUNG', jadwal: "Senin - Jum'at", jamMulai: '12:30', jamSelesai: '13:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-SP-08', kategori: 'Spiritual', nama: 'KAJIAN PRM / PCM SETEMPAT (Diakui hanya 3 kegiatan dalam 6 bulan)', sheetName: 'SP - KAJIAN PRM PCM', jadwal: 'PRM / PCM Setempat', jamMulai: '19:30', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 3, statusAktif: 'Aktif' },
 
-        { id: 'KEG-NS-01', kategori: 'Non-Spiritual', nama: 'SENAM', sheetName: 'NS - SENAM', jadwal: 'Setiap Hari Sabtu', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-02', kategori: 'Non-Spiritual', nama: 'GSB', sheetName: 'NS - GSB', jadwal: 'Setiap Hari Sabtu', jamSelesai: '08:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-03', kategori: 'Non-Spiritual', nama: 'FUTSAL', sheetName: 'NS - FUTSAL', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-04', kategori: 'Non-Spiritual', nama: 'BADMINTON', sheetName: 'NS - BADMINTON', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-05', kategori: 'Non-Spiritual', nama: 'SEPAKBOLA', sheetName: 'NS - SEPAKBOLA', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-06', kategori: 'Non-Spiritual', nama: 'VOLI', sheetName: 'NS - VOLI', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-07', kategori: 'Non-Spiritual', nama: 'TENNIS MEJA', sheetName: 'NS - TENNIS MEJA', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
-        { id: 'KEG-NS-08', kategori: 'Non-Spiritual', nama: 'EKSTRA LAIN', sheetName: 'NS - EKSTRA LAIN', jadwal: 'Sesuai Jadwal Latihan', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' }
+        { id: 'KEG-NS-01', kategori: 'Non-Spiritual', nama: 'SENAM', sheetName: 'NS - SENAM', jadwal: 'Setiap Hari Sabtu', jamMulai: '06:30', jamSelesai: '07:30', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-02', kategori: 'Non-Spiritual', nama: 'GSB', sheetName: 'NS - GSB', jadwal: 'Setiap Hari Sabtu', jamMulai: '07:00', jamSelesai: '08:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-03', kategori: 'Non-Spiritual', nama: 'FUTSAL', sheetName: 'NS - FUTSAL', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '19:00', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-04', kategori: 'Non-Spiritual', nama: 'BADMINTON', sheetName: 'NS - BADMINTON', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '19:00', jamSelesai: '21:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-05', kategori: 'Non-Spiritual', nama: 'SEPAKBOLA', sheetName: 'NS - SEPAKBOLA', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '15:30', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-06', kategori: 'Non-Spiritual', nama: 'VOLI', sheetName: 'NS - VOLI', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '15:30', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-07', kategori: 'Non-Spiritual', nama: 'TENNIS MEJA', sheetName: 'NS - TENNIS MEJA', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '15:30', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' },
+        { id: 'KEG-NS-08', kategori: 'Non-Spiritual', nama: 'EKSTRA LAIN', sheetName: 'NS - EKSTRA LAIN', jadwal: 'Sesuai Jadwal Latihan', jamMulai: '15:30', jamSelesai: '17:00', toleransiMenit: 30, kuotaPeriode: 0, statusAktif: 'Aktif' }
       ],
       karyawan: [
         { id: 'KRY-001', nomorUnik: 'RSA-2026-001', nama: 'Afifah Ayuningtyas, A. Md Keb', unit: 'Ruang Bersalin (VK)', foto: '' },
@@ -1223,7 +1255,7 @@
       if (action === 'verifyAdmin') {
         const pin = String(payload.pin || payload.password || '').trim();
         if (pin === appState.adminPinLocal) return { status: 'success', data: { token: 'local-admin' } };
-        return { status: 'error', message: 'Password Admin salah! (Default: admin2026)' };
+        return { status: 'error', message: 'Password Admin salah! (Default: birali2026)' };
       }
       if (action === 'getBootstrapData') {
         return {
@@ -1322,6 +1354,7 @@
             nama: payload.namaKegiatan,
             sheetName: (payload.kategori === 'Spiritual' ? 'SP - ' : 'NS - ') + payload.namaKegiatan.toUpperCase(),
             jadwal: payload.jadwalHari,
+            jamMulai: payload.jamMulai || '07:00',
             jamSelesai: payload.jamSelesai,
             toleransiMenit: 30,
             kuotaPeriode: 0,
@@ -1335,6 +1368,7 @@
           Object.assign(appState.kegiatan[idx], {
             nama: payload.namaKegiatan,
             jadwal: payload.jadwalHari,
+            jamMulai: payload.jamMulai || appState.kegiatan[idx].jamMulai || '',
             jamSelesai: payload.jamSelesai,
             statusAktif: payload.statusAktif
           });
@@ -1384,6 +1418,7 @@
               nama: k.nama || k.namaKegiatan,
               sheetName: k.sheetName,
               jadwal: k.jadwal || k.jadwalHari,
+              jamMulai: k.jamMulai || '',
               jamSelesai: k.jamSelesai,
               toleransiMenit: Number(k.toleransiMenit) || 30,
               kuotaPeriode: Number(k.kuotaPeriode) || 0,
@@ -1479,9 +1514,12 @@
       const keg = appState.kegiatan.find(k => k.id === kegId);
       if (!keg) return;
 
+      const rentangJam = keg.jamMulai
+        ? `${keg.jamMulai} - ${keg.jamSelesai} WIB`
+        : `Selesai ${keg.jamSelesai} WIB`;
       const kuotaTxt = keg.kuotaPeriode > 0 ? ` • Maks. ${keg.kuotaPeriode}x / 6 Bulan` : '';
       document.getElementById('teksJadwalSingkat').innerHTML =
-        `<i class="fa-regular fa-clock mr-1 text-skyMed-600"></i>${escapeHtml(keg.jadwal)} (Selesai ${escapeHtml(keg.jamSelesai)})${escapeHtml(kuotaTxt)}`;
+        `<i class="fa-regular fa-clock mr-1 text-skyMed-600"></i>${escapeHtml(keg.jadwal)} (${escapeHtml(rentangJam)})${escapeHtml(kuotaTxt)}`;
       document.getElementById('badgeToleransiSingkat').textContent = `Toleransi ${keg.toleransiMenit || 30} Menit`;
 
       evaluasiStatusPegawaiPadaKegiatan();
@@ -2636,6 +2674,86 @@
     // =========================================================================
     // ADMIN MENU 4: LOGO, PENGATURAN JADWAL & MULAI PERIODE BARU
     // =========================================================================
+    function handleUploadLogoInstansi(event) {
+      const file = event.target.files && event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const maxDim = 256;
+          let w = img.width;
+          let h = img.height;
+          if (w > maxDim || h > maxDim) {
+            if (w > h) {
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
+            } else {
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
+            }
+          }
+          const canvas = document.createElement('canvas');
+          canvas.width = w;
+          canvas.height = h;
+          const ctx = canvas.getContext('2d');
+          ctx.drawImage(img, 0, 0, w, h);
+          appState.pendingLogoBase64 = canvas.toDataURL('image/png');
+          showToast('Logo siap disimpan. Klik Simpan Identitas & Keamanan.', 'info');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    async function simpanPengaturanSistem(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btnSimpanPengaturanSistem');
+      btn.disabled = true;
+
+      const gasUrlInput = document.getElementById('setGasWebappUrl').value.trim();
+      if (gasUrlInput && gasUrlInput.startsWith('http')) {
+        try {
+          localStorage.setItem('rsa_gas_webapp_url', gasUrlInput);
+        } catch (err) {}
+      }
+
+      const dataToSave = {
+        appNama: document.getElementById('setAppNama').value.trim() || 'Presensi Kegiatan RSA',
+        instansiNama: document.getElementById('setInstansiNama').value.trim() || 'RSA Bojonegoro',
+        instansiAlamat: document.getElementById('setInstansiAlamat').value.trim(),
+        kepalaJabatan: document.getElementById('setKepalaJabatan').value.trim(),
+        kepalaNama: document.getElementById('setKepalaNama').value.trim()
+      };
+
+      if (appState.pendingLogoBase64) {
+        dataToSave.instansiLogo = appState.pendingLogoBase64;
+      }
+
+      const newPin = document.getElementById('setAdminPinBaru').value.trim();
+      if (newPin) {
+        dataToSave.adminPin = newPin;
+      }
+
+      const res = await callBackend('saveSettings', { data: dataToSave });
+      btn.disabled = false;
+
+      if (res && res.status === 'success') {
+        Object.assign(appState.settings, dataToSave);
+        delete appState.settings.adminPin;
+        if (newPin) {
+          appState.adminPinLocal = newPin;
+          document.getElementById('setAdminPinBaru').value = '';
+        }
+        appState.pendingLogoBase64 = null;
+        renderHeaderBranding();
+        showToast('Pengaturan identitas & keamanan berhasil disimpan.', 'success');
+      } else {
+        showToast((res && res.message) || 'Gagal menyimpan pengaturan.', 'error');
+      }
+    }
+
     function loadFormPengaturanAdmin() {
       const s = appState.settings;
       document.getElementById('setAppNama').value = s.appNama || '';
@@ -2651,32 +2769,87 @@
         <tr>
           <td class="p-2.5 font-bold text-skyMed-800 whitespace-nowrap">${escapeHtml(k.kategori)}</td>
           <td class="p-2.5">
-            <input type="text" id="kegNama_${escapeHtml(k.id)}" value="${escapeHtml(k.nama)}" class="input-3d w-full px-2.5 py-1.5 text-xs font-bold">
+            <input type="text" id="kegNama_${escapeHtml(k.id)}" value="${escapeHtml(k.nama)}"
+              onchange="simpanBarisKegiatan('${escapeHtml(k.id)}')"
+              class="input-3d w-full min-w-[180px] px-2.5 py-1.5 text-xs font-bold">
           </td>
           <td class="p-2.5">
-            <input type="text" id="kegJadwal_${escapeHtml(k.id)}" value="${escapeHtml(k.jadwal)}" class="input-3d w-full px-2.5 py-1.5 text-xs font-semibold">
+            <input type="text" id="kegJadwal_${escapeHtml(k.id)}" value="${escapeHtml(k.jadwal)}"
+              onchange="simpanBarisKegiatan('${escapeHtml(k.id)}')"
+              class="input-3d w-full min-w-[140px] px-2.5 py-1.5 text-xs font-semibold">
           </td>
           <td class="p-2.5">
-            <input type="time" id="kegJam_${escapeHtml(k.id)}" value="${escapeHtml(k.jamSelesai)}" class="input-3d px-2 py-1.5 text-xs font-bold">
+            <input type="time" id="kegJamMulai_${escapeHtml(k.id)}" value="${escapeHtml(k.jamMulai || '07:00')}"
+              onchange="simpanBarisKegiatan('${escapeHtml(k.id)}')"
+              class="input-3d px-2 py-1.5 text-xs font-bold">
           </td>
           <td class="p-2.5">
-            <select id="kegStatus_${escapeHtml(k.id)}" class="input-3d px-2 py-1.5 text-xs font-bold">
+            <input type="time" id="kegJamSelesai_${escapeHtml(k.id)}" value="${escapeHtml(k.jamSelesai)}"
+              onchange="simpanBarisKegiatan('${escapeHtml(k.id)}')"
+              class="input-3d px-2 py-1.5 text-xs font-bold">
+          </td>
+          <td class="p-2.5">
+            <select id="kegStatus_${escapeHtml(k.id)}"
+              onchange="simpanBarisKegiatan('${escapeHtml(k.id)}')"
+              class="input-3d px-2 py-1.5 text-xs font-bold">
               <option value="Aktif" ${k.statusAktif === 'Aktif' ? 'selected' : ''}>Aktif</option>
               <option value="Nonaktif" ${k.statusAktif === 'Nonaktif' ? 'selected' : ''}>Nonaktif</option>
             </select>
           </td>
-          <td class="p-2.5 text-center whitespace-nowrap space-x-1">
-            <button type="button" onclick="simpanBarisKegiatan('${escapeHtml(k.id)}')" title="Simpan Perubahan"
-              class="px-2.5 py-1.5 rounded-lg bg-skyMed-600 text-white text-xs font-extrabold hover:bg-skyMed-700">
-              <i class="fa-solid fa-floppy-disk"></i>
-            </button>
+          <td class="p-2.5 text-center whitespace-nowrap">
             <button type="button" onclick="hapusBarisKegiatan('${escapeHtml(k.id)}')" title="Hapus Kegiatan"
-              class="px-2.5 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700">
+              class="px-3 py-1.5 rounded-lg bg-rose-600 text-white text-xs font-extrabold hover:bg-rose-700 inline-flex items-center gap-1">
               <i class="fa-solid fa-trash"></i>
+              <span>Hapus</span>
             </button>
           </td>
         </tr>
       `).join('');
+    }
+
+    async function simpanBarisKegiatan(idKegiatan) {
+      const keg = appState.kegiatan.find(k => k.id === idKegiatan);
+      if (!keg) return;
+
+      const namaKegiatan = document.getElementById(`kegNama_${idKegiatan}`).value.trim();
+      const jadwalHari = document.getElementById(`kegJadwal_${idKegiatan}`).value.trim();
+      const jamMulai = document.getElementById(`kegJamMulai_${idKegiatan}`).value.trim();
+      const jamSelesai = document.getElementById(`kegJamSelesai_${idKegiatan}`).value.trim();
+      const statusAktif = document.getElementById(`kegStatus_${idKegiatan}`).value;
+
+      if (!namaKegiatan) {
+        showToast('Nama kegiatan tidak boleh kosong.', 'error');
+        document.getElementById(`kegNama_${idKegiatan}`).value = keg.nama;
+        return;
+      }
+
+      const res = await callBackend('saveKegiatan', {
+        mode: 'edit',
+        idKegiatan,
+        kategori: keg.kategori,
+        namaKegiatan,
+        jadwalHari,
+        jamMulai,
+        jamSelesai,
+        toleransiMenit: keg.toleransiMenit || 30,
+        kuotaPeriode: keg.kuotaPeriode || 0,
+        statusAktif
+      });
+
+      if (res && res.status === 'success') {
+        Object.assign(keg, {
+          nama: namaKegiatan,
+          jadwal: jadwalHari,
+          jamMulai,
+          jamSelesai,
+          statusAktif
+        });
+        setKategoriPresensi(appState.selectedKategori);
+        populateFilterKegiatanLaporan();
+        showToast('Jadwal kegiatan otomatis tersimpan.', 'success');
+      } else {
+        showToast((res && res.message) || 'Gagal memperbarui jadwal kegiatan.', 'error');
+      }
     }
 
     async function tambahKegiatanBaru(e) {
@@ -2684,7 +2857,8 @@
       const kategori = document.getElementById('newKegKategori').value;
       const namaKegiatan = document.getElementById('newKegNama').value.trim();
       const jadwalHari = document.getElementById('newKegJadwal').value.trim();
-      const jamSelesai = document.getElementById('newKegJam').value.trim();
+      const jamMulai = document.getElementById('newKegJamMulai').value.trim();
+      const jamSelesai = document.getElementById('newKegJamSelesai').value.trim();
 
       if (!namaKegiatan) return;
 
@@ -2696,6 +2870,7 @@
         kategori,
         namaKegiatan,
         jadwalHari,
+        jamMulai,
         jamSelesai,
         toleransiMenit: 30,
         kuotaPeriode: 0,
@@ -2712,6 +2887,7 @@
             nama: k.nama || k.namaKegiatan,
             sheetName: k.sheetName,
             jadwal: k.jadwal || k.jadwalHari,
+            jamMulai: k.jamMulai || '',
             jamSelesai: k.jamSelesai,
             toleransiMenit: Number(k.toleransiMenit) || 30,
             kuotaPeriode: Number(k.kuotaPeriode) || 0,
@@ -2746,6 +2922,29 @@
             showToast('Kegiatan berhasil dihapus.', 'success');
           } else {
             showToast((res && res.message) || 'Gagal menghapus kegiatan.', 'error');
+          }
+        }
+      );
+    }
+
+    function mulaiPeriodeSemesterBaru(e) {
+      e.preventDefault();
+      const periodeBaru = document.getElementById('inputPeriodeBaru').value.trim().toUpperCase();
+      if (!periodeBaru) return;
+
+      bukaKonfirmasiKustom(
+        'Arsipkan & Mulai Periode Baru?',
+        `Seluruh data presensi semester ini akan diarsipkan ke Google Drive dan periode baru "${periodeBaru}" akan dimulai.`,
+        async () => {
+          const res = await callBackend('startNewPeriod', { periodeBaru });
+          if (res && res.status === 'success') {
+            appState.settings.periodeAktif = periodeBaru;
+            appState.presensiList = [];
+            document.getElementById('inputPeriodeBaru').value = '';
+            renderHeaderBranding();
+            showToast(`Periode baru "${periodeBaru}" resmi dimulai.`, 'success');
+          } else {
+            showToast((res && res.message) || 'Gagal memulai periode baru.', 'error');
           }
         }
       );
