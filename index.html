@@ -320,23 +320,16 @@
           </div>
 
           <!-- Kolom Tambahan Sesuai Kategori -->
-          <div id="boxFieldSpiritual" class="space-y-2.5 pt-1">
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Imam</label>
-                <input type="text" id="inputNamaImam" placeholder="Contoh: Ust. H. Ahmad Muzakki"
-                  class="input-3d w-full px-3.5 py-2.5 text-xs font-semibold text-slate-800">
-              </div>
-              <div>
-                <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Pemateri</label>
-                <input type="text" id="inputNamaPemateri" placeholder="Contoh: Ust. Dr. H. Fulan, M.Ag"
-                  class="input-3d w-full px-3.5 py-2.5 text-xs font-semibold text-slate-800">
-              </div>
+          <div id="boxFieldSpiritual" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+            <div>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Nama Imam (GSSB / Nama Pemateri AIK)</label>
+              <input type="text" id="inputNamaImamPemateri" placeholder="Contoh: Ust. H. Ahmad Muzakki"
+                class="input-3d w-full px-3.5 py-2.5 text-xs font-semibold text-slate-800">
             </div>
             <div>
-              <label class="block text-[11px] font-bold text-slate-600 mb-1">Ringkasan Materi Kajian AIK (Opsional)</label>
-              <textarea id="inputRingkasanMateri" rows="2" placeholder="Tuliskan poin singkat materi kajian..."
-                class="input-3d w-full px-3.5 py-2 text-xs font-medium text-slate-800"></textarea>
+              <label class="block text-[11px] font-bold text-slate-600 mb-1">Ringkasan Singkat Materi (Khusus Kajian AIK)</label>
+              <input type="text" id="inputRingkasanMateri" placeholder="Tuliskan poin singkat materi kajian..."
+                class="input-3d w-full px-3.5 py-2.5 text-xs font-medium text-slate-800">
             </div>
           </div>
 
@@ -1844,12 +1837,9 @@
 
       const kar = appState.karyawan.find(k => k.id === idKaryawan);
       const isSpiritual = appState.selectedKategori === 'Spiritual';
-      const namaImam = isSpiritual ? document.getElementById('inputNamaImam').value.trim() : '';
-      const namaPemateri = isSpiritual ? document.getElementById('inputNamaPemateri').value.trim() : '';
+      const namaImamPemateri = isSpiritual ? document.getElementById('inputNamaImamPemateri').value.trim() : '';
       const koordinatorNs = !isSpiritual ? document.getElementById('inputKoordinatorNs').value.trim() : '';
-      const koordinatorImam = isSpiritual
-        ? [namaImam ? `Imam: ${namaImam}` : '', namaPemateri ? `Pemateri: ${namaPemateri}` : ''].filter(Boolean).join(' | ')
-        : koordinatorNs;
+      const koordinatorImam = isSpiritual ? namaImamPemateri : koordinatorNs;
       const ringkasanMateri = isSpiritual
         ? document.getElementById('inputRingkasanMateri').value.trim()
         : '';
@@ -1865,8 +1855,8 @@
         nomorUnik: kar.nomorUnik,
         namaKaryawan: kar.nama,
         metodePresensi: appState.metodePresensi,
-        namaImam,
-        namaPemateri,
+        namaImam: namaImamPemateri,
+        namaPemateri: namaImamPemateri,
         koordinatorImam,
         ringkasanMateri,
         fotoBase64: appState.compressedPhotoBase64
@@ -2354,10 +2344,8 @@
         Nomor_Unik: p.nomorUnik,
         Nama_Pegawai: p.namaKaryawan,
         Unit_Kerja: p.unit,
-        Nama_Imam: p.namaImam || '',
-        Nama_Pemateri: p.namaPemateri || (p.kategori === 'Spiritual' ? (p.koordinatorPemateri || '') : ''),
-        Koordinator: p.kategori === 'Non-Spiritual' ? (p.koordinatorPemateri || '') : '',
-        Ringkasan_Materi_AIK: p.ringkasanMateri || '',
+        Imam_Pemateri_Koordinator: p.namaImam || p.koordinatorPemateri || p.namaPemateri || '',
+        Ringkasan_Singkat_Materi_AIK: p.ringkasanMateri || '',
         Status_Waktu: p.statusWaktu || '',
         Status_Validasi: p.statusValidasi || ''
       }));
@@ -2414,8 +2402,7 @@
           <td style="border:1px solid #94A3B8;padding:5px;font-weight:700;">${escapeHtml(p.namaKaryawan)}</td>
           <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.unit)}</td>
           <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${escapeHtml(p.timestamp || p.tanggalKegiatan)}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaImam || '-')}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaPemateri || p.koordinatorPemateri || '-')}</td>
+          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaImam || p.koordinatorPemateri || p.namaPemateri || '-')}</td>
           <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.ringkasanMateri || '-')}</td>
           <td style="border:1px solid #94A3B8;padding:5px;text-align:center;font-weight:700;">${escapeHtml(p.statusValidasi)}</td>
         </tr>
@@ -2433,13 +2420,12 @@
                 <th style="border:1px solid #94A3B8;padding:6px;">Nama Lengkap &amp; Gelar</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Unit Kerja</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Waktu Tercatat</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Nama Imam</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Nama Pemateri / Koord.</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Ringkasan Materi AIK</th>
+                <th style="border:1px solid #94A3B8;padding:6px;">Nama Imam / Pemateri / Koord.</th>
+                <th style="border:1px solid #94A3B8;padding:6px;">Ringkasan Singkat Materi (AIK)</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Status</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="8" style="border:1px solid #94A3B8;padding:10px;text-align:center;">Tidak ada data</td></tr>'}</tbody>
+            <tbody>${rowsHtml || '<tr><td colspan="7" style="border:1px solid #94A3B8;padding:10px;text-align:center;">Tidak ada data</td></tr>'}</tbody>
           </table>
           ${buildTandaTanganHtml()}
         </div>
