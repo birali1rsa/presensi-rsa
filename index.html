@@ -2043,18 +2043,7 @@
         ctx.fillText('KARTU PRESENSI QR', 118, 62);
         ctx.fillStyle = '#FFFFFF';
         ctx.font = '900 24px Inter, sans-serif';
-        ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 118, 94, 300);
-
-        // Lencana CR80 Kanan Atas
-        ctx.strokeStyle = 'rgba(255,255,255,0.55)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(432, 44, 74, 34, 17);
-        ctx.stroke();
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '800 14px Inter, sans-serif';
-        ctx.textAlign = 'center';
-        ctx.fillText('CR80', 469, 66);
+        ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 118, 94, 380);
 
         // Bingkai Avatar / Foto Tengah
         ctx.fillStyle = '#FFFFFF';
@@ -2738,8 +2727,8 @@
           <!-- Konten Utama Kartu -->
           <div style="position:relative;z-index:1;height:100%;display:flex;flex-direction:column;justify-content:space-between;padding:${isLargePreview ? '4.5mm 4mm 4mm 4mm' : '3.5mm 3mm 3mm 3mm'};text-align:center;">
 
-            <!-- Baris Header: Logo RSA + Judul + Pil CR80 -->
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:1.5mm;text-align:left;">
+            <!-- Baris Header: Logo RSA + Judul -->
+            <div style="display:flex;align-items:center;justify-content:flex-start;gap:1.5mm;text-align:left;">
               <div style="display:flex;align-items:center;gap:2.2mm;min-width:0;">
                 <div style="${logoBoxSize} background:${logoBoxBg}; border:1px solid rgba(255,255,255,0.45); display:flex; align-items:center; justify-content:center; flex-shrink:0; overflow:hidden;">
                   ${logoHtml}
@@ -2753,9 +2742,6 @@
                   </div>
                 </div>
               </div>
-              <span style="padding:0.7mm 2.2mm;border-radius:999px;border:1px solid rgba(255,255,255,0.55);color:#FFFFFF;font-size:${isLargePreview ? '6.5px' : '5.5px'};font-weight:800;flex-shrink:0;">
-                CR80
-              </span>
             </div>
 
             <!-- Bingkai Avatar / Foto Tengah -->
