@@ -2103,13 +2103,22 @@
 
         const link = document.createElement('a');
         link.download = `ID_Card_QR_${kar.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
-        link.href = canvas.toDataURL('image/png');
+        try {
+          link.href = canvas.toDataURL('image/png');
+        } catch (err) {
+          if (logoImgObj) {
+            finishDraw(null);
+            return;
+          }
+          throw err;
+        }
         link.click();
         showToast('ID Card QR berhasil disimpan ke perangkat.', 'success');
       };
 
       if (appState.settings.instansiLogo) {
         const img = new Image();
+        img.crossOrigin = 'anonymous';
         img.onload = () => finishDraw(img);
         img.onerror = () => finishDraw(null);
         img.src = appState.settings.instansiLogo;
@@ -2818,6 +2827,49 @@
     // =========================================================================
     // ADMIN MENU 4: LOGO, PENGATURAN JADWAL & MULAI PERIODE BARU
     // =========================================================================
+    function compressLogoToSafeDataUrl(img) {
+      const MAX_CHARS = 40000; // Batas aman di bawah limit 50.000 karakter per sel Google Sheets
+      const dims = [160, 120, 96];
+
+      for (let i = 0; i < dims.length; i++) {
+        const maxDim = dims[i];
+        let w = img.width;
+        let h = img.height;
+        if (w > maxDim || h > maxDim) {
+          if (w > h) {
+            h = Math.round((h * maxDim) / w);
+            w = maxDim;
+          } else {
+            w = Math.round((w * maxDim) / h);
+            h = maxDim;
+          }
+        }
+        const canvas = document.createElement('canvas');
+        canvas.width = w;
+        canvas.height = h;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h);
+
+        // Pertahankan format PNG transparan jika ukurannya di bawah batas sel
+        const pngUrl = canvas.toDataURL('image/png');
+        if (pngUrl.length <= MAX_CHARS) return pngUrl;
+
+        // Gunakan WebP agar latar transparan tetap terjaga dengan ukuran jauh lebih ringkas
+        const webpUrl = canvas.toDataURL('image/webp', 0.85);
+        if (webpUrl.startsWith('data:image/webp') && webpUrl.length <= MAX_CHARS) return webpUrl;
+      }
+
+      // Fallback terakhir jika logo sangat kompleks
+      const fallbackCanvas = document.createElement('canvas');
+      fallbackCanvas.width = 96;
+      fallbackCanvas.height = 96;
+      const fCtx = fallbackCanvas.getContext('2d');
+      fCtx.fillStyle = '#FFFFFF';
+      fCtx.fillRect(0, 0, 96, 96);
+      fCtx.drawImage(img, 0, 0, 96, 96);
+      return fallbackCanvas.toDataURL('image/jpeg', 0.8);
+    }
+
     function handleUploadLogoInstansi(event, autoSaveImmediately = false) {
       const file = event.target.files && event.target.files[0];
       if (!file) return;
@@ -2826,24 +2878,7 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = async () => {
-          const maxDim = 256;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
-          const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-          const logoDataUrl = canvas.toDataURL('image/png');
+          const logoDataUrl = compressLogoToSafeDataUrl(img);
           appState.pendingLogoBase64 = logoDataUrl;
           appState.settings.instansiLogo = logoDataUrl;
           try {
@@ -2863,10 +2898,10 @@
               appState.pendingLogoBase64 = null;
               showToast('Logo RSA berhasil ditambahkan ke ID Card & tersimpan!', 'success');
             } else {
-              showToast('Logo RSA diterapkan pada ID Card.', 'info');
+              showToast((res && res.message) || 'Logo RSA diterapkan pada ID Card.', 'info');
             }
           } else {
-            showToast('Logo berhasil dimuat ke Header & ID Card. Klik Simpan Identitas & Keamanan.', 'info');
+            showToast('Logo siap disimpan. Klik Simpan Identitas & Keamanan.', 'info');
           }
         };
         img.src = e.target.result;
