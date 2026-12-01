@@ -269,13 +269,13 @@
           </select>
         </div>
 
-        <div class="px-3.5 py-2.5 rounded-xl bg-sky-50/90 border border-sky-200 flex items-center gap-2 text-xs font-bold text-skySoft-800">
+        <div class="px-3.5 py-2 rounded-xl bg-sky-50/90 border border-sky-200/80 flex items-center gap-2 text-[11px] font-bold text-skySoft-800">
           <i class="fa-regular fa-clock text-skySoft-600 shrink-0"></i>
           <span id="infoJadwalSatuBaris" class="truncate">-</span>
         </div>
       </div>
 
-      <!-- LANGKAH 2: IDENTIFIKASI PEGAWAI (SCAN QR / CARI NAMA) -->
+      <!-- LANGKAH 2: IDENTIFIKASI PEGAWAI (SCAN QR / UPLOAD QR / CARI NAMA) -->
       <div id="stepCardIdentifikasiPegawai" class="clay-card p-5 space-y-3.5 relative" style="z-index: 30;">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
@@ -285,16 +285,22 @@
           <span id="badgeMetodeIdentifikasi" class="px-2.5 py-1 rounded-full bg-sky-100 text-skySoft-800 text-[11px] font-extrabold">Cari Nama</span>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
+        <div class="grid grid-cols-3 gap-2">
           <button type="button" onclick="openFullscreenScanner()"
-            class="btn-sky-3d py-3 px-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2">
+            class="btn-sky-3d py-3 px-2.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5">
             <i class="fa-solid fa-qrcode"></i>
-            <span>Scan QR ID Card</span>
+            <span>Scan QR</span>
           </button>
+          <label
+            class="clay-pill py-3 px-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-skySoft-800 flex items-center justify-center gap-1.5 cursor-pointer hover:bg-sky-50">
+            <i class="fa-solid fa-upload text-skySoft-600"></i>
+            <span>Upload QR</span>
+            <input type="file" id="inputUploadQrImage" accept="image/*" onchange="handleUploadQrImage(event)" class="hidden">
+          </label>
           <button type="button" onclick="fokusCariNamaPegawai()"
-            class="clay-pill py-3 px-3 rounded-2xl text-xs sm:text-sm font-extrabold text-skySoft-800 flex items-center justify-center gap-2">
+            class="clay-pill py-3 px-2.5 rounded-2xl text-xs sm:text-sm font-extrabold text-skySoft-800 flex items-center justify-center gap-1.5 hover:bg-sky-50">
             <i class="fa-solid fa-magnifying-glass text-skySoft-600"></i>
-            <span>Cari Nama / Unit</span>
+            <span>Cari Nama</span>
           </button>
         </div>
 
@@ -352,17 +358,10 @@
         </div>
 
         <!-- Input Khusus Kategori Spiritual -->
-        <div id="boxInputSpiritual" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="inputNamaImam" class="block text-[11px] font-extrabold text-slate-600 mb-1">Nama Imam / Pemimpin Tadarus</label>
-            <input type="text" id="inputNamaImam" placeholder="Contoh: Ust. Ahmad / Imam Shalat"
-              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
-          </div>
-          <div>
-            <label for="inputNamaPemateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Nama Pemateri / Ustadz</label>
-            <input type="text" id="inputNamaPemateri" placeholder="Contoh: Ust. Ilung / Pemateri Kajian"
-              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
-          </div>
+        <div id="boxInputSpiritual">
+          <label for="inputNamaImamPemateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Nama Imam (GSSB / Nama Pemateri AIK)</label>
+          <input type="text" id="inputNamaImamPemateri" placeholder="Contoh: Ust. Ahmad / Pemateri Kajian AIK"
+            class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
         </div>
 
         <!-- Input Khusus Kategori Non-Spiritual -->
@@ -373,8 +372,8 @@
         </div>
 
         <div>
-          <label for="inputRingkasanMateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Ringkasan Materi / Catatan Kegiatan</label>
-          <textarea id="inputRingkasanMateri" rows="2" placeholder="Tuliskan ringkasan singkat materi kajian atau kegiatan hari ini..."
+          <label for="inputRingkasanMateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Ringkasan Singkat Materi (Khusus Kajian AIK)</label>
+          <textarea id="inputRingkasanMateri" rows="2" placeholder="Tuliskan ringkasan singkat materi kajian AIK..."
             class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900 resize-none"></textarea>
         </div>
 
@@ -1534,11 +1533,13 @@
       const idKeg = document.getElementById('selectKegiatanPresensi').value;
       const keg = appState.kegiatan.find(k => k.id === idKeg);
       const infoEl = document.getElementById('infoJadwalSatuBaris');
-      if (keg) {
-        const jamStr = keg.jamMulai ? `${keg.jamMulai} - ${keg.jamSelesai} WIB` : `Selesai ${keg.jamSelesai} WIB`;
-        infoEl.textContent = `${keg.jadwal} (${jamStr})`;
-      } else {
-        infoEl.textContent = '-';
+      if (infoEl) {
+        if (keg) {
+          const jamStr = keg.jamMulai ? `${keg.jamMulai} - ${keg.jamSelesai} WIB` : `Selesai ${keg.jamSelesai} WIB`;
+          infoEl.textContent = `${keg.jadwal} (${jamStr})`;
+        } else {
+          infoEl.textContent = '-';
+        }
       }
       evaluasiStatusPegawaiPadaKegiatan();
     }
@@ -1893,7 +1894,74 @@
       scannerAnimFrame = requestAnimationFrame(scanQrFrameLoop);
     }
 
-    function handleScannedQrPayload(rawData) {
+    function decodeQrFromImageElement(img) {
+      if (typeof jsQR !== 'function') return null;
+      const canvas = document.createElement('canvas');
+      const ctx = canvas.getContext('2d', { willReadFrequently: true });
+
+      const tryScanRegion = (sx, sy, sw, sh, targetMaxDim) => {
+        const scale = Math.min(1, targetMaxDim / Math.max(sw, sh));
+        const cw = Math.max(1, Math.round(sw * scale));
+        const ch = Math.max(1, Math.round(sh * scale));
+        canvas.width = cw;
+        canvas.height = ch;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.fillRect(0, 0, cw, ch);
+        ctx.drawImage(img, sx, sy, sw, sh, 0, 0, cw, ch);
+        const imgData = ctx.getImageData(0, 0, cw, ch);
+        return jsQR(imgData.data, imgData.width, imgData.height, { inversionAttempts: 'attemptBoth' });
+      };
+
+      // 1. Pindai gambar penuh resolusi tinggi
+      let found = tryScanRegion(0, 0, img.width, img.height, 1400);
+      if (found && found.data) return found.data;
+
+      // 2. Pindai bagian bawah kartu (area QR pada ID Card vertikal)
+      if (img.height > img.width) {
+        const cropY = Math.floor(img.height * 0.45);
+        found = tryScanRegion(0, cropY, img.width, img.height - cropY, 1000);
+        if (found && found.data) return found.data;
+      }
+
+      // 3. Pindai skala sedang sebagai cadangan
+      found = tryScanRegion(0, 0, img.width, img.height, 720);
+      return (found && found.data) ? found.data : null;
+    }
+
+    function handleUploadQrImage(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          let qrText = decodeQrFromImageElement(img);
+
+          if (!qrText && 'BarcodeDetector' in window) {
+            try {
+              const detector = new window.BarcodeDetector({ formats: ['qr_code'] });
+              const barcodes = await detector.detect(img);
+              if (barcodes && barcodes.length > 0 && barcodes[0].rawValue) {
+                qrText = barcodes[0].rawValue;
+              }
+            } catch (err) {}
+          }
+
+          if (qrText) {
+            handleScannedQrPayload(qrText, 'Upload QR Code');
+          } else {
+            showToast('Kode QR tidak terdeteksi pada gambar. Pastikan gambar QR ID Card jelas dan tidak terpotong.', 'error');
+          }
+        };
+        img.onerror = () => showToast('Gagal membaca file gambar QR.', 'error');
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleScannedQrPayload(rawData, metode = 'Scan QR Code') {
       let kodeCari = String(rawData || '').trim();
       try {
         const parsed = JSON.parse(kodeCari);
@@ -1908,7 +1976,7 @@
 
       closeFullscreenScanner();
       if (found) {
-        setPegawaiTerpilihById(found.id, 'Scan QR Code');
+        setPegawaiTerpilihById(found.id, metode);
         showToast(`QR Terbaca: ${found.nama}`, 'success');
       } else {
         showToast(`Kode QR "${kodeCari}" tidak terdaftar pada master pegawai.`, 'error');
@@ -1920,35 +1988,31 @@
     // =========================================================================
     function handleFotoBuktiChange(event) {
       const file = event.target.files && event.target.files[0];
-      event.target.value = '';
       if (!file) return;
 
       const reader = new FileReader();
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const maxDim = 960;
-          let w = img.width;
-          let h = img.height;
-          if (w > maxDim || h > maxDim) {
-            if (w > h) {
-              h = Math.round((h * maxDim) / w);
-              w = maxDim;
-            } else {
-              w = Math.round((w * maxDim) / h);
-              h = maxDim;
-            }
-          }
+          const maxDim = 1080;
+          const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
           const canvas = document.createElement('canvas');
-          canvas.width = w;
-          canvas.height = h;
-          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
+          canvas.width = Math.max(1, Math.round(img.width * scale));
+          canvas.height = Math.max(1, Math.round(img.height * scale));
+          const ctx = canvas.getContext('2d');
+          ctx.fillStyle = '#FFFFFF';
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
 
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.8);
           appState.fotoBuktiBase64 = compressedDataUrl;
-          document.getElementById('imgPreviewFotoBukti').src = compressedDataUrl;
-          document.getElementById('previewFotoBuktiBox').classList.remove('hide');
+
+          const previewImg = document.getElementById('imgPreviewFotoBukti');
+          const previewBox = document.getElementById('previewFotoBuktiBox');
+          if (previewImg) previewImg.src = compressedDataUrl;
+          if (previewBox) previewBox.classList.remove('hide');
         };
+        img.onerror = () => showToast('Gagal memproses gambar bukti kehadiran.', 'error');
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
@@ -1956,23 +2020,28 @@
 
     function clearFotoBukti() {
       appState.fotoBuktiBase64 = '';
-      document.getElementById('imgPreviewFotoBukti').src = '';
-      document.getElementById('previewFotoBuktiBox').classList.add('hide');
+      const camInp = document.getElementById('inputFotoBuktiCamera');
+      const galInp = document.getElementById('inputFotoBuktiGallery');
+      const previewImg = document.getElementById('imgPreviewFotoBukti');
+      const previewBox = document.getElementById('previewFotoBuktiBox');
+      if (camInp) camInp.value = '';
+      if (galInp) galInp.value = '';
+      if (previewImg) previewImg.src = '';
+      if (previewBox) previewBox.classList.add('hide');
     }
 
     async function submitPresensiPegawai(event) {
       event.preventDefault();
 
-      const idKegiatan = document.getElementById('selectKegiatanPresensi').value;
-      const keg = appState.kegiatan.find(k => k.id === idKegiatan);
+      const idKeg = document.getElementById('selectKegiatanPresensi').value;
+      const keg = appState.kegiatan.find(k => k.id === idKeg);
       if (!keg) {
         showToast('Silakan pilih kegiatan terlebih dahulu.', 'error');
         return;
       }
 
       if (!appState.selectedPegawaiId) {
-        showToast('Silakan pindai QR atau pilih nama pegawai terlebih dahulu.', 'error');
-        fokusCariNamaPegawai();
+        showToast('Silakan pilih atau pindai identitas pegawai terlebih dahulu.', 'error');
         return;
       }
 
@@ -1982,8 +2051,7 @@
         return;
       }
 
-      const namaImam = document.getElementById('inputNamaImam').value.trim();
-      const namaPemateri = document.getElementById('inputNamaPemateri').value.trim();
+      const namaImamPemateri = document.getElementById('inputNamaImamPemateri').value.trim();
       const koordinatorImam = document.getElementById('inputKoordinatorKegiatan').value.trim();
       const ringkasanMateri = document.getElementById('inputRingkasanMateri').value.trim();
 
@@ -2005,9 +2073,9 @@
           nomorUnik: kar.nomorUnik,
           namaKaryawan: kar.nama,
           metodePresensi: appState.metodePresensi,
-          namaImam,
-          namaPemateri,
-          koordinatorImam,
+          namaImam: keg.kategori === 'Spiritual' ? namaImamPemateri : '',
+          namaPemateri: '',
+          koordinatorImam: keg.kategori === 'Spiritual' ? namaImamPemateri : koordinatorImam,
           ringkasanMateri,
           fotoBase64: appState.fotoBuktiBase64
         });
@@ -2048,8 +2116,7 @@
           document.getElementById('rcpStatus').textContent = appState.lastReceipt.status;
           document.getElementById('modalBuktiPresensiSukses').classList.remove('hide');
 
-          document.getElementById('inputNamaImam').value = '';
-          document.getElementById('inputNamaPemateri').value = '';
+          document.getElementById('inputNamaImamPemateri').value = '';
           document.getElementById('inputKoordinatorKegiatan').value = '';
           document.getElementById('inputRingkasanMateri').value = '';
           clearFotoBukti();
@@ -2068,64 +2135,67 @@
     }
 
     function downloadReceiptPng() {
-      if (!appState.lastReceipt) return;
-      const r = appState.lastReceipt;
+      const rcp = appState.lastReceipt;
+      if (!rcp) return;
+
       const canvas = document.createElement('canvas');
-      canvas.width = 720;
-      canvas.height = 540;
+      canvas.width = 640;
+      canvas.height = 460;
       const ctx = canvas.getContext('2d');
 
       ctx.fillStyle = '#F0F9FF';
-      ctx.fillRect(0, 0, 720, 540);
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
 
       ctx.fillStyle = '#0284C7';
-      ctx.fillRect(0, 0, 720, 120);
+      ctx.fillRect(0, 0, canvas.width, 92);
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.font = 'bold 26px Inter, Arial, sans-serif';
-      ctx.fillText('BUKTI PRESENSI KEGIATAN', 40, 56);
-      ctx.font = '600 16px Inter, Arial, sans-serif';
+      ctx.font = 'bold 22px sans-serif';
+      ctx.fillText('BUKTI PRESENSI KEGIATAN', 32, 44);
+      ctx.font = '600 14px sans-serif';
       ctx.fillStyle = '#E0F2FE';
-      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 40, 88);
-
-      ctx.fillStyle = '#FFFFFF';
-      ctx.fillRect(36, 145, 648, 355);
-      ctx.strokeStyle = '#BAE6FD';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(36, 145, 648, 355);
+      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 32, 70);
 
       const rows = [
-        ['Nama Pegawai', r.nama],
-        ['Unit / Instalasi', r.unit],
-        ['Kegiatan', r.kegiatan],
-        ['Waktu Tercatat', r.waktu],
-        ['Status Validasi', r.status]
+        ['Nama Pegawai', rcp.nama],
+        ['Unit / Instalasi', rcp.unit],
+        ['Kegiatan', rcp.kegiatan],
+        ['Waktu Tercatat', rcp.waktu],
+        ['Status Validasi', rcp.status]
       ];
-      rows.forEach((pair, idx) => {
-        const y = 195 + idx * 62;
-        ctx.fillStyle = '#64748B';
-        ctx.font = '600 15px Inter, Arial, sans-serif';
-        ctx.fillText(pair[0], 60, y);
 
-        ctx.fillStyle = idx === 4 ? '#059669' : '#0F172A';
-        ctx.font = 'bold 17px Inter, Arial, sans-serif';
-        ctx.fillText(String(pair[1]).substring(0, 44), 240, y);
+      let y = 142;
+      rows.forEach(([label, val]) => {
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 13px sans-serif';
+        ctx.fillText(label, 32, y);
+
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 15px sans-serif';
+        ctx.fillText(String(val || '-').substring(0, 48), 210, y);
+
+        ctx.strokeStyle = '#BAE6FD';
+        ctx.beginPath();
+        ctx.moveTo(32, y + 18);
+        ctx.lineTo(608, y + 18);
+        ctx.stroke();
+        y += 56;
       });
 
       const link = document.createElement('a');
-      link.download = `Bukti_Presensi_${r.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+      link.download = `Bukti_Presensi_${String(rcp.nama || 'Pegawai').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
     }
 
     // =========================================================================
-    // KARTU ID PEGAWAI TUNGGAL, RENDER QR & EKSPOR PNG
+    // HELPER RENDER QR & KARTU ID CARD PEGAWAI (PNG)
     // =========================================================================
-    function renderQrToElement(container, text, size = 110) {
-      if (!container) return;
-      container.innerHTML = '';
+    function renderQrToElement(containerEl, text, size = 120) {
+      if (!containerEl) return;
+      containerEl.innerHTML = '';
       if (typeof QRCode === 'function') {
-        new QRCode(container, {
+        new QRCode(containerEl, {
           text: String(text || 'RSA-2026-001'),
           width: size,
           height: size,
@@ -2133,13 +2203,6 @@
           colorLight: '#FFFFFF',
           correctLevel: QRCode.CorrectLevel.M
         });
-        setTimeout(() => {
-          const canvas = container.querySelector('canvas');
-          const img = container.querySelector('img');
-          if (canvas && img) {
-            img.remove();
-          }
-        }, 30);
       }
     }
 
@@ -2149,14 +2212,159 @@
       return box.querySelector('canvas') || box.querySelector('img');
     }
 
-    function renderEmployeeSingleIdCard() {
-      const sel = document.getElementById('selectPegawaiIdCard');
-      const stage = document.getElementById('empSingleIdCardStage');
-      if (!stage) return;
+    function wrapCanvasLines(ctx, text, maxWidth) {
+      const words = String(text || '').split(/\s+/);
+      const lines = [];
+      let current = '';
+      words.forEach((word) => {
+        const testLine = current ? `${current} ${word}` : word;
+        if (ctx.measureText(testLine).width > maxWidth && current) {
+          lines.push(current);
+          current = word;
+        } else {
+          current = testLine;
+        }
+      });
+      if (current) lines.push(current);
+      return lines;
+    }
 
-      const kar = appState.karyawan.find(k => k.id === (sel && sel.value)) || appState.karyawan[0];
+    function renderCardPngForEmployee(kar, qrSourceEl) {
       if (!kar) return;
-      if (sel && sel.value !== kar.id) sel.value = kar.id;
+
+      const canvas = document.createElement('canvas');
+      canvas.width = 540;
+      canvas.height = 856;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, 856);
+      bgGrad.addColorStop(0, '#F0F9FF');
+      bgGrad.addColorStop(1, '#E0F2FE');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, 540, 856);
+
+      // Header Diagonal Biru
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(540, 0);
+      ctx.lineTo(540, 175);
+      ctx.lineTo(0, 295);
+      ctx.closePath();
+      const hdrGrad = ctx.createLinearGradient(0, 0, 540, 295);
+      hdrGrad.addColorStop(0, '#0088CC');
+      hdrGrad.addColorStop(1, '#19A7EB');
+      ctx.fillStyle = hdrGrad;
+      ctx.fill();
+      ctx.restore();
+
+      ctx.fillStyle = '#E0F2FE';
+      ctx.font = 'bold 17px sans-serif';
+      ctx.fillText('KARTU PRESENSI QR', 42, 92);
+
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = 'bold 26px sans-serif';
+      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 42, 126);
+
+      // Bingkai Foto / Avatar Tengah
+      const drawRestOfCard = () => {
+        ctx.textAlign = 'center';
+
+        // Badge Nomor Unik
+        ctx.fillStyle = '#E0F2FE';
+        ctx.beginPath();
+        ctx.roundRect(145, 368, 250, 38, 19);
+        ctx.fill();
+        ctx.fillStyle = '#0369A1';
+        ctx.font = 'bold 20px monospace';
+        ctx.fillText(kar.nomorUnik, 270, 394);
+
+        // Nama Pegawai
+        ctx.fillStyle = '#0F172A';
+        ctx.font = 'bold 25px sans-serif';
+        const nameLines = wrapCanvasLines(ctx, kar.nama, 450).slice(0, 2);
+        let textY = 444;
+        nameLines.forEach((line) => {
+          ctx.fillText(line, 270, textY);
+          textY += 32;
+        });
+
+        // Unit / Instalasi
+        ctx.fillStyle = '#475569';
+        ctx.font = '600 19px sans-serif';
+        ctx.fillText(String(kar.unit || '').substring(0, 42), 270, textY + 6);
+
+        // Kotak QR Code
+        const qrBoxY = textY + 28;
+        ctx.fillStyle = '#FFFFFF';
+        ctx.strokeStyle = '#BAE6FD';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(145, qrBoxY, 250, 250, 22);
+        ctx.fill();
+        ctx.stroke();
+
+        if (qrSourceEl) {
+          ctx.drawImage(qrSourceEl, 165, qrBoxY + 20, 210, 210);
+        }
+
+        // Periode Bawah
+        ctx.fillStyle = '#64748B';
+        ctx.font = 'bold 14px monospace';
+        ctx.fillText(`PERIODE: ${(appState.settings.periodeAktif || '').toUpperCase()}`, 270, 824);
+        ctx.textAlign = 'left';
+
+        const link = document.createElement('a');
+        link.download = `${kar.nomorUnik}_${String(kar.nama || 'Pegawai').replace(/[^a-zA-Z0-9]/g, '_')}_IDCard.png`;
+        link.href = canvas.toDataURL('image/png');
+        link.click();
+      };
+
+      // Avatar Box (198, 204, 144, 144)
+      ctx.save();
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(198, 204, 144, 144, 32);
+      ctx.fill();
+      ctx.clip();
+
+      if (kar.foto) {
+        const avatarImg = new Image();
+        avatarImg.crossOrigin = 'anonymous';
+        avatarImg.onload = () => {
+          ctx.drawImage(avatarImg, 198, 204, 144, 144);
+          ctx.restore();
+          drawRestOfCard();
+        };
+        avatarImg.onerror = () => {
+          ctx.restore();
+          drawRestOfCard();
+        };
+        avatarImg.src = kar.foto;
+      } else {
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath();
+        ctx.arc(270, 256, 22, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#0095D9';
+        ctx.beginPath();
+        ctx.moveTo(248, 288);
+        ctx.lineTo(292, 288);
+        ctx.lineTo(270, 322);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+        drawRestOfCard();
+      }
+    }
+
+    function renderEmployeeSingleIdCard() {
+      const stage = document.getElementById('empSingleIdCardStage');
+      const sel = document.getElementById('selectPegawaiIdCard');
+      if (!stage || !sel) return;
+
+      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
+      if (!kar) return;
 
       stage.innerHTML = buildVerticalCardHtml(kar, 'empSingleQrBox', false, 'screen-large');
       renderQrToElement(document.getElementById('empSingleQrBox'), kar.nomorUnik, 128);
@@ -2164,139 +2372,38 @@
 
     function downloadEmployeeIdCardPng() {
       const sel = document.getElementById('selectPegawaiIdCard');
-      const kar = appState.karyawan.find(k => k.id === (sel && sel.value)) || appState.karyawan[0];
-      if (!kar) return;
+      const kar = appState.karyawan.find(k => k.id === (sel ? sel.value : '')) || appState.karyawan[0];
       const qrSrc = getQrSourceElement('#empSingleQrBox');
       renderCardPngForEmployee(kar, qrSrc);
     }
 
-    function renderCardPngForEmployee(kar, qrSrc) {
-      if (!kar) return;
-      const W = 648;
-      const H = 1026;
-      const canvas = document.createElement('canvas');
-      canvas.width = W;
-      canvas.height = H;
-      const ctx = canvas.getContext('2d');
+    // =========================================================================
+    // AUTENTIKASI & NAVIGASI PANEL ADMINISTRATOR
+    // =========================================================================
+    function updateAdminHeaderState() {
+      const icon = document.getElementById('iconAdminLock');
+      const label = document.getElementById('labelAdminButton');
+      const adminWs = document.getElementById('adminWorkspace');
+      const isCurrentlyViewingAdmin = adminWs && !adminWs.classList.contains('hide');
 
-      const gradBg = ctx.createLinearGradient(0, 0, 0, H);
-      gradBg.addColorStop(0, '#F0F9FF');
-      gradBg.addColorStop(1, '#E0F2FE');
-      ctx.fillStyle = gradBg;
-      ctx.fillRect(0, 0, W, H);
-
-      ctx.save();
-      ctx.beginPath();
-      ctx.moveTo(0, 0);
-      ctx.lineTo(W, 0);
-      ctx.lineTo(W, 210);
-      ctx.lineTo(0, 355);
-      ctx.closePath();
-      const gradTop = ctx.createLinearGradient(0, 0, W, 300);
-      gradTop.addColorStop(0, '#0088CC');
-      gradTop.addColorStop(1, '#19A7EB');
-      ctx.fillStyle = gradTop;
-      ctx.fill();
-      ctx.restore();
-
-      ctx.fillStyle = '#E0F2FE';
-      ctx.font = 'bold 20px Inter, Arial, sans-serif';
-      ctx.fillText('KARTU PRESENSI QR', 48, 125);
-      ctx.fillStyle = '#FFFFFF';
-      ctx.font = '900 30px Inter, Arial, sans-serif';
-      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 48, 165);
-
-      const drawCardBody = () => {
-        ctx.fillStyle = '#E0F2FE';
-        ctx.beginPath();
-        ctx.roundRect(W / 2 - 140, 445, 280, 46, 23);
-        ctx.fill();
-
-        ctx.fillStyle = '#0369A1';
-        ctx.font = 'bold 24px monospace';
-        ctx.textAlign = 'center';
-        ctx.fillText(kar.nomorUnik, W / 2, 476);
-
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '800 30px Inter, Arial, sans-serif';
-        ctx.fillText(kar.nama.substring(0, 34), W / 2, 540);
-
-        ctx.fillStyle = '#475569';
-        ctx.font = '600 23px Inter, Arial, sans-serif';
-        ctx.fillText(kar.unit.substring(0, 38), W / 2, 580);
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.strokeStyle = '#BAE6FD';
-        ctx.lineWidth = 4;
-        ctx.beginPath();
-        ctx.roundRect(W / 2 - 145, 615, 290, 290, 26);
-        ctx.fill();
-        ctx.stroke();
-
-        if (qrSrc) {
-          ctx.drawImage(qrSrc, W / 2 - 125, 635, 250, 250);
-        }
-
-        ctx.fillStyle = '#64748B';
-        ctx.font = 'bold 19px monospace';
-        ctx.fillText(`PERIODE: ${(appState.settings.periodeAktif || '').toUpperCase()}`, W / 2, 955);
-
-        const link = document.createElement('a');
-        link.download = `ID_Card_${kar.nomorUnik}_${kar.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
-        link.href = canvas.toDataURL('image/png');
-        link.click();
-        showToast('ID Card QR berhasil disimpan ke perangkat!', 'success');
-      };
-
-      const boxX = W / 2 - 86;
-      const boxY = 240;
-      const boxS = 172;
-      ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(boxX, boxY, boxS, boxS, 38);
-      ctx.fill();
-
-      if (kar.foto) {
-        const pImg = new Image();
-        pImg.crossOrigin = 'anonymous';
-        pImg.onload = () => {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(boxX + 6, boxY + 6, boxS - 12, boxS - 12, 32);
-          ctx.clip();
-          ctx.drawImage(pImg, boxX + 6, boxY + 6, boxS - 12, boxS - 12);
-          ctx.restore();
-          drawCardBody();
-        };
-        pImg.onerror = () => drawCardBody();
-        pImg.src = kar.foto;
+      if (appState.isAdmin) {
+        if (icon) icon.className = isCurrentlyViewingAdmin ? 'fa-solid fa-user-check text-skySoft-600' : 'fa-solid fa-unlock text-emerald-600';
+        if (label) label.textContent = isCurrentlyViewingAdmin ? 'Mode Pegawai' : 'Panel Admin';
       } else {
-        ctx.fillStyle = '#FDE047';
-        ctx.beginPath();
-        ctx.arc(W / 2, boxY + 66, 26, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.fillStyle = '#0095D9';
-        ctx.beginPath();
-        ctx.moveTo(W / 2 - 28, boxY + 104);
-        ctx.lineTo(W / 2 + 28, boxY + 104);
-        ctx.lineTo(W / 2, boxY + 144);
-        ctx.closePath();
-        ctx.fill();
-        drawCardBody();
+        if (icon) icon.className = 'fa-solid fa-lock text-skySoft-600';
+        if (label) label.textContent = 'Admin';
       }
     }
 
-    // =========================================================================
-    // LOGIN & NAVIGASI PANEL ADMINISTRATOR
-    // =========================================================================
     function handleAdminButtonClick() {
       if (appState.isAdmin) {
+        const empWs = document.getElementById('employeeWorkspace');
         const adminWs = document.getElementById('adminWorkspace');
-        const isCurrentlyHidden = adminWs.classList.contains('hide');
-        adminWs.classList.toggle('hide', !isCurrentlyHidden);
-        document.getElementById('employeeWorkspace').classList.toggle('hide', isCurrentlyHidden);
-        if (isCurrentlyHidden) {
+        const showAdmin = adminWs.classList.contains('hide');
+        empWs.classList.toggle('hide', showAdmin);
+        adminWs.classList.toggle('hide', !showAdmin);
+        updateAdminHeaderState();
+        if (showAdmin) {
           switchAdminTab(appState.activeAdminTab || 'laporan');
         }
         return;
@@ -2312,32 +2419,35 @@
 
     async function submitAdminLogin(event) {
       event.preventDefault();
-      const pass = document.getElementById('inputAdminPasswordModal').value.trim();
-      if (!pass) return;
-
+      const passInput = document.getElementById('inputAdminPasswordModal');
       const btn = document.getElementById('btnSubmitAdminLogin');
+      const password = passInput.value.trim();
+      if (!password) return;
+
+      const prevText = btn.textContent;
       btn.disabled = true;
       btn.textContent = 'Memverifikasi...';
 
       try {
-        const res = await callBackend('verifyAdmin', { password: pass });
+        const res = await callBackend('verifyAdmin', { password, pin: password });
         if (res && res.status === 'success') {
           appState.isAdmin = true;
           appState.adminToken = (res.data && res.data.token) || 'admin-session';
           sessionStorage.setItem('rsa_admin_token', appState.adminToken);
+
           closeModalAdminLogin();
-          updateAdminHeaderState();
           document.getElementById('employeeWorkspace').classList.add('hide');
           document.getElementById('adminWorkspace').classList.remove('hide');
+          updateAdminHeaderState();
           switchAdminTab('laporan');
           await refreshAdminDataFromServer();
-          showToast('Selamat datang di Panel Administrator!', 'success');
+          showToast('Berhasil masuk ke Panel Administrator.', 'success');
         } else {
           showToast((res && res.message) || 'Password Admin salah!', 'error');
         }
       } finally {
         btn.disabled = false;
-        btn.textContent = 'Masuk Panel Admin';
+        btn.textContent = prevText;
       }
     }
 
@@ -2345,54 +2455,42 @@
       appState.isAdmin = false;
       appState.adminToken = '';
       sessionStorage.removeItem('rsa_admin_token');
-      updateAdminHeaderState();
       document.getElementById('adminWorkspace').classList.add('hide');
       document.getElementById('employeeWorkspace').classList.remove('hide');
-      showToast('Anda telah keluar dari Mode Administrator.', 'info');
-    }
-
-    function updateAdminHeaderState() {
-      const ico = document.getElementById('iconAdminLock');
-      const lbl = document.getElementById('labelAdminButton');
-      if (appState.isAdmin) {
-        ico.className = 'fa-solid fa-unlock text-emerald-600';
-        lbl.textContent = 'Panel Admin';
-      } else {
-        ico.className = 'fa-solid fa-lock text-skySoft-600';
-        lbl.textContent = 'Admin';
-      }
+      updateAdminHeaderState();
+      showToast('Keluar dari mode Administrator.', 'info');
     }
 
     function switchAdminTab(tab) {
       appState.activeAdminTab = tab;
       const tabs = ['laporan', 'pegawai', 'idcard', 'pengaturan'];
-      const mapView = {
+      const viewMap = {
         laporan: 'adminViewLaporan',
         pegawai: 'adminViewPegawai',
         idcard: 'adminViewIdCard',
         pengaturan: 'adminViewPengaturan'
       };
-      const mapBtn = {
+      const btnMap = {
         laporan: 'adminTabBtnLaporan',
         pegawai: 'adminTabBtnPegawai',
         idcard: 'adminTabBtnIdCard',
         pengaturan: 'adminTabBtnPengaturan'
       };
 
-      tabs.forEach(t => {
-        const viewEl = document.getElementById(mapView[t]);
-        const btnEl = document.getElementById(mapBtn[t]);
-        const active = t === tab;
-        if (viewEl) viewEl.classList.toggle('hide', !active);
+      tabs.forEach((t) => {
+        const viewEl = document.getElementById(viewMap[t]);
+        const btnEl = document.getElementById(btnMap[t]);
+        if (viewEl) viewEl.classList.toggle('hide', t !== tab);
         if (btnEl) {
-          btnEl.className = active
+          btnEl.className = t === tab
             ? 'btn-sky-3d py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2'
             : 'clay-pill py-2.5 px-3 rounded-2xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2';
         }
       });
 
       if (tab === 'laporan') {
-        onFilterLapKategoriChange();
+        populateFilterLapKegiatan();
+        renderAdminPresensiTable();
       } else if (tab === 'pegawai') {
         renderAdminPegawaiTable();
       } else if (tab === 'idcard') {
@@ -2404,46 +2502,48 @@
       }
     }
 
-    // =========================================================================
-    // MENU ADMIN 1: LAPORAN ABSENSI, VALIDASI & CETAK A4 RESMI
-    // =========================================================================
     async function refreshAdminDataFromServer() {
       const res = await callBackend('getAdminData', { periode: appState.settings.periodeAktif });
       if (res && res.status === 'success' && Array.isArray(res.data)) {
         appState.presensiList = res.data;
+        populateFilterLapKegiatan();
         renderAdminPresensiTable();
-        showToast('Data laporan absensi berhasil dimuat ulang.', 'success');
-      } else {
-        renderAdminPresensiTable();
+        showToast('Data laporan presensi diperbarui.', 'success');
+      } else if (res && res.authRequired) {
+        logoutAdminMode();
+        showToast(res.message || 'Sesi Admin berakhir, silakan login kembali.', 'error');
       }
     }
 
+    // =========================================================================
+    // MENU ADMIN 1: FILTER & TABEL LAPORAN PRESENSI
+    // =========================================================================
+    function populateFilterLapKegiatan() {
+      const kat = document.getElementById('filterLapKategori').value;
+      const sel = document.getElementById('filterLapKegiatan');
+      if (!sel) return;
+      const prev = sel.value;
+      const filteredKeg = appState.kegiatan.filter(k => !kat || k.kategori === kat);
+      sel.innerHTML = '<option value="">Semua Kegiatan</option>' +
+        filteredKeg.map(k => `<option value="${escapeHtml(k.id)}">${escapeHtml(k.nama)}</option>`).join('');
+      if (filteredKeg.some(k => k.id === prev)) sel.value = prev;
+    }
+
     function onFilterLapKategoriChange() {
-      const katEl = document.getElementById('filterLapKategori');
-      const selKeg = document.getElementById('filterLapKegiatan');
-      if (!katEl || !selKeg) return;
-      const kat = katEl.value;
-      const items = appState.kegiatan.filter(k => !kat || k.kategori === kat);
-      selKeg.innerHTML = `<option value="">Semua Kegiatan</option>` +
-        items.map(k => `<option value="${escapeHtml(k.id)}">${escapeHtml(k.nama)}</option>`).join('');
+      populateFilterLapKegiatan();
       renderAdminPresensiTable();
     }
 
     function getFilteredPresensiList() {
-      const katEl = document.getElementById('filterLapKategori');
-      const kegEl = document.getElementById('filterLapKegiatan');
-      const stEl = document.getElementById('filterLapStatus');
-      const searchEl = document.getElementById('filterLapSearch');
+      const kat = (document.getElementById('filterLapKategori')?.value || '').trim();
+      const idKeg = (document.getElementById('filterLapKegiatan')?.value || '').trim();
+      const status = (document.getElementById('filterLapStatus')?.value || '').trim();
+      const q = (document.getElementById('filterLapSearch')?.value || '').trim().toLowerCase();
 
-      const kat = katEl ? katEl.value : '';
-      const idKeg = kegEl ? kegEl.value : '';
-      const st = stEl ? stEl.value : '';
-      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
-
-      return appState.presensiList.filter(p => {
+      return appState.presensiList.filter((p) => {
         if (kat && p.kategori !== kat) return false;
         if (idKeg && p.idKegiatan !== idKeg) return false;
-        if (st && p.statusValidasi !== st) return false;
+        if (status && p.statusValidasi !== status) return false;
         if (q) {
           const hay = `${p.namaKaryawan} ${p.unit} ${p.nomorUnik} ${p.namaKegiatan}`.toLowerCase();
           if (!hay.includes(q)) return false;
@@ -2460,8 +2560,15 @@
       document.getElementById('statTotalDitolak').textContent = list.filter(p => p.statusValidasi === 'Ditolak').length;
 
       const tbody = document.getElementById('tbodyAdminPresensi');
+      if (!tbody) return;
+
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">Belum ada data presensi yang sesuai filter.</td></tr>`;
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" class="py-8 px-4 text-center text-xs font-bold text-slate-500">
+              Belum ada data presensi yang sesuai dengan filter saat ini.
+            </td>
+          </tr>`;
         return;
       }
 
@@ -2473,7 +2580,7 @@
             : 'bg-amber-100 text-amber-800';
 
         const detailInfo = [
-          p.namaImam ? `Imam: ${escapeHtml(p.namaImam)}` : '',
+          p.namaImam ? `Imam / Pemateri: ${escapeHtml(p.namaImam)}` : '',
           p.namaPemateri ? `Pemateri: ${escapeHtml(p.namaPemateri)}` : '',
           (!p.namaImam && !p.namaPemateri && p.koordinatorPemateri) ? `Koord: ${escapeHtml(p.koordinatorPemateri)}` : '',
           p.ringkasanMateri ? `Materi: ${escapeHtml(p.ringkasanMateri)}` : ''
