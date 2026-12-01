@@ -235,21 +235,20 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- TAB 1 PEGAWAI: PRESENSI 3 LANGKAH                                     -->
+    <!-- TAB PEGAWAI 1: FORMULIR PRESENSI 3 LANGKAH                            -->
     <!-- ===================================================================== -->
     <section id="viewEmpPresensi" class="space-y-4">
 
       <!-- LANGKAH 1: PILIH KATEGORI & KEGIATAN -->
-      <div class="clay-card p-5 space-y-4 relative z-10">
+      <div class="clay-card p-5 space-y-3.5">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full btn-sky-3d text-xs font-extrabold flex items-center justify-center">1</span>
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-skySoft-900">Pilih Kategori & Kegiatan</h2>
+            <span class="w-7 h-7 rounded-xl btn-sky-3d text-xs font-extrabold flex items-center justify-center shrink-0">1</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Pilih Kategori & Kegiatan</h2>
           </div>
-          <span id="badgeTanggalHariIni" class="text-[11px] font-bold text-slate-500 bg-sky-50 border border-sky-200 px-3 py-1 rounded-full"></span>
+          <span id="badgeTanggalHariIni" class="px-2.5 py-1 rounded-full bg-sky-100 text-skySoft-800 text-[11px] font-extrabold"></span>
         </div>
 
-        <!-- Saklar Spiritual vs Non-Spiritual -->
         <div class="grid grid-cols-2 gap-2.5">
           <button type="button" id="btnKatSpiritual" onclick="setKategoriPresensi('Spiritual')"
             class="py-3 px-3 rounded-2xl border-2 border-skySoft-500 bg-sky-50/90 text-skySoft-900 font-extrabold text-xs sm:text-sm flex items-center justify-center gap-2 shadow-sm transition">
@@ -263,228 +262,174 @@
           </button>
         </div>
 
-        <!-- Pilihan Kegiatan -->
-        <div class="space-y-2">
+        <div class="space-y-1.5">
+          <label for="selectKegiatanPresensi" class="block text-[11px] font-extrabold text-slate-600">Nama Kegiatan</label>
           <select id="selectKegiatanPresensi" onchange="onKegiatanPresensiChange()"
-            class="input-3d w-full px-4 py-3.5 text-xs sm:text-sm font-extrabold text-slate-900 cursor-pointer">
+            class="input-3d w-full px-3.5 py-3 text-xs sm:text-sm font-extrabold text-slate-900">
           </select>
-
-          <!-- Satu Baris Ringkasan Jadwal & Toleransi 30 Menit -->
-          <div class="flex items-center justify-between gap-2 px-3.5 py-2 rounded-xl bg-sky-50/90 border border-sky-200/90 text-[11px] sm:text-xs font-bold text-skySoft-800">
-            <span class="truncate"><i class="fa-regular fa-clock mr-1.5 text-skySoft-600"></i><span id="infoJadwalSatuBaris">-</span></span>
-            <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-white border border-sky-200 text-skySoft-700 font-extrabold">Toleransi 30 Menit</span>
-          </div>
         </div>
 
-        <!-- Input Tambahan Khusus Spiritual (2 Kolom) -->
-        <div id="boxInputSpiritual" class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
-          <div>
-            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Nama Imam (GSSB / Nama Pemateri AIK)</label>
-            <input type="text" id="inputNamaImam" placeholder="Contoh: Ust. H. Ahmad Muzakki"
-              class="input-3d w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800">
-          </div>
-          <div>
-            <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Ringkasan Singkat Materi (Khusus Kajian AIK)</label>
-            <input type="text" id="inputRingkasanMateri" placeholder="Tuliskan poin singkat materi kajian..."
-              class="input-3d w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800">
-          </div>
-        </div>
-
-        <!-- Input Tambahan Khusus Non-Spiritual -->
-        <div id="boxInputNonSpiritual" class="hide pt-1">
-          <label class="block text-[11px] font-extrabold text-slate-700 mb-1">Koordinator Kegiatan (Opsional)</label>
-          <input type="text" id="inputKoordinatorNonSp" placeholder="Contoh: Koordinator Olahraga / Pelatih"
-            class="input-3d w-full px-3.5 py-2.5 text-xs sm:text-sm font-semibold text-slate-800">
+        <div class="px-3.5 py-2.5 rounded-xl bg-sky-50/90 border border-sky-200 flex items-center gap-2 text-xs font-bold text-skySoft-800">
+          <i class="fa-regular fa-clock text-skySoft-600 shrink-0"></i>
+          <span id="infoJadwalSatuBaris" class="truncate">-</span>
         </div>
       </div>
 
-      <!-- LANGKAH 2: IDENTIFIKASI PEGAWAI (Z-INDEX LEBIH TINGGI AGAR HASIL PENCARIAN TIDAK TERTUTUP KARTU BAWAH) -->
-      <div id="stepCardIdentifikasiPegawai" class="clay-card p-5 space-y-4 relative z-30">
+      <!-- LANGKAH 2: IDENTIFIKASI PEGAWAI (SCAN QR / CARI NAMA) -->
+      <div id="stepCardIdentifikasiPegawai" class="clay-card p-5 space-y-3.5 relative" style="z-index: 30;">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full btn-sky-3d text-xs font-extrabold flex items-center justify-center">2</span>
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-skySoft-900">Identifikasi Pegawai</h2>
+            <span class="w-7 h-7 rounded-xl btn-sky-3d text-xs font-extrabold flex items-center justify-center shrink-0">2</span>
+            <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Identitas Pegawai</h2>
           </div>
-          <span id="badgeMetodeIdentifikasi" class="text-[11px] font-bold text-skySoft-700 bg-sky-100 px-3 py-1 rounded-full">Belum Dipilih</span>
+          <span id="badgeMetodeIdentifikasi" class="px-2.5 py-1 rounded-full bg-sky-100 text-skySoft-800 text-[11px] font-extrabold">Cari Nama</span>
         </div>
 
-        <!-- 3 Tombol Metode Identifikasi -->
-        <div class="grid grid-cols-3 gap-2.5">
+        <div class="grid grid-cols-2 gap-2.5">
           <button type="button" onclick="openFullscreenScanner()"
-            class="btn-sky-3d py-3 px-2 rounded-2xl text-xs font-extrabold flex flex-col items-center justify-center gap-1">
-            <i class="fa-solid fa-qrcode text-base"></i>
-            <span>Scan QR</span>
+            class="btn-sky-3d py-3 px-3 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2">
+            <i class="fa-solid fa-qrcode"></i>
+            <span>Scan QR ID Card</span>
           </button>
-
-          <label class="clay-pill py-3 px-2 rounded-2xl text-xs font-extrabold text-skySoft-800 flex flex-col items-center justify-center gap-1 cursor-pointer hover:bg-sky-100">
-            <i class="fa-solid fa-image text-base text-skySoft-600"></i>
-            <span>Upload QR</span>
-            <input type="file" id="inputUploadQrFile" accept="image/*" onchange="handleUploadQrImage(event)" class="hidden">
-          </label>
-
           <button type="button" onclick="fokusCariNamaPegawai()"
-            class="clay-pill py-3 px-2 rounded-2xl text-xs font-extrabold text-skySoft-800 flex flex-col items-center justify-center gap-1 hover:bg-sky-100 transition">
-            <i class="fa-solid fa-magnifying-glass text-base text-skySoft-600"></i>
-            <span>Cari Nama</span>
+            class="clay-pill py-3 px-3 rounded-2xl text-xs sm:text-sm font-extrabold text-skySoft-800 flex items-center justify-center gap-2">
+            <i class="fa-solid fa-magnifying-glass text-skySoft-600"></i>
+            <span>Cari Nama / Unit</span>
           </button>
         </div>
 
-        <!-- Kotak Pencarian & Pilih Pegawai Terpadu (Menampilkan Semua Hasil Sesuai Pencarian Secara Otomatis) -->
-        <div id="boxCariPegawaiManual" class="relative z-40">
+        <!-- Dropdown Pencarian Pegawai Terpadu -->
+        <div id="boxCariPegawaiManual" class="relative">
           <div class="relative flex items-center">
-            <i class="fa-solid fa-magnifying-glass absolute left-3.5 text-skySoft-600 text-xs pointer-events-none"></i>
+            <i class="fa-solid fa-user-check absolute left-3.5 text-skySoft-600 text-xs pointer-events-none"></i>
             <input type="text" id="inputUnifiedPegawai" autocomplete="off"
               onfocus="openUnifiedPegawaiDropdown()"
-              onclick="openUnifiedPegawaiDropdown()"
               oninput="onUnifiedPegawaiInput()"
-              placeholder="Ketik atau pilih nama lengkap & gelar / unit..."
-              class="input-3d w-full pl-9 pr-16 py-3 text-xs sm:text-sm font-bold text-slate-800">
-            <div class="absolute right-2.5 flex items-center gap-1">
-              <button type="button" id="btnClearUnifiedPegawai" onclick="resetPegawaiTerpilih()" title="Hapus Pencarian / Pilihan"
-                class="hide w-6 h-6 rounded-full bg-slate-200/80 hover:bg-slate-300 text-slate-600 flex items-center justify-center text-[10px]">
-                <i class="fa-solid fa-xmark"></i>
-              </button>
-              <button type="button" onclick="toggleUnifiedPegawaiDropdown()" title="Tampilkan Daftar Pegawai"
-                class="w-7 h-7 rounded-xl text-slate-500 hover:text-skySoft-700 flex items-center justify-center">
-                <i id="iconChevronUnifiedPegawai" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
-              </button>
-            </div>
+              placeholder="Ketik nama pegawai, unit, atau nomor unik..."
+              class="input-3d w-full pl-9 pr-16 py-3 text-xs sm:text-sm font-extrabold text-slate-900">
+            <button type="button" id="btnClearUnifiedPegawai" onclick="resetPegawaiTerpilih()" title="Hapus Pilihan"
+              class="hide absolute right-9 w-6 h-6 rounded-full bg-slate-200 text-slate-600 hover:bg-rose-100 hover:text-rose-600 flex items-center justify-center text-[11px]">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <button type="button" onclick="toggleUnifiedPegawaiDropdown()" title="Buka Daftar Pegawai"
+              class="absolute right-2.5 w-7 h-7 rounded-xl text-skySoft-700 hover:bg-sky-100 flex items-center justify-center">
+              <i id="iconChevronUnifiedPegawai" class="fa-solid fa-chevron-down text-xs transition-transform"></i>
+            </button>
           </div>
 
-          <!-- Daftar Pilihan Pegawai Terpadu (Mengambang di Atas Semua Kartu) -->
           <div id="dropdownUnifiedPegawaiList"
-            class="hide absolute left-0 right-0 mt-1.5 max-h-[380px] overflow-y-auto rounded-2xl bg-white border-2 border-sky-300 shadow-2xl z-50 divide-y divide-sky-100">
+            class="hide absolute left-0 right-0 mt-1.5 max-h-64 overflow-y-auto rounded-2xl bg-white border border-sky-200 shadow-2xl divide-y divide-sky-100 z-50">
           </div>
         </div>
 
         <!-- Kartu Pegawai Terpilih -->
-        <div id="cardPegawaiTerpilih" class="hide p-3.5 rounded-2xl bg-gradient-to-r from-sky-500 to-skySoft-700 text-white shadow-md flex items-center justify-between gap-3">
+        <div id="cardPegawaiTerpilih" class="hide p-3.5 rounded-2xl bg-gradient-to-r from-sky-50 to-white border border-sky-200 flex items-center justify-between gap-3">
           <div class="flex items-center gap-3 min-w-0">
-            <div id="avatarPegawaiTerpilih" class="w-12 h-12 rounded-2xl bg-white/20 border border-white/40 flex items-center justify-center font-extrabold text-sm shrink-0 overflow-hidden">
+            <div id="avatarPegawaiTerpilih" class="w-11 h-11 rounded-2xl bg-skySoft-600 text-white font-extrabold text-sm flex items-center justify-center shrink-0 overflow-hidden border border-sky-200">
               RSA
             </div>
             <div class="min-w-0">
-              <div id="namaPegawaiTerpilih" class="text-sm sm:text-base font-extrabold truncate">-</div>
-              <div class="text-xs text-sky-100 font-semibold truncate">
-                <span id="unitPegawaiTerpilih">-</span> • <span id="kodePegawaiTerpilih" class="font-mono">-</span>
-              </div>
+              <div id="namaPegawaiTerpilih" class="text-xs sm:text-sm font-extrabold text-slate-900 truncate">-</div>
+              <div id="unitPegawaiTerpilih" class="text-[11px] font-semibold text-slate-600 truncate">-</div>
+              <span id="kodePegawaiTerpilih" class="inline-block mt-1 px-2 py-0.5 rounded-md bg-sky-100 text-skySoft-800 font-mono text-[10px] font-extrabold">-</span>
             </div>
           </div>
-          <button type="button" onclick="resetPegawaiTerpilih()" title="Ganti Pegawai"
-            class="w-8 h-8 rounded-xl bg-white/20 hover:bg-white/30 flex items-center justify-center shrink-0">
-            <i class="fa-solid fa-rotate-left text-xs"></i>
+          <button type="button" onclick="resetPegawaiTerpilih()"
+            class="px-3 py-1.5 rounded-xl bg-white border border-sky-200 text-[11px] font-extrabold text-skySoft-800 hover:bg-sky-50 shrink-0">
+            Ganti
           </button>
         </div>
 
-        <!-- Peringatan Duplikat / Kuota PRM-PCM -->
-        <div id="infoStatusPegawaiKegiatan" class="hide px-3.5 py-2.5 rounded-xl text-xs font-extrabold"></div>
+        <!-- Info Status Duplikat / Kuota 6 Bulan -->
+        <div id="infoStatusPegawaiKegiatan" class="hide"></div>
       </div>
 
-      <!-- LANGKAH 3: FOTO BUKTI KEHADIRAN & KIRIM ABSENSI -->
-      <div class="clay-card p-5 space-y-4 relative z-10">
-        <div class="flex items-center justify-between gap-2">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full btn-sky-3d text-xs font-extrabold flex items-center justify-center">3</span>
-            <h2 class="text-xs sm:text-sm font-extrabold uppercase tracking-wide text-skySoft-900">Foto Bukti & Kirim Absensi</h2>
+      <!-- LANGKAH 3: DETAIL KEGIATAN & FOTO BUKTI -->
+      <form onsubmit="submitPresensiPegawai(event)" class="clay-card p-5 space-y-3.5">
+        <div class="flex items-center gap-2.5">
+          <span class="w-7 h-7 rounded-xl btn-sky-3d text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Detail Kegiatan & Foto Bukti</h2>
+        </div>
+
+        <!-- Input Khusus Kategori Spiritual -->
+        <div id="boxInputSpiritual" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inputNamaImam" class="block text-[11px] font-extrabold text-slate-600 mb-1">Nama Imam / Pemimpin Tadarus</label>
+            <input type="text" id="inputNamaImam" placeholder="Contoh: Ust. Ahmad / Imam Shalat"
+              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
           </div>
-          <span id="badgeKompresiFoto" class="text-[11px] font-bold text-slate-500">Wajib Foto Bukti</span>
+          <div>
+            <label for="inputNamaPemateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Nama Pemateri / Ustadz</label>
+            <input type="text" id="inputNamaPemateri" placeholder="Contoh: Ust. Ilung / Pemateri Kajian"
+              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
+          </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2.5">
-          <label class="clay-pill py-3 px-3 rounded-2xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100">
-            <i class="fa-solid fa-camera text-skySoft-600"></i>
-            <span>Ambil Foto Kamera</span>
-            <input type="file" accept="image/*" capture="environment" onchange="handleBuktiFotoInput(event)" class="hidden">
-          </label>
-
-          <label class="clay-pill py-3 px-3 rounded-2xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2 cursor-pointer hover:bg-sky-100">
-            <i class="fa-solid fa-folder-open text-skySoft-600"></i>
-            <span>Pilih dari Galeri</span>
-            <input type="file" accept="image/*" onchange="handleBuktiFotoInput(event)" class="hidden">
-          </label>
+        <!-- Input Khusus Kategori Non-Spiritual -->
+        <div id="boxInputNonSpiritual" class="hide">
+          <label for="inputKoordinatorKegiatan" class="block text-[11px] font-extrabold text-slate-600 mb-1">Koordinator / Instruktur Kegiatan</label>
+          <input type="text" id="inputKoordinatorKegiatan" placeholder="Nama koordinator olahraga / senam"
+            class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900">
         </div>
 
-        <!-- Pratinjau Foto Bukti -->
-        <div id="previewFotoBuktiWrapper" class="hide relative rounded-2xl overflow-hidden border-2 border-sky-200 bg-slate-900">
-          <img id="imgPreviewFotoBukti" src="" alt="Bukti Kehadiran" class="w-full max-h-64 object-contain mx-auto">
-          <button type="button" onclick="hapusFotoBukti()"
-            class="absolute top-2.5 right-2.5 w-8 h-8 rounded-xl bg-rose-600 text-white shadow-lg flex items-center justify-center">
-            <i class="fa-solid fa-trash-can text-xs"></i>
-          </button>
+        <div>
+          <label for="inputRingkasanMateri" class="block text-[11px] font-extrabold text-slate-600 mb-1">Ringkasan Materi / Catatan Kegiatan</label>
+          <textarea id="inputRingkasanMateri" rows="2" placeholder="Tuliskan ringkasan singkat materi kajian atau kegiatan hari ini..."
+            class="input-3d w-full px-3.5 py-2.5 text-xs font-bold text-slate-900 resize-none"></textarea>
         </div>
 
-        <button type="button" id="btnSubmitPresensi" onclick="submitPresensiPegawai()"
-          class="btn-sky-3d w-full py-4 rounded-2xl text-sm sm:text-base font-extrabold flex items-center justify-center gap-2.5 shadow-lg">
+        <!-- Upload Foto Bukti -->
+        <div class="space-y-2">
+          <label class="block text-[11px] font-extrabold text-slate-600">Foto Bukti Kehadiran (Swafoto / Dokumentasi Kegiatan)</label>
+          <div class="grid grid-cols-2 gap-2.5">
+            <label class="clay-pill py-2.5 px-3 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-camera text-skySoft-600"></i>
+              <span>Ambil Kamera</span>
+              <input type="file" id="inputFotoBuktiCamera" accept="image/*" capture="environment" onchange="handleFotoBuktiChange(event)" class="hidden">
+            </label>
+            <label class="clay-pill py-2.5 px-3 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2 cursor-pointer">
+              <i class="fa-solid fa-image text-skySoft-600"></i>
+              <span>Pilih Galeri</span>
+              <input type="file" id="inputFotoBuktiGallery" accept="image/*" onchange="handleFotoBuktiChange(event)" class="hidden">
+            </label>
+          </div>
+
+          <div id="previewFotoBuktiBox" class="hide relative rounded-2xl overflow-hidden border border-sky-200 bg-slate-900">
+            <img id="imgPreviewFotoBukti" src="" alt="Pratinjau Bukti" class="w-full max-h-56 object-contain mx-auto">
+            <button type="button" onclick="clearFotoBukti()"
+              class="absolute top-2.5 right-2.5 px-3 py-1.5 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold shadow-md flex items-center gap-1">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Hapus Foto</span>
+            </button>
+          </div>
+        </div>
+
+        <button type="submit" id="btnKirimPresensi"
+          class="btn-sky-3d w-full py-3.5 rounded-2xl text-sm font-extrabold flex items-center justify-center gap-2">
           <i class="fa-solid fa-paper-plane"></i>
-          <span>Kirim Absensi Sekarang</span>
+          <span>Kirim Presensi Sekarang</span>
         </button>
-      </div>
+      </form>
     </section>
 
     <!-- ===================================================================== -->
-    <!-- TAB 2 PEGAWAI: ID CARD QR TUNGGAL                                     -->
+    <!-- TAB PEGAWAI 2: UNDUH ID CARD QR MANDIRI                               -->
     <!-- ===================================================================== -->
     <section id="viewEmpIdCard" class="hide space-y-4">
       <div class="clay-card p-5 space-y-4">
-        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-          <div>
-            <h2 class="text-sm sm:text-base font-extrabold text-skySoft-900">Kartu Identitas QR Pegawai</h2>
-            <p class="text-xs font-semibold text-slate-500">Tunjukkan kode QR ini saat pemindaian presensi kegiatan.</p>
-          </div>
+        <div>
+          <h2 class="text-sm sm:text-base font-extrabold text-slate-900">Kartu Identitas QR Pegawai</h2>
+          <p class="text-xs font-semibold text-slate-500">Pilih nama Anda untuk menampilkan & menyimpan ID Card QR ke galeri ponsel.</p>
+        </div>
+
+        <div>
+          <label for="selectPegawaiIdCard" class="block text-[11px] font-extrabold text-slate-600 mb-1">Pilih Nama Pegawai</label>
           <select id="selectPegawaiIdCard" onchange="renderEmployeeSingleIdCard()"
-            class="input-3d px-3.5 py-2.5 text-xs font-extrabold text-slate-800 sm:max-w-xs">
+            class="input-3d w-full px-3.5 py-3 text-xs sm:text-sm font-extrabold text-slate-900">
           </select>
         </div>
 
-        <!-- Pratinjau Kartu Identitas Vertikal RSA Bojonegoro -->
-        <div class="flex flex-col items-center justify-center py-3">
-          <div id="employeeSingleCardCanvas"
-            class="w-[270px] rounded-[24px] overflow-hidden shadow-xl border border-sky-200 relative select-none"
-            style="background: linear-gradient(180deg, #F0F9FF 0%, #E0F2FE 100%);">
-            <!-- Bagian Atas Biru Miring Diagonal -->
-            <div class="relative pt-5 pb-14 px-5 text-white"
-              style="background: linear-gradient(135deg, #0088CC 0%, #19A7EB 100%); clip-path: polygon(0 0, 100% 0, 100% 56%, 0 100%);">
-              <div class="flex items-center gap-2.5">
-                <div id="empCardLogoBox" class="w-9 h-9 rounded-xl bg-white/20 border border-white/40 flex items-center justify-center overflow-hidden shrink-0">
-                  <i class="fa-solid fa-hospital text-sm"></i>
-                </div>
-                <div class="min-w-0">
-                  <div class="text-[9px] font-extrabold tracking-wider uppercase text-sky-100">KARTU PRESENSI QR</div>
-                  <div id="empCardInstansi" class="text-xs font-extrabold truncate">RSA Bojonegoro</div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Bingkai Avatar / Foto Tengah -->
-            <div class="-mt-11 flex justify-center relative z-10">
-              <div id="empCardAvatarBox" class="w-20 h-20 rounded-[20px] bg-white shadow-md border-2 border-white flex items-center justify-center overflow-hidden">
-                <div class="flex flex-col items-center justify-center gap-1">
-                  <div class="w-6 h-6 rounded-full bg-yellow-300"></div>
-                  <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[12px] border-t-sky-500"></div>
-                </div>
-              </div>
-            </div>
-
-            <!-- Identitas & QR Code Tunggal -->
-            <div class="px-5 pt-3 pb-5 text-center space-y-2">
-              <div class="inline-block px-3.5 py-1 rounded-full bg-sky-100 text-skySoft-800 font-mono text-xs font-extrabold" id="empCardKode">
-                RSA-2026-001
-              </div>
-              <div>
-                <div id="empCardNama" class="text-sm font-extrabold text-slate-900 leading-snug">-</div>
-                <div id="empCardUnit" class="text-[11px] font-semibold text-slate-600">-</div>
-              </div>
-
-              <div class="pt-1 flex justify-center">
-                <div id="empCardQrBox" class="qr-single-box"></div>
-              </div>
-
-              <div id="empCardPeriode" class="pt-1 text-[9px] font-mono font-bold text-slate-500 uppercase tracking-wider">
-                PERIODE: OKTOBER 2026 - MARET 2027
-              </div>
-            </div>
-          </div>
-        </div>
+        <div id="empSingleIdCardStage" class="py-2 flex justify-center"></div>
 
         <button type="button" onclick="downloadEmployeeIdCardPng()"
           class="btn-sky-3d w-full py-3.5 rounded-2xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2">
@@ -539,87 +484,105 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MENU ADMIN 1: LAPORAN ABSENSI & VALIDASI                              -->
+    <!-- MENU ADMIN 1: LAPORAN ABSENSI, VALIDASI & CETAK A4 RESMI              -->
     <!-- ===================================================================== -->
     <div id="adminViewLaporan" class="space-y-4">
-      <!-- Ringkasan Statistik -->
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
-        <div class="clay-card p-4">
-          <div class="text-[11px] font-bold text-slate-500">Total Kehadiran</div>
-          <div id="statTotalHadir" class="text-2xl font-extrabold text-skySoft-800 mt-1">0</div>
+      <div class="clay-card p-5 space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h3 class="text-sm sm:text-base font-extrabold text-skySoft-900">Laporan Absensi & Validasi Kehadiran</h3>
+            <p class="text-xs font-semibold text-slate-500">Filter riwayat kehadiran pegawai, validasi bukti foto, ekspor Excel, dan cetak laporan resmi A4.</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" onclick="refreshAdminDataFromServer()"
+              class="clay-pill px-3.5 py-2 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-rotate text-skySoft-600"></i>
+              <span>Refresh</span>
+            </button>
+            <button type="button" onclick="exportLaporanExcel()"
+              class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 flex items-center gap-1.5 shadow-sm">
+              <i class="fa-solid fa-file-excel"></i>
+              <span>Ekspor Excel</span>
+            </button>
+            <button type="button" onclick="printLaporanPerKegiatanA4()"
+              class="clay-pill px-3.5 py-2 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center gap-1.5">
+              <i class="fa-solid fa-print text-skySoft-600"></i>
+              <span>Cetak Laporan (A4)</span>
+            </button>
+            <button type="button" onclick="printRekapSemesterA4()"
+              class="btn-sky-3d px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-file-pdf"></i>
+              <span>Rekap Semester (A4)</span>
+            </button>
+          </div>
         </div>
-        <div class="clay-card p-4">
-          <div class="text-[11px] font-bold text-emerald-600">Diakui / Tepat Waktu</div>
-          <div id="statTotalDiakui" class="text-2xl font-extrabold text-emerald-600 mt-1">0</div>
+
+        <!-- Ringkasan Statistik Kehadiran -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div class="p-3.5 rounded-2xl bg-sky-50/90 border border-sky-200">
+            <div class="text-[11px] font-bold text-slate-500">Total Tercatat</div>
+            <div id="statTotalHadir" class="text-xl font-extrabold text-skySoft-900 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-emerald-50/90 border border-emerald-200">
+            <div class="text-[11px] font-bold text-emerald-700">Diakui</div>
+            <div id="statTotalDiakui" class="text-xl font-extrabold text-emerald-800 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-amber-50/90 border border-amber-200">
+            <div class="text-[11px] font-bold text-amber-700">Menunggu Validasi</div>
+            <div id="statTotalMenunggu" class="text-xl font-extrabold text-amber-800 mt-0.5">0</div>
+          </div>
+          <div class="p-3.5 rounded-2xl bg-rose-50/90 border border-rose-200">
+            <div class="text-[11px] font-bold text-rose-700">Ditolak</div>
+            <div id="statTotalDitolak" class="text-xl font-extrabold text-rose-800 mt-0.5">0</div>
+          </div>
         </div>
-        <div class="clay-card p-4">
-          <div class="text-[11px] font-bold text-amber-600">Menunggu Validasi</div>
-          <div id="statTotalMenunggu" class="text-2xl font-extrabold text-amber-600 mt-1">0</div>
-        </div>
-        <div class="clay-card p-4">
-          <div class="text-[11px] font-bold text-rose-600">Ditolak</div>
-          <div id="statTotalDitolak" class="text-2xl font-extrabold text-rose-600 mt-1">0</div>
+
+        <!-- Filter Laporan -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 pt-2 border-t border-sky-100">
+          <div>
+            <label for="filterLapKategori" class="block text-[10px] font-extrabold text-slate-500 mb-1">Kategori</label>
+            <select id="filterLapKategori" onchange="onFilterLapKategoriChange()" class="input-3d w-full px-3 py-2 text-xs font-extrabold text-slate-800">
+              <option value="">Semua Kategori</option>
+              <option value="Spiritual">Spiritual</option>
+              <option value="Non-Spiritual">Non-Spiritual</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterLapKegiatan" class="block text-[10px] font-extrabold text-slate-500 mb-1">Kegiatan</label>
+            <select id="filterLapKegiatan" onchange="renderAdminPresensiTable()" class="input-3d w-full px-3 py-2 text-xs font-extrabold text-slate-800">
+              <option value="">Semua Kegiatan</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterLapStatus" class="block text-[10px] font-extrabold text-slate-500 mb-1">Status Validasi</label>
+            <select id="filterLapStatus" onchange="renderAdminPresensiTable()" class="input-3d w-full px-3 py-2 text-xs font-extrabold text-slate-800">
+              <option value="">Semua Status</option>
+              <option value="Diakui">Diakui</option>
+              <option value="Menunggu Validasi">Menunggu Validasi</option>
+              <option value="Ditolak">Ditolak</option>
+            </select>
+          </div>
+          <div>
+            <label for="filterLapSearch" class="block text-[10px] font-extrabold text-slate-500 mb-1">Pencarian Pegawai</label>
+            <input type="text" id="filterLapSearch" oninput="renderAdminPresensiTable()" placeholder="Cari nama / unit / kode..."
+              class="input-3d w-full px-3 py-2 text-xs font-bold text-slate-800">
+          </div>
         </div>
       </div>
 
-      <!-- Filter & Tombol Cetak / Ekspor -->
-      <div class="clay-card p-4 space-y-3">
-        <div class="grid grid-cols-1 sm:grid-cols-4 gap-2.5">
-          <select id="filterLapKategori" onchange="onFilterLapKategoriChange()" class="input-3d px-3 py-2.5 text-xs font-bold">
-            <option value="">Semua Kategori</option>
-            <option value="Spiritual">Spiritual</option>
-            <option value="Non-Spiritual">Non-Spiritual</option>
-          </select>
-          <select id="filterLapKegiatan" onchange="renderAdminPresensiTable()" class="input-3d px-3 py-2.5 text-xs font-bold">
-            <option value="">Semua Kegiatan</option>
-          </select>
-          <select id="filterLapStatus" onchange="renderAdminPresensiTable()" class="input-3d px-3 py-2.5 text-xs font-bold">
-            <option value="">Semua Status Validasi</option>
-            <option value="Diakui">Diakui</option>
-            <option value="Menunggu Validasi">Menunggu Validasi</option>
-            <option value="Ditolak">Ditolak</option>
-          </select>
-          <input type="text" id="filterLapSearch" oninput="renderAdminPresensiTable()" placeholder="Cari nama pegawai / unit..."
-            class="input-3d px-3 py-2.5 text-xs font-bold">
-        </div>
-
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button type="button" onclick="refreshAdminDataFromServer()"
-            class="clay-pill px-3.5 py-2 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center gap-1.5">
-            <i class="fa-solid fa-rotate"></i>
-            <span>Muat Ulang Data</span>
-          </button>
-          <button type="button" onclick="exportLaporanExcel()"
-            class="px-3.5 py-2 rounded-xl bg-emerald-600 text-white text-xs font-extrabold hover:bg-emerald-700 flex items-center gap-1.5 shadow-sm">
-            <i class="fa-solid fa-file-excel"></i>
-            <span>Ekspor Excel (.xlsx)</span>
-          </button>
-          <button type="button" onclick="printLaporanPerKegiatanA4()"
-            class="btn-sky-3d px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
-            <i class="fa-solid fa-print"></i>
-            <span>Cetak Laporan Kegiatan (A4)</span>
-          </button>
-          <button type="button" onclick="printRekapSemesterA4()"
-            class="px-3.5 py-2 rounded-xl bg-indigo-600 text-white text-xs font-extrabold hover:bg-indigo-700 flex items-center gap-1.5 shadow-sm">
-            <i class="fa-solid fa-table-list"></i>
-            <span>Cetak Rekap Semester (A4)</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Tabel Daftar Presensi -->
+      <!-- Tabel Data Presensi -->
       <div class="clay-card overflow-hidden">
         <div class="overflow-x-auto">
           <table class="w-full text-left border-collapse">
             <thead>
-              <tr class="bg-skySoft-700 text-white text-[11px] uppercase tracking-wider">
-                <th class="py-3 px-3.5">Waktu & Tanggal</th>
+              <tr class="bg-skySoft-700 text-white text-[11px] uppercase">
+                <th class="py-3 px-3.5">Tanggal & Waktu</th>
                 <th class="py-3 px-3.5">Pegawai & Unit</th>
                 <th class="py-3 px-3.5">Kegiatan</th>
-                <th class="py-3 px-3.5">Imam / Pemateri / Materi</th>
+                <th class="py-3 px-3.5">Detail / Materi</th>
                 <th class="py-3 px-3.5 text-center">Bukti</th>
                 <th class="py-3 px-3.5 text-center">Status</th>
-                <th class="py-3 px-3.5 text-center">Aksi Validasi</th>
+                <th class="py-3 px-3.5 text-center">Validasi</th>
               </tr>
             </thead>
             <tbody id="tbodyAdminPresensi" class="divide-y divide-sky-100 text-xs">
@@ -630,14 +593,14 @@
     </div>
 
     <!-- ===================================================================== -->
-    <!-- MENU ADMIN 2: DATA PEGAWAI (TAMBAH, EDIT, IMPOR EXCEL)                -->
+    <!-- MENU ADMIN 2: DATA PEGAWAI (TAMBAH, EDIT, FOTO & IMPOR EXCEL)         -->
     <!-- ===================================================================== -->
     <div id="adminViewPegawai" class="hide space-y-4">
       <div class="clay-card p-5 space-y-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h3 class="text-sm sm:text-base font-extrabold text-skySoft-900">Kelola Master Data Pegawai</h3>
-            <p class="text-xs font-semibold text-slate-500">Mendukung ejaan huruf kapital/kecil beserta gelar akademis.</p>
+            <p class="text-xs font-semibold text-slate-500">Mendukung ejaan huruf kapital/kecil beserta gelar akademis & foto profil ID Card.</p>
           </div>
           <div class="flex flex-wrap gap-2">
             <button type="button" onclick="downloadTemplateExcelPegawai()"
@@ -650,25 +613,49 @@
               <span>Impor Excel (.xlsx)</span>
               <input type="file" accept=".xlsx,.xls,.csv" onchange="handleImportExcelPegawai(event)" class="hidden">
             </label>
+            <label title="Beri nama file foto sesuai Nomor Unik (misal: RSA-2026-001.jpg) atau Nama Pegawai"
+              class="btn-sky-3d px-3.5 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 cursor-pointer">
+              <i class="fa-solid fa-images"></i>
+              <span>Upload Foto Massal</span>
+              <input type="file" accept="image/*" multiple onchange="handleBatchPhotoUpload(event)" class="hidden">
+            </label>
           </div>
         </div>
 
         <!-- Form Tambah / Edit Pegawai -->
-        <form onsubmit="submitFormPegawai(event)" class="grid grid-cols-1 sm:grid-cols-4 gap-2.5 pt-2 border-t border-sky-100">
+        <form onsubmit="submitFormPegawai(event)" class="grid grid-cols-1 sm:grid-cols-12 gap-2.5 pt-2 border-t border-sky-100 items-center">
           <input type="hidden" id="formPegawaiOldId" value="">
-          <input type="text" id="formPegawaiKode" placeholder="Nomor Unik (Misal: RSA-2026-004)" required
-            class="input-3d px-3.5 py-2.5 text-xs font-bold">
-          <input type="text" id="formPegawaiNama" placeholder="Nama Lengkap & Gelar" required
-            class="input-3d px-3.5 py-2.5 text-xs font-bold">
-          <input type="text" id="formPegawaiUnit" placeholder="Unit / Instalasi" required
-            class="input-3d px-3.5 py-2.5 text-xs font-bold">
-          <div class="flex gap-1.5">
+          <input type="hidden" id="formPegawaiFotoData" value="">
+          <div class="sm:col-span-3">
+            <input type="text" id="formPegawaiKode" placeholder="Nomor Unik (Misal: RSA-2026-004)" required
+              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold">
+          </div>
+          <div class="sm:col-span-3">
+            <input type="text" id="formPegawaiNama" placeholder="Nama Lengkap & Gelar" required
+              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold">
+          </div>
+          <div class="sm:col-span-2">
+            <input type="text" id="formPegawaiUnit" placeholder="Unit / Instalasi" required
+              class="input-3d w-full px-3.5 py-2.5 text-xs font-bold">
+          </div>
+          <div class="sm:col-span-2 flex items-center gap-1.5">
+            <label class="flex-1 cursor-pointer py-2.5 px-2.5 rounded-xl bg-sky-50 border border-sky-200 text-[11px] font-extrabold text-skySoft-800 flex items-center justify-center gap-1.5 hover:bg-sky-100 truncate">
+              <i class="fa-solid fa-camera text-skySoft-600"></i>
+              <span id="labelFormPegawaiFoto">Foto Profil</span>
+              <input type="file" accept="image/*" onchange="handleFormPegawaiPhotoChange(event)" class="hidden">
+            </label>
+            <button type="button" id="btnClearFormPegawaiFoto" onclick="clearFormPegawaiPhoto()" title="Hapus Foto"
+              class="hide py-2.5 px-2.5 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 text-xs">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+          </div>
+          <div class="sm:col-span-2 flex gap-1.5">
             <button type="submit" id="btnSubmitFormPegawai"
               class="btn-sky-3d flex-1 py-2.5 px-3 rounded-xl text-xs font-extrabold">
-              + Simpan Pegawai
+              + Simpan
             </button>
             <button type="button" id="btnCancelEditPegawai" onclick="resetFormPegawai()"
-              class="hide px-3 py-2.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-extrabold">
+              class="hide px-2.5 py-2.5 rounded-xl bg-slate-200 text-slate-700 text-xs font-extrabold">
               Batal
             </button>
           </div>
@@ -677,8 +664,11 @@
 
       <!-- Tabel Daftar Pegawai -->
       <div class="clay-card overflow-hidden">
-        <div class="p-3.5 border-b border-sky-100 flex items-center justify-between gap-2">
-          <span class="text-xs font-extrabold text-skySoft-900">Daftar Pegawai Aktif (<span id="countPegawaiAdmin">0</span>)</span>
+        <div class="p-3.5 border-b border-sky-100 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-extrabold text-skySoft-900">Daftar Pegawai Aktif (<span id="countPegawaiAdmin">0</span>)</span>
+            <span id="badgeCountFotoPegawai" class="px-2.5 py-0.5 rounded-full bg-sky-100 text-skySoft-800 text-[10px] font-extrabold">0 Berfoto</span>
+          </div>
           <input type="text" id="searchPegawaiAdmin" oninput="renderAdminPegawaiTable()" placeholder="Cari nama / kode / unit..."
             class="input-3d px-3 py-1.5 text-xs font-bold max-w-xs w-full">
         </div>
@@ -687,6 +677,7 @@
             <thead>
               <tr class="bg-skySoft-700 text-white text-[11px] uppercase">
                 <th class="py-3 px-3.5">No</th>
+                <th class="py-3 px-3.5 text-center">Foto</th>
                 <th class="py-3 px-3.5">Nomor Unik</th>
                 <th class="py-3 px-3.5">Nama Lengkap & Gelar</th>
                 <th class="py-3 px-3.5">Unit / Instalasi</th>
@@ -713,18 +704,36 @@
         </div>
 
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Pratinjau Pegawai</label>
-            <select id="selectStudioPegawai" onchange="renderStudioCardPreview()" class="input-3d w-full px-3.5 py-2.5 text-xs font-extrabold">
-            </select>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between gap-2">
+              <label class="block text-[11px] font-extrabold text-slate-600">Pratinjau Pegawai</label>
+              <input type="text" id="searchStudioPegawai" oninput="filterStudioPegawaiDropdown()"
+                placeholder="Filter cepat nama / kode / unit..."
+                class="input-3d px-2.5 py-1 text-[11px] font-bold w-48">
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="stepStudioPegawai(-1)" title="Pegawai Sebelumnya"
+                class="clay-pill w-9 h-10 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-chevron-left"></i>
+              </button>
+              <select id="selectStudioPegawai" onchange="renderStudioCardPreview()" class="input-3d flex-1 min-w-0 px-3 py-2.5 text-xs font-extrabold">
+              </select>
+              <button type="button" onclick="stepStudioPegawai(1)" title="Pegawai Berikutnya"
+                class="clay-pill w-9 h-10 rounded-xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center shrink-0">
+                <i class="fa-solid fa-chevron-right"></i>
+              </button>
+            </div>
           </div>
-          <div>
-            <label class="block text-[11px] font-extrabold text-slate-600 mb-1">Tata Letak Cetak Kartu</label>
-            <div class="grid grid-cols-2 gap-2">
+          <div class="space-y-1.5">
+            <label class="block text-[11px] font-extrabold text-slate-600">Tata Letak & Filter Cetak Massal</label>
+            <div class="grid grid-cols-3 gap-2">
               <button type="button" id="btnStudio1Sisi" onclick="setStudioSides(1)"
                 class="btn-sky-3d py-2.5 rounded-xl text-xs font-extrabold">1 Sisi</button>
               <button type="button" id="btnStudio2Sisi" onclick="setStudioSides(2)"
                 class="clay-pill py-2.5 rounded-xl text-xs font-extrabold text-skySoft-800">2 Sisi</button>
+              <select id="selectStudioUnitFilter" onchange="updateMassPrintButtonLabel()" class="input-3d px-2 py-2 text-[11px] font-extrabold text-slate-800">
+                <option value="">Semua Unit</option>
+              </select>
             </div>
           </div>
         </div>
@@ -764,7 +773,7 @@
           <button type="button" onclick="printMassalIdCardA4()"
             class="btn-sky-3d px-4 py-2.5 rounded-xl text-xs font-extrabold flex items-center gap-1.5">
             <i class="fa-solid fa-print"></i>
-            <span>Cetak Massal A4 (8 Kartu/Halaman)</span>
+            <span id="labelBtnPrintMassalA4">Cetak Massal A4 (8 Kartu/Halaman)</span>
           </button>
         </div>
       </div>
@@ -1550,12 +1559,17 @@
       const selStudio = document.getElementById('selectStudioPegawai');
       if (selStudio && appState.karyawan.length > 0) {
         const prevStudioVal = selStudio.value;
-        selStudio.innerHTML = appState.karyawan.map(k =>
+        const studioQuery = (document.getElementById('searchStudioPegawai')?.value || '').trim();
+        const studioList = studioQuery ? filterKaryawanByQuery(studioQuery) : appState.karyawan;
+        const listToRender = studioList.length > 0 ? studioList : appState.karyawan;
+        selStudio.innerHTML = listToRender.map(k =>
           `<option value="${escapeHtml(k.id)}">${escapeHtml(k.nama)} — ${escapeHtml(k.unit)}</option>`
         ).join('');
-        const hasPrevStudio = appState.karyawan.some(k => k.id === prevStudioVal);
-        selStudio.value = hasPrevStudio ? prevStudioVal : appState.karyawan[0].id;
+        const hasPrevStudio = listToRender.some(k => k.id === prevStudioVal);
+        selStudio.value = hasPrevStudio ? prevStudioVal : listToRender[0].id;
       }
+
+      populateStudioUnitFilter();
     }
 
     function filterKaryawanByQuery(queryText) {
@@ -1781,7 +1795,7 @@
     }
 
     // =========================================================================
-    // PEMINDAI KAMERA QR LAYAR PENUH (FULLSCREEN + TORCH + AUTO CLOSE)
+    // PEMINDAI KAMERA QR FULLSCREEN (jsQR)
     // =========================================================================
     let scannerStream = null;
     let scannerAnimFrame = null;
@@ -1790,24 +1804,19 @@
 
     async function openFullscreenScanner() {
       const overlay = document.getElementById('overlayScannerFullscreen');
+      const video = document.getElementById('fullscreenScannerVideo');
       overlay.classList.remove('hide');
-      await startCameraStream();
+      scannerTorchOn = false;
+      document.getElementById('btnToggleTorch').classList.add('hide');
+
+      await startScannerCameraStream(video);
     }
 
-    async function startCameraStream() {
-      stopCameraStreamOnly();
-      const video = document.getElementById('fullscreenScannerVideo');
-      const btnTorch = document.getElementById('btnToggleTorch');
-      btnTorch.classList.add('hide');
-      scannerTorchOn = false;
-
+    async function startScannerCameraStream(video) {
+      stopScannerMediaOnly();
       try {
         scannerStream = await navigator.mediaDevices.getUserMedia({
-          video: {
-            facingMode: { ideal: scannerFacingMode },
-            width: { ideal: 1280 },
-            height: { ideal: 720 }
-          },
+          video: { facingMode: { ideal: scannerFacingMode }, width: { ideal: 1280 }, height: { ideal: 720 } },
           audio: false
         });
         video.srcObject = scannerStream;
@@ -1817,18 +1826,18 @@
         if (track && typeof track.getCapabilities === 'function') {
           const caps = track.getCapabilities();
           if (caps && caps.torch) {
-            btnTorch.classList.remove('hide');
+            document.getElementById('btnToggleTorch').classList.remove('hide');
           }
         }
 
-        scannerAnimFrame = requestAnimationFrame(scanQrVideoFrameLoop);
+        scanQrFrameLoop();
       } catch (err) {
         closeFullscreenScanner();
-        showToast('Tidak dapat mengakses kamera perangkat: ' + err.message, 'error');
+        showToast('Tidak dapat mengakses kamera: ' + (err.message || 'Izin ditolak'), 'error');
       }
     }
 
-    function stopCameraStreamOnly() {
+    function stopScannerMediaOnly() {
       if (scannerAnimFrame) {
         cancelAnimationFrame(scannerAnimFrame);
         scannerAnimFrame = null;
@@ -1840,13 +1849,14 @@
     }
 
     function closeFullscreenScanner() {
-      stopCameraStreamOnly();
+      stopScannerMediaOnly();
       document.getElementById('overlayScannerFullscreen').classList.add('hide');
     }
 
     async function switchScannerCamera() {
       scannerFacingMode = scannerFacingMode === 'environment' ? 'user' : 'environment';
-      await startCameraStream();
+      const video = document.getElementById('fullscreenScannerVideo');
+      await startScannerCameraStream(video);
     }
 
     async function toggleScannerTorch() {
@@ -1856,91 +1866,59 @@
       try {
         scannerTorchOn = !scannerTorchOn;
         await track.applyConstraints({ advanced: [{ torch: scannerTorchOn }] });
-        const btnTorch = document.getElementById('btnToggleTorch');
-        btnTorch.classList.toggle('bg-amber-500/40', scannerTorchOn);
       } catch (e) {
-        showToast('Lampu senter tidak didukung pada kamera ini.', 'info');
+        showToast('Senter tidak didukung pada kamera ini.', 'info');
       }
     }
 
-    function scanQrVideoFrameLoop() {
+    function scanQrFrameLoop() {
       const video = document.getElementById('fullscreenScannerVideo');
       const canvas = document.getElementById('fullscreenScannerCanvas');
-      if (!video || video.readyState !== video.HAVE_ENOUGH_DATA) {
-        scannerAnimFrame = requestAnimationFrame(scanQrVideoFrameLoop);
-        return;
-      }
+      if (!video || !canvas || !scannerStream) return;
 
-      canvas.width = video.videoWidth;
-      canvas.height = video.videoHeight;
-      const ctx = canvas.getContext('2d', { willReadFrequently: true });
-      ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
-
-      const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-      const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
-
-      if (code && code.data) {
-        const rawCode = String(code.data).trim().toUpperCase();
-        const found = appState.karyawan.find(k =>
-          String(k.nomorUnik).toUpperCase() === rawCode ||
-          String(k.id).toUpperCase() === rawCode
-        );
-
-        closeFullscreenScanner();
-        if (found) {
-          setPegawaiTerpilihById(found.id, 'Scan QR Code');
-          showToast(`QR Terbaca: ${found.nama}`, 'success');
-        } else {
-          showToast(`Kode QR "${rawCode}" tidak terdaftar di master pegawai.`, 'error');
-        }
-        return;
-      }
-
-      scannerAnimFrame = requestAnimationFrame(scanQrVideoFrameLoop);
-    }
-
-    function handleUploadQrImage(event) {
-      const file = event.target.files && event.target.files[0];
-      event.target.value = '';
-      if (!file) return;
-
-      const reader = new FileReader();
-      reader.onload = (e) => {
-        const img = new Image();
-        img.onload = () => {
-          const canvas = document.createElement('canvas');
-          canvas.width = img.width;
-          canvas.height = img.height;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0);
-          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
-          const code = jsQR(imageData.data, imageData.width, imageData.height);
-
+      if (video.readyState === video.HAVE_ENOUGH_DATA) {
+        canvas.width = video.videoWidth;
+        canvas.height = video.videoHeight;
+        const ctx = canvas.getContext('2d', { willReadFrequently: true });
+        ctx.drawImage(video, 0, 0, canvas.width, canvas.height);
+        const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+        if (typeof jsQR === 'function') {
+          const code = jsQR(imageData.data, imageData.width, imageData.height, { inversionAttempts: 'dontInvert' });
           if (code && code.data) {
-            const rawCode = String(code.data).trim().toUpperCase();
-            const found = appState.karyawan.find(k =>
-              String(k.nomorUnik).toUpperCase() === rawCode ||
-              String(k.id).toUpperCase() === rawCode
-            );
-            if (found) {
-              setPegawaiTerpilihById(found.id, 'Upload QR Code');
-              showToast(`QR Gambar Terbaca: ${found.nama}`, 'success');
-            } else {
-              showToast(`Kode QR "${rawCode}" tidak ditemukan.`, 'error');
-            }
-          } else {
-            showToast('Kode QR tidak terbaca pada gambar yang dipilih.', 'error');
+            handleScannedQrPayload(code.data);
+            return;
           }
-        };
-        img.src = e.target.result;
-      };
-      reader.readAsDataURL(file);
+        }
+      }
+      scannerAnimFrame = requestAnimationFrame(scanQrFrameLoop);
+    }
+
+    function handleScannedQrPayload(rawData) {
+      let kodeCari = String(rawData || '').trim();
+      try {
+        const parsed = JSON.parse(kodeCari);
+        kodeCari = String(parsed.nomorUnik || parsed.kode || parsed.id || kodeCari).trim();
+      } catch (e) {}
+
+      const upperKode = kodeCari.toUpperCase();
+      const found = appState.karyawan.find(k =>
+        String(k.nomorUnik || '').toUpperCase() === upperKode ||
+        String(k.id || '').toUpperCase() === upperKode
+      );
+
+      closeFullscreenScanner();
+      if (found) {
+        setPegawaiTerpilihById(found.id, 'Scan QR Code');
+        showToast(`QR Terbaca: ${found.nama}`, 'success');
+      } else {
+        showToast(`Kode QR "${kodeCari}" tidak terdaftar pada master pegawai.`, 'error');
+      }
     }
 
     // =========================================================================
-    // KOMPRESI FOTO BUKTI OTOMATIS & KIRIM PRESENSI
+    // FOTO BUKTI KEHADIRAN & KIRIM PRESENSI PEGAWAI
     // =========================================================================
-    function handleBuktiFotoInput(event) {
+    function handleFotoBuktiChange(event) {
       const file = event.target.files && event.target.files[0];
       event.target.value = '';
       if (!file) return;
@@ -1949,117 +1927,139 @@
       reader.onload = (e) => {
         const img = new Image();
         img.onload = () => {
-          const MAX_DIM = 800;
+          const maxDim = 960;
           let w = img.width;
           let h = img.height;
-          if (w > MAX_DIM || h > MAX_DIM) {
+          if (w > maxDim || h > maxDim) {
             if (w > h) {
-              h = Math.round((h * MAX_DIM) / w);
-              w = MAX_DIM;
+              h = Math.round((h * maxDim) / w);
+              w = maxDim;
             } else {
-              w = Math.round((w * MAX_DIM) / h);
-              h = MAX_DIM;
+              w = Math.round((w * maxDim) / h);
+              h = maxDim;
             }
           }
           const canvas = document.createElement('canvas');
           canvas.width = w;
           canvas.height = h;
-          const ctx = canvas.getContext('2d');
-          ctx.drawImage(img, 0, 0, w, h);
-
-          let quality = 0.78;
-          let compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-          while (compressedDataUrl.length > 220000 && quality > 0.35) {
-            quality -= 0.1;
-            compressedDataUrl = canvas.toDataURL('image/jpeg', quality);
-          }
+          canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+          const compressedDataUrl = canvas.toDataURL('image/jpeg', 0.78);
 
           appState.fotoBuktiBase64 = compressedDataUrl;
-          const kbSize = Math.round((compressedDataUrl.length * 3) / 4 / 1024);
-          document.getElementById('badgeKompresiFoto').textContent = `Siap (${kbSize} KB)`;
           document.getElementById('imgPreviewFotoBukti').src = compressedDataUrl;
-          document.getElementById('previewFotoBuktiWrapper').classList.remove('hide');
+          document.getElementById('previewFotoBuktiBox').classList.remove('hide');
         };
         img.src = e.target.result;
       };
       reader.readAsDataURL(file);
     }
 
-    function hapusFotoBukti() {
+    function clearFotoBukti() {
       appState.fotoBuktiBase64 = '';
-      document.getElementById('badgeKompresiFoto').textContent = 'Wajib Foto Bukti';
-      document.getElementById('previewFotoBuktiWrapper').classList.add('hide');
+      document.getElementById('imgPreviewFotoBukti').src = '';
+      document.getElementById('previewFotoBuktiBox').classList.add('hide');
     }
 
-    async function submitPresensiPegawai() {
-      const idKeg = document.getElementById('selectKegiatanPresensi').value;
-      const keg = appState.kegiatan.find(k => k.id === idKeg);
-      const kar = appState.karyawan.find(k => k.id === appState.selectedPegawaiId);
+    async function submitPresensiPegawai(event) {
+      event.preventDefault();
 
+      const idKegiatan = document.getElementById('selectKegiatanPresensi').value;
+      const keg = appState.kegiatan.find(k => k.id === idKegiatan);
       if (!keg) {
-        showToast('Pilih kegiatan terlebih dahulu.', 'error');
+        showToast('Silakan pilih kegiatan terlebih dahulu.', 'error');
         return;
       }
+
+      if (!appState.selectedPegawaiId) {
+        showToast('Silakan pindai QR atau pilih nama pegawai terlebih dahulu.', 'error');
+        fokusCariNamaPegawai();
+        return;
+      }
+
+      const kar = appState.karyawan.find(k => k.id === appState.selectedPegawaiId);
       if (!kar) {
-        showToast('Identifikasi pegawai terlebih dahulu (Scan QR / Upload QR / Cari Nama).', 'error');
+        showToast('Data pegawai tidak valid.', 'error');
         return;
       }
+
+      const namaImam = document.getElementById('inputNamaImam').value.trim();
+      const namaPemateri = document.getElementById('inputNamaPemateri').value.trim();
+      const koordinatorImam = document.getElementById('inputKoordinatorKegiatan').value.trim();
+      const ringkasanMateri = document.getElementById('inputRingkasanMateri').value.trim();
+
       if (!appState.fotoBuktiBase64) {
-        showToast('Foto bukti kehadiran wajib diambil atau diunggah.', 'error');
+        showToast('Harap lampirkan foto bukti kehadiran terlebih dahulu.', 'error');
         return;
       }
 
-      const todayIso = getTodayLocalIso();
-      const namaImam = appState.kategoriAktif === 'Spiritual' ? document.getElementById('inputNamaImam').value.trim() : '';
-      const ringkasanMateri = appState.kategoriAktif === 'Spiritual' ? document.getElementById('inputRingkasanMateri').value.trim() : '';
-      const koordinatorImam = appState.kategoriAktif === 'Non-Spiritual' ? document.getElementById('inputKoordinatorNonSp').value.trim() : '';
-
-      const btn = document.getElementById('btnSubmitPresensi');
+      const btn = document.getElementById('btnKirimPresensi');
+      const prevHtml = btn.innerHTML;
       btn.disabled = true;
       btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Mengirim Presensi...</span>';
 
       try {
         const res = await callBackend('submitPresensi', {
-          tanggalKegiatan: todayIso,
+          tanggalKegiatan: getTodayLocalIso(),
           idKegiatan: keg.id,
           idKaryawan: kar.id,
           nomorUnik: kar.nomorUnik,
           namaKaryawan: kar.nama,
           metodePresensi: appState.metodePresensi,
-          namaImam: namaImam,
-          namaPemateri: '',
-          koordinatorImam: koordinatorImam,
-          ringkasanMateri: ringkasanMateri,
+          namaImam,
+          namaPemateri,
+          koordinatorImam,
+          ringkasanMateri,
           fotoBase64: appState.fotoBuktiBase64
         });
 
-        if (res && res.status === 'success' && res.data) {
+        if (res && res.status === 'success') {
           if (Array.isArray(res.allPresensi)) {
             appState.presensiList = res.allPresensi;
+          } else if (res.data) {
+            appState.presensiList.unshift({
+              idPresensi: res.data.idPresensi,
+              timestamp: res.data.timestamp,
+              periode: appState.settings.periodeAktif,
+              tanggalKegiatan: getTodayLocalIso(),
+              kategori: keg.kategori,
+              idKegiatan: keg.id,
+              namaKegiatan: keg.nama,
+              idKaryawan: kar.id,
+              nomorUnik: kar.nomorUnik,
+              namaKaryawan: kar.nama,
+              unit: kar.unit,
+              statusWaktu: res.data.statusWaktu,
+              statusValidasi: res.data.statusValidasi
+            });
           }
-          appState.lastReceipt = res.data;
-          document.getElementById('rcpNama').textContent = res.data.namaKaryawan;
-          document.getElementById('rcpUnit').textContent = res.data.unitInstalasi;
-          document.getElementById('rcpKegiatan').textContent = res.data.namaKegiatan;
-          document.getElementById('rcpWaktu').textContent = res.data.timestamp;
-          document.getElementById('rcpStatus').textContent = `${res.data.statusValidasi} (${res.data.statusWaktu})`;
+
+          appState.lastReceipt = {
+            nama: kar.nama,
+            unit: kar.unit,
+            kegiatan: keg.nama,
+            waktu: (res.data && res.data.timestamp) || new Date().toLocaleString('id-ID'),
+            status: (res.data && res.data.statusValidasi) || 'Diakui'
+          };
+
+          document.getElementById('rcpNama').textContent = appState.lastReceipt.nama;
+          document.getElementById('rcpUnit').textContent = appState.lastReceipt.unit;
+          document.getElementById('rcpKegiatan').textContent = appState.lastReceipt.kegiatan;
+          document.getElementById('rcpWaktu').textContent = appState.lastReceipt.waktu;
+          document.getElementById('rcpStatus').textContent = appState.lastReceipt.status;
           document.getElementById('modalBuktiPresensiSukses').classList.remove('hide');
 
-          hapusFotoBukti();
-          appState.selectedPegawaiId = '';
-          const inp = document.getElementById('inputUnifiedPegawai');
-          if (inp) inp.value = '';
-          const clearBtn = document.getElementById('btnClearUnifiedPegawai');
-          if (clearBtn) clearBtn.classList.add('hide');
-          closeUnifiedPegawaiDropdown();
-          document.getElementById('cardPegawaiTerpilih').classList.add('hide');
-          document.getElementById('infoStatusPegawaiKegiatan').classList.add('hide');
+          document.getElementById('inputNamaImam').value = '';
+          document.getElementById('inputNamaPemateri').value = '';
+          document.getElementById('inputKoordinatorKegiatan').value = '';
+          document.getElementById('inputRingkasanMateri').value = '';
+          clearFotoBukti();
+          evaluasiStatusPegawaiPadaKegiatan();
         } else {
-          showToast((res && res.message) || 'Gagal mencatat presensi.', 'error');
+          showToast((res && res.message) || 'Gagal mengirim presensi.', 'error');
         }
       } finally {
         btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i><span>Kirim Absensi Sekarang</span>';
+        btn.innerHTML = prevHtml;
       }
     }
 
@@ -2068,106 +2068,79 @@
     }
 
     function downloadReceiptPng() {
-      const d = appState.lastReceipt;
-      if (!d) return;
+      if (!appState.lastReceipt) return;
+      const r = appState.lastReceipt;
       const canvas = document.createElement('canvas');
-      canvas.width = 640;
-      canvas.height = 420;
+      canvas.width = 720;
+      canvas.height = 540;
       const ctx = canvas.getContext('2d');
 
-      const grad = ctx.createLinearGradient(0, 0, 640, 420);
-      grad.addColorStop(0, '#0284C7');
-      grad.addColorStop(1, '#38BDF8');
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 640, 420);
+      ctx.fillStyle = '#F0F9FF';
+      ctx.fillRect(0, 0, 720, 540);
+
+      ctx.fillStyle = '#0284C7';
+      ctx.fillRect(0, 0, 720, 120);
 
       ctx.fillStyle = '#FFFFFF';
-      ctx.beginPath();
-      ctx.roundRect(24, 24, 592, 372, 24);
-      ctx.fill();
+      ctx.font = 'bold 26px Inter, Arial, sans-serif';
+      ctx.fillText('BUKTI PRESENSI KEGIATAN', 40, 56);
+      ctx.font = '600 16px Inter, Arial, sans-serif';
+      ctx.fillStyle = '#E0F2FE';
+      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 40, 88);
 
-      ctx.fillStyle = '#0369A1';
-      ctx.font = '800 20px Inter, sans-serif';
-      ctx.fillText('BUKTI PRESENSI KEGIATAN RSA', 48, 66);
-
-      ctx.fillStyle = '#64748B';
-      ctx.font = '600 13px Inter, sans-serif';
-      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 48, 88);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(36, 145, 648, 355);
+      ctx.strokeStyle = '#BAE6FD';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(36, 145, 648, 355);
 
       const rows = [
-        ['ID Presensi', d.idPresensi || '-'],
-        ['Nama Pegawai', d.namaKaryawan || '-'],
-        ['Unit / Instalasi', d.unitInstalasi || '-'],
-        ['Kegiatan', d.namaKegiatan || '-'],
-        ['Waktu Tercatat', d.timestamp || '-'],
-        ['Status', `${d.statusValidasi} (${d.statusWaktu})`]
+        ['Nama Pegawai', r.nama],
+        ['Unit / Instalasi', r.unit],
+        ['Kegiatan', r.kegiatan],
+        ['Waktu Tercatat', r.waktu],
+        ['Status Validasi', r.status]
       ];
-      let y = 135;
-      rows.forEach(([lbl, val]) => {
+      rows.forEach((pair, idx) => {
+        const y = 195 + idx * 62;
         ctx.fillStyle = '#64748B';
-        ctx.font = '600 14px Inter, sans-serif';
-        ctx.fillText(lbl, 48, y);
+        ctx.font = '600 15px Inter, Arial, sans-serif';
+        ctx.fillText(pair[0], 60, y);
 
-        ctx.fillStyle = '#0F172A';
-        ctx.font = '700 14px Inter, sans-serif';
-        ctx.fillText(String(val).substring(0, 42), 210, y);
-        y += 40;
+        ctx.fillStyle = idx === 4 ? '#059669' : '#0F172A';
+        ctx.font = 'bold 17px Inter, Arial, sans-serif';
+        ctx.fillText(String(pair[1]).substring(0, 44), 240, y);
       });
 
       const link = document.createElement('a');
-      link.download = `Bukti_Presensi_${(d.namaKaryawan || 'Pegawai').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+      link.download = `Bukti_Presensi_${r.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
       link.href = canvas.toDataURL('image/png');
       link.click();
-      showToast('Kartu bukti presensi berhasil disimpan.', 'success');
     }
 
     // =========================================================================
-    // KARTU IDENTITAS QR PEGAWAI (TUNGGAL & BERSIH)
+    // KARTU ID PEGAWAI TUNGGAL, RENDER QR & EKSPOR PNG
     // =========================================================================
-    function renderQrToElement(container, text, size = 148) {
+    function renderQrToElement(container, text, size = 110) {
       if (!container) return;
-      const qrText = String(text || 'RSA-2026-001').trim() || 'RSA-2026-001';
       container.innerHTML = '';
-
-      if (typeof window.QRCode === 'function') {
-        try {
-          new QRCode(container, {
-            text: qrText,
-            width: size,
-            height: size,
-            colorDark: '#0F172A',
-            colorLight: '#FFFFFF',
-            correctLevel: QRCode.CorrectLevel.H
-          });
-          const cvs = container.querySelector('canvas');
+      if (typeof QRCode === 'function') {
+        new QRCode(container, {
+          text: String(text || 'RSA-2026-001'),
+          width: size,
+          height: size,
+          colorDark: '#0F172A',
+          colorLight: '#FFFFFF',
+          correctLevel: QRCode.CorrectLevel.M
+        });
+        setTimeout(() => {
+          const canvas = container.querySelector('canvas');
           const img = container.querySelector('img');
-          if (cvs && img) {
+          if (canvas && img) {
             img.remove();
           }
-          return;
-        } catch (err) {
-          console.warn('QRCode render fallback:', err);
-        }
+        }, 30);
       }
-
-      const fallbackCanvas = document.createElement('canvas');
-      fallbackCanvas.width = size;
-      fallbackCanvas.height = size;
-      const fctx = fallbackCanvas.getContext('2d');
-      fctx.fillStyle = '#FFFFFF';
-      fctx.fillRect(0, 0, size, size);
-      fctx.fillStyle = '#0F172A';
-      const cell = Math.floor(size / 21);
-      for (let r = 0; r < 21; r++) {
-        for (let c = 0; c < 21; c++) {
-          const isFinder = (r < 7 && c < 7) || (r < 7 && c > 13) || (r > 13 && c < 7);
-          const hashBit = ((r * 31 + c * 17 + qrText.charCodeAt((r + c) % qrText.length)) % 3) === 0;
-          if (isFinder || hashBit) {
-            fctx.fillRect(c * cell + 2, r * cell + 2, cell - 1, cell - 1);
-          }
-        }
-      }
-      container.appendChild(fallbackCanvas);
     }
 
     function getQrSourceElement(selector) {
@@ -2178,225 +2151,159 @@
 
     function renderEmployeeSingleIdCard() {
       const sel = document.getElementById('selectPegawaiIdCard');
-      if (!sel) return;
-      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
+      const stage = document.getElementById('empSingleIdCardStage');
+      if (!stage) return;
+
+      const kar = appState.karyawan.find(k => k.id === (sel && sel.value)) || appState.karyawan[0];
       if (!kar) return;
+      if (sel && sel.value !== kar.id) sel.value = kar.id;
 
-      document.getElementById('empCardInstansi').textContent = appState.settings.instansiNama || 'RSA Bojonegoro';
-      document.getElementById('empCardKode').textContent = kar.nomorUnik;
-      document.getElementById('empCardNama').textContent = kar.nama;
-      document.getElementById('empCardUnit').textContent = kar.unit;
-      document.getElementById('empCardPeriode').textContent = `PERIODE: ${(appState.settings.periodeAktif || '').toUpperCase()}`;
-
-      const logoBox = document.getElementById('empCardLogoBox');
-      if (appState.settings.instansiLogo) {
-        logoBox.innerHTML = `<img src="${escapeHtml(appState.settings.instansiLogo)}" class="w-full h-full object-contain bg-white p-0.5">`;
-      } else {
-        logoBox.innerHTML = `<i class="fa-solid fa-hospital text-sm"></i>`;
-      }
-
-      const avatarBox = document.getElementById('empCardAvatarBox');
-      if (kar.foto) {
-        avatarBox.innerHTML = `<img src="${escapeHtml(kar.foto)}" class="w-full h-full object-cover">`;
-      } else {
-        avatarBox.innerHTML = `
-          <div class="flex flex-col items-center justify-center gap-1">
-            <div class="w-6 h-6 rounded-full bg-yellow-300"></div>
-            <div class="w-0 h-0 border-l-[8px] border-l-transparent border-r-[8px] border-r-transparent border-t-[12px] border-t-sky-500"></div>
-          </div>`;
-      }
-
-      renderQrToElement(document.getElementById('empCardQrBox'), kar.nomorUnik, 134);
+      stage.innerHTML = buildVerticalCardHtml(kar, 'empSingleQrBox', false, 'screen-large');
+      renderQrToElement(document.getElementById('empSingleQrBox'), kar.nomorUnik, 128);
     }
 
     function downloadEmployeeIdCardPng() {
       const sel = document.getElementById('selectPegawaiIdCard');
-      const kar = appState.karyawan.find(k => k.id === sel.value) || appState.karyawan[0];
-      const qrSrc = getQrSourceElement('#empCardQrBox');
+      const kar = appState.karyawan.find(k => k.id === (sel && sel.value)) || appState.karyawan[0];
+      if (!kar) return;
+      const qrSrc = getQrSourceElement('#empSingleQrBox');
       renderCardPngForEmployee(kar, qrSrc);
     }
 
-    function renderCardPngForEmployee(kar, qrSourceEl) {
-      if (!kar || !qrSourceEl) {
-        showToast('Pratinjau QR belum siap, silakan ulangi.', 'error');
-        return;
-      }
+    function renderCardPngForEmployee(kar, qrSrc) {
+      if (!kar) return;
+      const W = 648;
+      const H = 1026;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
 
-      const loadImgOptional = (src) => new Promise((resolve) => {
-        if (!src) {
-          resolve(null);
-          return;
-        }
-        const img = new Image();
-        img.crossOrigin = 'anonymous';
-        img.onload = () => resolve(img);
-        img.onerror = () => resolve(null);
-        img.src = src;
-      });
+      const gradBg = ctx.createLinearGradient(0, 0, 0, H);
+      gradBg.addColorStop(0, '#F0F9FF');
+      gradBg.addColorStop(1, '#E0F2FE');
+      ctx.fillStyle = gradBg;
+      ctx.fillRect(0, 0, W, H);
 
-      const drawCardCanvas = (logoImgObj, empPhotoObj) => {
-        const canvas = document.createElement('canvas');
-        canvas.width = 540;
-        canvas.height = 856;
-        const ctx = canvas.getContext('2d');
+      ctx.save();
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.lineTo(W, 0);
+      ctx.lineTo(W, 210);
+      ctx.lineTo(0, 355);
+      ctx.closePath();
+      const gradTop = ctx.createLinearGradient(0, 0, W, 300);
+      gradTop.addColorStop(0, '#0088CC');
+      gradTop.addColorStop(1, '#19A7EB');
+      ctx.fillStyle = gradTop;
+      ctx.fill();
+      ctx.restore();
 
-        // Latar belakang biru-putih lembut bagian bawah
-        const bgGrad = ctx.createLinearGradient(0, 0, 0, 856);
-        bgGrad.addColorStop(0, '#F0F9FF');
-        bgGrad.addColorStop(1, '#E0F2FE');
-        ctx.fillStyle = bgGrad;
-        ctx.fillRect(0, 0, 540, 856);
+      ctx.fillStyle = '#E0F2FE';
+      ctx.font = 'bold 20px Inter, Arial, sans-serif';
+      ctx.fillText('KARTU PRESENSI QR', 48, 125);
+      ctx.fillStyle = '#FFFFFF';
+      ctx.font = '900 30px Inter, Arial, sans-serif';
+      ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 48, 165);
 
-        // Bagian atas biru cerah miring diagonal
-        const topGrad = ctx.createLinearGradient(0, 0, 540, 460);
-        topGrad.addColorStop(0, '#0088CC');
-        topGrad.addColorStop(1, '#19A7EB');
-        ctx.fillStyle = topGrad;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.lineTo(540, 0);
-        ctx.lineTo(540, 214);
-        ctx.lineTo(0, 479);
-        ctx.closePath();
-        ctx.fill();
-
-        // Kotak Logo RSA Kiri Atas
-        ctx.fillStyle = logoImgObj ? '#FFFFFF' : 'rgba(255,255,255,0.22)';
-        ctx.strokeStyle = 'rgba(255,255,255,0.45)';
-        ctx.lineWidth = 2;
-        ctx.beginPath();
-        ctx.roundRect(34, 36, 68, 68, 18);
-        ctx.fill();
-        ctx.stroke();
-
-        if (logoImgObj) {
-          ctx.drawImage(logoImgObj, 41, 43, 54, 54);
-        } else {
-          ctx.fillStyle = '#FFFFFF';
-          ctx.font = 'bold 28px Inter, sans-serif';
-          ctx.textAlign = 'center';
-          ctx.fillText('+', 68, 80);
-        }
-
-        // Teks Header Kiri
-        ctx.textAlign = 'left';
-        ctx.fillStyle = '#E0F2FE';
-        ctx.font = '800 15px Inter, sans-serif';
-        ctx.fillText('KARTU PRESENSI QR', 118, 62);
-        ctx.fillStyle = '#FFFFFF';
-        ctx.font = '900 24px Inter, sans-serif';
-        ctx.fillText(appState.settings.instansiNama || 'RSA Bojonegoro', 118, 94, 380);
-
-        // Bingkai Avatar / Foto Tengah
-        ctx.fillStyle = '#FFFFFF';
-        ctx.shadowColor = 'rgba(2,132,199,0.16)';
-        ctx.shadowBlur = 22;
-        ctx.beginPath();
-        ctx.roundRect(195, 148, 150, 150, 34);
-        ctx.fill();
-        ctx.shadowBlur = 0;
-
-        if (empPhotoObj) {
-          ctx.save();
-          ctx.beginPath();
-          ctx.roundRect(195, 148, 150, 150, 34);
-          ctx.clip();
-          const scale = Math.max(150 / empPhotoObj.width, 150 / empPhotoObj.height);
-          const drawW = empPhotoObj.width * scale;
-          const drawH = empPhotoObj.height * scale;
-          const drawX = 195 + (150 - drawW) / 2;
-          const drawY = 148 + (150 - drawH) / 2;
-          ctx.drawImage(empPhotoObj, drawX, drawY, drawW, drawH);
-          ctx.restore();
-        } else {
-          ctx.fillStyle = '#FDE047';
-          ctx.beginPath();
-          ctx.arc(270, 206, 26, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.fillStyle = '#0095D9';
-          ctx.beginPath();
-          ctx.moveTo(256, 244);
-          ctx.lineTo(284, 244);
-          ctx.lineTo(270, 270);
-          ctx.closePath();
-          ctx.fill();
-        }
-
-        // Pil Nomor Unik
+      const drawCardBody = () => {
         ctx.fillStyle = '#E0F2FE';
         ctx.beginPath();
-        ctx.roundRect(155, 328, 230, 38, 19);
+        ctx.roundRect(W / 2 - 140, 445, 280, 46, 23);
         ctx.fill();
+
         ctx.fillStyle = '#0369A1';
-        ctx.font = '800 18px monospace';
+        ctx.font = 'bold 24px monospace';
         ctx.textAlign = 'center';
-        ctx.fillText(kar.nomorUnik, 270, 353);
+        ctx.fillText(kar.nomorUnik, W / 2, 476);
 
-        // Nama & Unit
         ctx.fillStyle = '#0F172A';
-        ctx.font = '800 24px Inter, sans-serif';
-        ctx.fillText(kar.nama, 270, 412, 480);
+        ctx.font = '800 30px Inter, Arial, sans-serif';
+        ctx.fillText(kar.nama.substring(0, 34), W / 2, 540);
 
         ctx.fillStyle = '#475569';
-        ctx.font = '600 18px Inter, sans-serif';
-        ctx.fillText(kar.unit, 270, 446, 480);
+        ctx.font = '600 23px Inter, Arial, sans-serif';
+        ctx.fillText(kar.unit.substring(0, 38), W / 2, 580);
 
-        // Kotak QR Code
         ctx.fillStyle = '#FFFFFF';
         ctx.strokeStyle = '#BAE6FD';
-        ctx.lineWidth = 3;
+        ctx.lineWidth = 4;
         ctx.beginPath();
-        ctx.roundRect(145, 488, 250, 250, 28);
+        ctx.roundRect(W / 2 - 145, 615, 290, 290, 26);
         ctx.fill();
         ctx.stroke();
-        ctx.drawImage(qrSourceEl, 165, 508, 210, 210);
 
-        // Footer Periode
+        if (qrSrc) {
+          ctx.drawImage(qrSrc, W / 2 - 125, 635, 250, 250);
+        }
+
         ctx.fillStyle = '#64748B';
-        ctx.font = '700 14px monospace';
-        ctx.fillText('PERIODE: ' + (appState.settings.periodeAktif || '').toUpperCase(), 270, 795, 490);
+        ctx.font = 'bold 19px monospace';
+        ctx.fillText(`PERIODE: ${(appState.settings.periodeAktif || '').toUpperCase()}`, W / 2, 955);
 
         const link = document.createElement('a');
-        link.download = `ID_Card_QR_${kar.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
-        try {
-          link.href = canvas.toDataURL('image/png');
-        } catch (err) {
-          if (logoImgObj || empPhotoObj) {
-            drawCardCanvas(null, null);
-            return;
-          }
-          throw err;
-        }
+        link.download = `ID_Card_${kar.nomorUnik}_${kar.nama.replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+        link.href = canvas.toDataURL('image/png');
         link.click();
-        showToast('ID Card QR berhasil disimpan ke perangkat.', 'success');
+        showToast('ID Card QR berhasil disimpan ke perangkat!', 'success');
       };
 
-      Promise.all([
-        loadImgOptional(appState.settings.instansiLogo),
-        loadImgOptional(kar.foto)
-      ]).then(([logoImgObj, empPhotoObj]) => {
-        drawCardCanvas(logoImgObj, empPhotoObj);
-      });
+      const boxX = W / 2 - 86;
+      const boxY = 240;
+      const boxS = 172;
+      ctx.fillStyle = '#FFFFFF';
+      ctx.beginPath();
+      ctx.roundRect(boxX, boxY, boxS, boxS, 38);
+      ctx.fill();
+
+      if (kar.foto) {
+        const pImg = new Image();
+        pImg.crossOrigin = 'anonymous';
+        pImg.onload = () => {
+          ctx.save();
+          ctx.beginPath();
+          ctx.roundRect(boxX + 6, boxY + 6, boxS - 12, boxS - 12, 32);
+          ctx.clip();
+          ctx.drawImage(pImg, boxX + 6, boxY + 6, boxS - 12, boxS - 12);
+          ctx.restore();
+          drawCardBody();
+        };
+        pImg.onerror = () => drawCardBody();
+        pImg.src = kar.foto;
+      } else {
+        ctx.fillStyle = '#FDE047';
+        ctx.beginPath();
+        ctx.arc(W / 2, boxY + 66, 26, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.fillStyle = '#0095D9';
+        ctx.beginPath();
+        ctx.moveTo(W / 2 - 28, boxY + 104);
+        ctx.lineTo(W / 2 + 28, boxY + 104);
+        ctx.lineTo(W / 2, boxY + 144);
+        ctx.closePath();
+        ctx.fill();
+        drawCardBody();
+      }
     }
 
     // =========================================================================
-    // AUTENTIKASI & NAVIGASI ADMIN (4 MENU)
+    // LOGIN & NAVIGASI PANEL ADMINISTRATOR
     // =========================================================================
     function handleAdminButtonClick() {
       if (appState.isAdmin) {
-        const empVisible = !document.getElementById('employeeWorkspace').classList.contains('hide');
-        if (empVisible) {
-          enterAdminWorkspace();
-        } else {
-          document.getElementById('adminWorkspace').classList.add('hide');
-          document.getElementById('employeeWorkspace').classList.remove('hide');
-          document.getElementById('labelAdminButton').textContent = 'Panel Admin';
+        const adminWs = document.getElementById('adminWorkspace');
+        const isCurrentlyHidden = adminWs.classList.contains('hide');
+        adminWs.classList.toggle('hide', !isCurrentlyHidden);
+        document.getElementById('employeeWorkspace').classList.toggle('hide', isCurrentlyHidden);
+        if (isCurrentlyHidden) {
+          switchAdminTab(appState.activeAdminTab || 'laporan');
         }
-      } else {
-        document.getElementById('inputAdminPasswordModal').value = '';
-        document.getElementById('modalAdminLogin').classList.remove('hide');
-        setTimeout(() => document.getElementById('inputAdminPasswordModal').focus(), 100);
+        return;
       }
+      document.getElementById('inputAdminPasswordModal').value = '';
+      document.getElementById('modalAdminLogin').classList.remove('hide');
+      setTimeout(() => document.getElementById('inputAdminPasswordModal').focus(), 80);
     }
 
     function closeModalAdminLogin() {
@@ -2410,44 +2317,28 @@
 
       const btn = document.getElementById('btnSubmitAdminLogin');
       btn.disabled = true;
-      btn.textContent = 'Memeriksa...';
+      btn.textContent = 'Memverifikasi...';
 
       try {
         const res = await callBackend('verifyAdmin', { password: pass });
-        if (res && res.status === 'success' && res.data && res.data.token) {
+        if (res && res.status === 'success') {
           appState.isAdmin = true;
-          appState.adminToken = res.data.token;
-          sessionStorage.setItem('rsa_admin_token', res.data.token);
+          appState.adminToken = (res.data && res.data.token) || 'admin-session';
+          sessionStorage.setItem('rsa_admin_token', appState.adminToken);
           closeModalAdminLogin();
-          enterAdminWorkspace();
-          showToast('Berhasil masuk ke Panel Admin.', 'success');
+          updateAdminHeaderState();
+          document.getElementById('employeeWorkspace').classList.add('hide');
+          document.getElementById('adminWorkspace').classList.remove('hide');
+          switchAdminTab('laporan');
+          await refreshAdminDataFromServer();
+          showToast('Selamat datang di Panel Administrator!', 'success');
         } else {
-          showToast((res && res.message) || 'Password Admin tidak sesuai!', 'error');
+          showToast((res && res.message) || 'Password Admin salah!', 'error');
         }
       } finally {
         btn.disabled = false;
         btn.textContent = 'Masuk Panel Admin';
       }
-    }
-
-    function updateAdminHeaderState() {
-      const icon = document.getElementById('iconAdminLock');
-      const lbl = document.getElementById('labelAdminButton');
-      if (appState.isAdmin) {
-        icon.className = 'fa-solid fa-unlock text-emerald-600';
-        lbl.textContent = 'Tutup Admin';
-      } else {
-        icon.className = 'fa-solid fa-lock text-skySoft-600';
-        lbl.textContent = 'Admin';
-      }
-    }
-
-    async function enterAdminWorkspace() {
-      updateAdminHeaderState();
-      document.getElementById('employeeWorkspace').classList.add('hide');
-      document.getElementById('adminWorkspace').classList.remove('hide');
-      switchAdminTab('laporan');
-      await refreshAdminDataFromServer();
     }
 
     function logoutAdminMode() {
@@ -2457,32 +2348,54 @@
       updateAdminHeaderState();
       document.getElementById('adminWorkspace').classList.add('hide');
       document.getElementById('employeeWorkspace').classList.remove('hide');
-      showToast('Keluar dari mode Administrator.', 'info');
+      showToast('Anda telah keluar dari Mode Administrator.', 'info');
     }
 
-    async function switchAdminTab(tab) {
+    function updateAdminHeaderState() {
+      const ico = document.getElementById('iconAdminLock');
+      const lbl = document.getElementById('labelAdminButton');
+      if (appState.isAdmin) {
+        ico.className = 'fa-solid fa-unlock text-emerald-600';
+        lbl.textContent = 'Panel Admin';
+      } else {
+        ico.className = 'fa-solid fa-lock text-skySoft-600';
+        lbl.textContent = 'Admin';
+      }
+    }
+
+    function switchAdminTab(tab) {
       appState.activeAdminTab = tab;
       const tabs = ['laporan', 'pegawai', 'idcard', 'pengaturan'];
+      const mapView = {
+        laporan: 'adminViewLaporan',
+        pegawai: 'adminViewPegawai',
+        idcard: 'adminViewIdCard',
+        pengaturan: 'adminViewPengaturan'
+      };
+      const mapBtn = {
+        laporan: 'adminTabBtnLaporan',
+        pegawai: 'adminTabBtnPegawai',
+        idcard: 'adminTabBtnIdCard',
+        pengaturan: 'adminTabBtnPengaturan'
+      };
+
       tabs.forEach(t => {
-        const viewEl = document.getElementById('adminView' + t.charAt(0).toUpperCase() + t.slice(1));
-        const btnEl = document.getElementById('adminTabBtn' + t.charAt(0).toUpperCase() + t.slice(1));
-        if (viewEl) viewEl.classList.toggle('hide', t !== tab);
+        const viewEl = document.getElementById(mapView[t]);
+        const btnEl = document.getElementById(mapBtn[t]);
+        const active = t === tab;
+        if (viewEl) viewEl.classList.toggle('hide', !active);
         if (btnEl) {
-          btnEl.className = t === tab
+          btnEl.className = active
             ? 'btn-sky-3d py-2.5 px-3 rounded-2xl text-xs font-extrabold flex items-center justify-center gap-2'
             : 'clay-pill py-2.5 px-3 rounded-2xl text-xs font-extrabold text-skySoft-800 flex items-center justify-center gap-2';
         }
       });
 
       if (tab === 'laporan') {
-        populateFilterLapKegiatan();
-        renderAdminPresensiTable();
+        onFilterLapKategoriChange();
       } else if (tab === 'pegawai') {
         renderAdminPegawaiTable();
       } else if (tab === 'idcard') {
-        if (!Array.isArray(appState.karyawan) || appState.karyawan.length === 0) {
-          appState.karyawan = DEFAULT_KARYAWAN_LIST.map((k, idx) => normalizeKaryawanItem(k, idx));
-        }
         populateAllPegawaiDropdowns();
         renderStudioCardPreview();
       } else if (tab === 'pengaturan') {
@@ -2491,48 +2404,56 @@
       }
     }
 
+    // =========================================================================
+    // MENU ADMIN 1: LAPORAN ABSENSI, VALIDASI & CETAK A4 RESMI
+    // =========================================================================
     async function refreshAdminDataFromServer() {
-      const res = await callBackend('getAdminData', { periode: appState.settings.periodeAktif || '' });
+      const res = await callBackend('getAdminData', { periode: appState.settings.periodeAktif });
       if (res && res.status === 'success' && Array.isArray(res.data)) {
         appState.presensiList = res.data;
+        renderAdminPresensiTable();
+        showToast('Data laporan absensi berhasil dimuat ulang.', 'success');
+      } else {
         renderAdminPresensiTable();
       }
     }
 
-    // =========================================================================
-    // MENU ADMIN 1: LAPORAN ABSENSI, VALIDASI & CETAK RESMI A4
-    // =========================================================================
-    function populateFilterLapKegiatan() {
-      const kat = document.getElementById('filterLapKategori').value;
-      const sel = document.getElementById('filterLapKegiatan');
-      const items = appState.kegiatan.filter(k => !kat || k.kategori === kat);
-      sel.innerHTML = '<option value="">Semua Kegiatan</option>' +
-        items.map(k => `<option value="${escapeHtml(k.id)}">${escapeHtml(k.nama)}</option>`).join('');
-    }
-
     function onFilterLapKategoriChange() {
-      populateFilterLapKegiatan();
+      const katEl = document.getElementById('filterLapKategori');
+      const selKeg = document.getElementById('filterLapKegiatan');
+      if (!katEl || !selKeg) return;
+      const kat = katEl.value;
+      const items = appState.kegiatan.filter(k => !kat || k.kategori === kat);
+      selKeg.innerHTML = `<option value="">Semua Kegiatan</option>` +
+        items.map(k => `<option value="${escapeHtml(k.id)}">${escapeHtml(k.nama)}</option>`).join('');
       renderAdminPresensiTable();
     }
 
-    function getFilteredAdminPresensi() {
-      const kat = document.getElementById('filterLapKategori').value;
-      const idKeg = document.getElementById('filterLapKegiatan').value;
-      const status = document.getElementById('filterLapStatus').value;
-      const q = document.getElementById('filterLapSearch').value.trim().toLowerCase();
+    function getFilteredPresensiList() {
+      const katEl = document.getElementById('filterLapKategori');
+      const kegEl = document.getElementById('filterLapKegiatan');
+      const stEl = document.getElementById('filterLapStatus');
+      const searchEl = document.getElementById('filterLapSearch');
+
+      const kat = katEl ? katEl.value : '';
+      const idKeg = kegEl ? kegEl.value : '';
+      const st = stEl ? stEl.value : '';
+      const q = (searchEl ? searchEl.value : '').trim().toLowerCase();
 
       return appState.presensiList.filter(p => {
         if (kat && p.kategori !== kat) return false;
         if (idKeg && p.idKegiatan !== idKeg) return false;
-        if (status && p.statusValidasi !== status) return false;
-        if (q && !String(p.namaKaryawan).toLowerCase().includes(q) && !String(p.unit).toLowerCase().includes(q)) return false;
+        if (st && p.statusValidasi !== st) return false;
+        if (q) {
+          const hay = `${p.namaKaryawan} ${p.unit} ${p.nomorUnik} ${p.namaKegiatan}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
         return true;
       });
     }
 
     function renderAdminPresensiTable() {
-      const list = getFilteredAdminPresensi();
-
+      const list = getFilteredPresensiList();
       document.getElementById('statTotalHadir').textContent = list.length;
       document.getElementById('statTotalDiakui').textContent = list.filter(p => p.statusValidasi === 'Diakui').length;
       document.getElementById('statTotalMenunggu').textContent = list.filter(p => p.statusValidasi === 'Menunggu Validasi').length;
@@ -2540,7 +2461,7 @@
 
       const tbody = document.getElementById('tbodyAdminPresensi');
       if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">Belum ada data kehadiran pada filter ini.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" class="py-8 text-center text-slate-400 font-bold">Belum ada data presensi yang sesuai filter.</td></tr>`;
         return;
       }
 
@@ -2551,233 +2472,192 @@
             ? 'bg-rose-100 text-rose-800'
             : 'bg-amber-100 text-amber-800';
 
-        const detailInfo = [];
-        if (p.namaImam) detailInfo.push(`Imam/Pemateri: ${escapeHtml(p.namaImam)}`);
-        if (p.namaPemateri && p.namaPemateri !== p.namaImam) detailInfo.push(`Pemateri: ${escapeHtml(p.namaPemateri)}`);
-        if (p.kategori === 'Non-Spiritual' && p.koordinatorPemateri) detailInfo.push(`Koord: ${escapeHtml(p.koordinatorPemateri)}`);
-        if (p.ringkasanMateri) detailInfo.push(`Materi: ${escapeHtml(p.ringkasanMateri)}`);
+        const detailInfo = [
+          p.namaImam ? `Imam: ${escapeHtml(p.namaImam)}` : '',
+          p.namaPemateri ? `Pemateri: ${escapeHtml(p.namaPemateri)}` : '',
+          (!p.namaImam && !p.namaPemateri && p.koordinatorPemateri) ? `Koord: ${escapeHtml(p.koordinatorPemateri)}` : '',
+          p.ringkasanMateri ? `Materi: ${escapeHtml(p.ringkasanMateri)}` : ''
+        ].filter(Boolean).join(' • ') || '-';
+
+        const buktiBtn = p.fotoUrl
+          ? `<button type="button" onclick="previewFotoBuktiAdmin('${escapeHtml(p.fotoUrl)}', '${escapeHtml(p.namaKaryawan)}')"
+               class="px-2.5 py-1 rounded-lg bg-sky-100 text-skySoft-800 font-bold text-[11px] hover:bg-sky-200">
+               <i class="fa-solid fa-image mr-1"></i>Lihat
+             </button>`
+          : `<span class="text-slate-400 text-[11px]">-</span>`;
 
         return `
           <tr class="hover:bg-sky-50/70">
             <td class="py-3 px-3.5 whitespace-nowrap">
-              <div class="font-extrabold text-slate-800">${escapeHtml(p.tanggalKegiatan)}</div>
+              <div class="font-extrabold text-slate-900">${escapeHtml(p.tanggalKegiatan)}</div>
               <div class="text-[11px] font-mono text-slate-500">${escapeHtml(p.timestamp)}</div>
             </td>
             <td class="py-3 px-3.5">
               <div class="font-extrabold text-slate-900">${escapeHtml(p.namaKaryawan)}</div>
-              <div class="text-[11px] text-slate-500">${escapeHtml(p.unit)} • <span class="font-mono">${escapeHtml(p.nomorUnik)}</span></div>
+              <div class="text-[11px] font-semibold text-slate-500">${escapeHtml(p.unit)} • ${escapeHtml(p.nomorUnik)}</div>
             </td>
             <td class="py-3 px-3.5">
-              <span class="inline-block px-2 py-0.5 rounded-md text-[10px] font-extrabold ${p.kategori === 'Spiritual' ? 'bg-indigo-100 text-indigo-800' : 'bg-amber-100 text-amber-800'}">${escapeHtml(p.kategori)}</span>
-              <div class="font-bold text-slate-800 mt-0.5 max-w-[200px]">${escapeHtml(p.namaKegiatan)}</div>
+              <div class="font-extrabold text-skySoft-900">${escapeHtml(p.namaKegiatan)}</div>
+              <span class="text-[10px] font-bold text-slate-500">${escapeHtml(p.kategori)}</span>
             </td>
-            <td class="py-3 px-3.5 text-[11px] text-slate-600 max-w-[200px]">
-              ${detailInfo.length > 0 ? detailInfo.join('<br>') : '-'}
-            </td>
+            <td class="py-3 px-3.5 max-w-xs text-slate-700 font-medium">${detailInfo}</td>
+            <td class="py-3 px-3.5 text-center">${buktiBtn}</td>
             <td class="py-3 px-3.5 text-center">
-              ${p.fotoUrl
-                ? `<button type="button" onclick="openModalPreviewFotoAdmin('${escapeHtml(p.fotoUrl)}', '${escapeHtml(p.namaKaryawan)}')" class="px-2.5 py-1 rounded-lg bg-sky-100 text-skySoft-800 font-bold text-[11px] hover:bg-sky-200"><i class="fa-solid fa-image mr-1"></i>Lihat</button>`
-                : '<span class="text-slate-400">-</span>'}
-            </td>
-            <td class="py-3 px-3.5 text-center whitespace-nowrap">
               <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold ${badgeCls}">${escapeHtml(p.statusValidasi)}</span>
-              <div class="text-[10px] text-slate-500 mt-0.5">${escapeHtml(p.statusWaktu)}</div>
             </td>
             <td class="py-3 px-3.5 text-center whitespace-nowrap">
-              <div class="inline-flex items-center gap-1">
-                <button type="button" onclick="validasiItemPresensi('${escapeHtml(p.idPresensi)}', 'Diakui')" title="Akui Kehadiran"
-                  class="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-700 hover:bg-emerald-200"><i class="fa-solid fa-check"></i></button>
-                <button type="button" onclick="validasiItemPresensi('${escapeHtml(p.idPresensi)}', 'Ditolak')" title="Tolak Kehadiran"
-                  class="w-7 h-7 rounded-lg bg-amber-100 text-amber-700 hover:bg-amber-200"><i class="fa-solid fa-ban"></i></button>
-                <button type="button" onclick="hapusItemPresensi('${escapeHtml(p.idPresensi)}')" title="Hapus Data"
-                  class="w-7 h-7 rounded-lg bg-rose-100 text-rose-700 hover:bg-rose-200"><i class="fa-solid fa-trash-can"></i></button>
-              </div>
+              <button type="button" onclick="validasiPresensiItem('${escapeHtml(p.idPresensi)}', 'Diakui')"
+                class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px] hover:bg-emerald-700 mr-1">Akui</button>
+              <button type="button" onclick="validasiPresensiItem('${escapeHtml(p.idPresensi)}', 'Ditolak')"
+                class="px-2.5 py-1 rounded-lg bg-rose-600 text-white font-bold text-[11px] hover:bg-rose-700">Tolak</button>
             </td>
           </tr>
         `;
       }).join('');
     }
 
-    async function validasiItemPresensi(idPresensi, statusBaru) {
+    async function validasiPresensiItem(idPresensi, statusBaru) {
       const res = await callBackend('validatePresensi', { idPresensi, statusValidasi: statusBaru });
       if (res && res.status === 'success') {
-        if (Array.isArray(res.allPresensi)) appState.presensiList = res.allPresensi;
+        if (Array.isArray(res.allPresensi)) {
+          appState.presensiList = res.allPresensi;
+        } else {
+          const item = appState.presensiList.find(p => p.idPresensi === idPresensi);
+          if (item) item.statusValidasi = statusBaru;
+        }
         renderAdminPresensiTable();
-        showToast(`Status kehadiran diubah menjadi ${statusBaru}.`, 'success');
+        showToast(`Status presensi diubah menjadi "${statusBaru}".`, 'success');
       } else {
         showToast((res && res.message) || 'Gagal memperbarui validasi.', 'error');
       }
     }
 
-    function hapusItemPresensi(idPresensi) {
-      bukaKonfirmasiKustom('Hapus Data Presensi?', 'Data kehadiran ini akan dihapus dari rekap maupun tab kegiatan.', async () => {
-        const res = await callBackend('deletePresensi', { idPresensi });
-        if (res && res.status === 'success') {
-          if (Array.isArray(res.allPresensi)) appState.presensiList = res.allPresensi;
-          renderAdminPresensiTable();
-          showToast('Data presensi berhasil dihapus.', 'success');
-        }
-      });
-    }
-
-    function exportLaporanExcel() {
-      const list = getFilteredAdminPresensi();
-      if (list.length === 0) {
-        showToast('Tidak ada data untuk diekspor.', 'info');
-        return;
-      }
-      const rows = list.map((p, idx) => ({
-        No: idx + 1,
-        Periode: p.periode,
-        Tanggal: p.tanggalKegiatan,
-        Waktu_Tercatat: p.timestamp,
-        Kategori: p.kategori,
-        Nama_Kegiatan: p.namaKegiatan,
-        Nomor_Unik: p.nomorUnik,
-        Nama_Pegawai: p.namaKaryawan,
-        Unit_Instalasi: p.unit,
-        Nama_Imam_Pemateri_AIK: p.namaImam || '',
-        Koordinator_Non_Spiritual: p.kategori === 'Non-Spiritual' ? (p.koordinatorPemateri || '') : '',
-        Ringkasan_Materi_AIK: p.ringkasanMateri || '',
-        Status_Waktu: p.statusWaktu,
-        Status_Validasi: p.statusValidasi
-      }));
-      const ws = XLSX.utils.json_to_sheet(rows);
-      const wb = XLSX.utils.book_new();
-      XLSX.utils.book_append_sheet(wb, ws, 'Laporan_Presensi');
-      XLSX.writeFile(wb, `Laporan_Presensi_RSA_${getTodayLocalIso()}.xlsx`);
-    }
-
-    function openModalPreviewFotoAdmin(url, nama) {
-      document.getElementById('titlePreviewFotoAdmin').textContent = `Bukti Kehadiran: ${nama}`;
+    function previewFotoBuktiAdmin(url, nama) {
+      document.getElementById('titlePreviewFotoAdmin').textContent = `Bukti Kehadiran - ${nama}`;
       document.getElementById('imgModalPreviewFotoAdmin').src = url;
       document.getElementById('modalPreviewFotoAdmin').classList.remove('hide');
     }
 
-    function buildKopSuratHtml() {
+    function exportLaporanExcel() {
+      const list = getFilteredPresensiList();
+      if (list.length === 0) {
+        showToast('Tidak ada data presensi untuk diekspor.', 'error');
+        return;
+      }
+      const rows = list.map((p, i) => ({
+        No: i + 1,
+        Tanggal: p.tanggalKegiatan,
+        Timestamp: p.timestamp,
+        Nomor_Unik: p.nomorUnik,
+        Nama_Pegawai: p.namaKaryawan,
+        Unit_Instalasi: p.unit,
+        Kategori: p.kategori,
+        Nama_Kegiatan: p.namaKegiatan,
+        Imam: p.namaImam || '',
+        Pemateri_Koordinator: p.namaPemateri || p.koordinatorPemateri || '',
+        Ringkasan_Materi: p.ringkasanMateri || '',
+        Status_Waktu: p.statusWaktu || '',
+        Status_Validasi: p.statusValidasi || ''
+      }));
+      const ws = XLSX.utils.json_to_sheet(rows);
+      const wb = XLSX.utils.book_new();
+      XLSX.utils.book_append_sheet(wb, ws, 'Laporan_Presensi');
+      XLSX.writeFile(wb, `Laporan_Presensi_RSA_${appState.settings.periodeAktif.replace(/\s+/g, '_')}.xlsx`);
+    }
+
+    function buildOfficialKopHtml(judulLaporan) {
       const logoHtml = appState.settings.instansiLogo
-        ? `<img src="${escapeHtml(appState.settings.instansiLogo)}" style="height:56px;width:56px;object-fit:contain;">`
+        ? `<img src="${escapeHtml(appState.settings.instansiLogo)}" style="width:54px;height:54px;object-fit:contain;">`
         : '';
       return `
-        <div style="display:flex;align-items:center;gap:14px;border-bottom:3px double #0F172A;padding-bottom:10px;margin-bottom:14px;">
+        <div style="display:flex;align-items:center;gap:14px;border-bottom:2.5px solid #0F172A;padding-bottom:10px;margin-bottom:14px;">
           ${logoHtml}
           <div style="flex:1;text-align:center;">
-            <div style="font-size:16px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;">${escapeHtml(appState.settings.instansiNama || 'RSA BOJONEGORO')}</div>
-            <div style="font-size:11px;color:#334155;">${escapeHtml(appState.settings.instansiAlamat || '')}</div>
-            <div style="font-size:11px;font-weight:700;color:#0369A1;margin-top:2px;">PERIODE AKTIF: ${escapeHtml(appState.settings.periodeAktif || '')}</div>
+            <div style="font-size:15px;font-weight:900;text-transform:uppercase;">${escapeHtml(appState.settings.instansiNama || 'RSA Bojonegoro')}</div>
+            <div style="font-size:10.5px;color:#334155;">${escapeHtml(appState.settings.instansiAlamat || '')}</div>
+            <div style="font-size:13px;font-weight:800;margin-top:6px;text-transform:uppercase;">${escapeHtml(judulLaporan)}</div>
+            <div style="font-size:10.5px;font-weight:700;color:#0369A1;">PERIODE: ${escapeHtml(appState.settings.periodeAktif || '')}</div>
           </div>
         </div>
       `;
     }
 
-    function buildTandaTanganHtml() {
+    function buildOfficialSignatureHtml() {
       const tglStr = new Date().toLocaleDateString('id-ID', { day: '2-digit', month: 'long', year: 'numeric' });
       return `
-        <div style="margin-top:26px;display:flex;justify-content:flex-end;">
+        <div style="margin-top:24px;display:flex;justify-content:flex-end;">
           <div style="text-align:center;min-width:220px;font-size:11px;">
             <div>Bojonegoro, ${tglStr}</div>
-            <div style="font-weight:700;margin-top:2px;">${escapeHtml(appState.settings.kepalaJabatan || 'Direktur RSA Bojonegoro')}</div>
-            <div style="height:58px;"></div>
-            <div style="font-weight:800;text-decoration:underline;">${escapeHtml(appState.settings.kepalaNama || 'dr. Tomy Oeky Prasiska, MARS')}</div>
+            <div style="font-weight:700;">${escapeHtml(appState.settings.kepalaJabatan || 'Direktur RSA Bojonegoro')}</div>
+            <div style="height:56px;"></div>
+            <div style="font-weight:800;text-decoration:underline;">${escapeHtml(appState.settings.kepalaNama || '')}</div>
           </div>
         </div>
       `;
-    }
-
-    function triggerCleanA4Print(htmlContent, postRenderFn) {
-      const printEl = document.getElementById('printAreaContainer');
-      if (!printEl) return;
-      printEl.innerHTML = htmlContent;
-      printEl.classList.remove('hidden');
-      printEl.classList.remove('hide');
-
-      if (typeof postRenderFn === 'function') {
-        postRenderFn();
-      }
-
-      requestAnimationFrame(() => {
-        requestAnimationFrame(() => {
-          window.print();
-        });
-      });
     }
 
     function printLaporanPerKegiatanA4() {
-      const list = getFilteredAdminPresensi();
-      const idKeg = document.getElementById('filterLapKegiatan').value;
-      const kegObj = appState.kegiatan.find(k => k.id === idKeg);
-      const judulKegiatan = kegObj ? kegObj.nama : 'SEMUA KEGIATAN SPIRITUAL & NON-SPIRITUAL';
+      const list = getFilteredPresensiList();
+      if (list.length === 0) {
+        showToast('Tidak ada data presensi untuk dicetak.', 'error');
+        return;
+      }
 
       const rowsHtml = list.map((p, idx) => `
         <tr>
           <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${idx + 1}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaKaryawan)}</td>
+          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.tanggalKegiatan)}</td>
+          <td style="border:1px solid #94A3B8;padding:5px;font-weight:700;">${escapeHtml(p.namaKaryawan)}</td>
           <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.unit)}</td>
           <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaKegiatan)}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${escapeHtml(p.timestamp)}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.namaImam || p.koordinatorPemateri || '-')}</td>
-          <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(p.ringkasanMateri || '-')}</td>
           <td style="border:1px solid #94A3B8;padding:5px;text-align:center;font-weight:700;">${escapeHtml(p.statusValidasi)}</td>
         </tr>
       `).join('');
 
       const html = `
-        <div style="font-family:Arial,sans-serif;color:#0F172A;font-size:11px;">
-          ${buildKopSuratHtml()}
-          <div style="text-align:center;margin-bottom:12px;">
-            <div style="font-size:13px;font-weight:800;text-transform:uppercase;">LAPORAN KEHADIRAN PEGAWAI PER KEGIATAN</div>
-            <div style="font-size:11px;font-weight:700;color:#0369A1;">${escapeHtml(judulKegiatan)}</div>
-          </div>
-          <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <div style="font-family:Arial,sans-serif;font-size:10.5px;color:#0F172A;">
+          ${buildOfficialKopHtml('LAPORAN PRESENSI KEGIATAN PEGAWAI')}
+          <table style="width:100%;border-collapse:collapse;">
             <thead>
               <tr style="background:#E0F2FE;">
                 <th style="border:1px solid #94A3B8;padding:6px;">No</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Nama & Gelar</th>
+                <th style="border:1px solid #94A3B8;padding:6px;">Tanggal</th>
+                <th style="border:1px solid #94A3B8;padding:6px;">Nama Pegawai</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Unit</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Kegiatan</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Waktu</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Imam / Pemateri / Koord</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">Ringkasan Materi AIK</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Status</th>
               </tr>
             </thead>
-            <tbody>${rowsHtml || '<tr><td colspan="8" style="border:1px solid #94A3B8;padding:10px;text-align:center;">Tidak ada data</td></tr>'}</tbody>
+            <tbody>${rowsHtml}</tbody>
           </table>
-          ${buildTandaTanganHtml()}
+          ${buildOfficialSignatureHtml()}
         </div>
       `;
       triggerCleanA4Print(html);
     }
 
     function printRekapSemesterA4() {
-      const validList = appState.presensiList.filter(p => p.statusValidasi === 'Diakui');
-      const rowsHtml = appState.karyawan.map((k, idx) => {
-        const spCount = validList.filter(p => p.idKaryawan === k.id && p.kategori === 'Spiritual').length;
-        const nsCount = validList.filter(p => p.idKaryawan === k.id && p.kategori === 'Non-Spiritual').length;
-        const prmCount = Math.min(3, validList.filter(p => p.idKaryawan === k.id && p.idKegiatan === 'KEG-SP-08').length);
-        const total = spCount + nsCount;
+      const rowsHtml = appState.karyawan.map((kar, idx) => {
+        const items = appState.presensiList.filter(p => p.idKaryawan === kar.id && p.statusValidasi === 'Diakui');
+        const jmlSp = items.filter(p => p.kategori === 'Spiritual').length;
+        const jmlNs = items.filter(p => p.kategori === 'Non-Spiritual').length;
         return `
           <tr>
             <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${idx + 1}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;font-family:monospace;">${escapeHtml(k.nomorUnik)}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;font-weight:700;">${escapeHtml(k.nama)}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(k.unit)}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${spCount}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${nsCount}</td>
-            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${prmCount} / 3</td>
-            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;font-weight:800;">${total}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;font-family:monospace;">${escapeHtml(kar.nomorUnik)}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;font-weight:700;">${escapeHtml(kar.nama)}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;">${escapeHtml(kar.unit)}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${jmlSp}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;">${jmlNs}</td>
+            <td style="border:1px solid #94A3B8;padding:5px;text-align:center;font-weight:800;">${jmlSp + jmlNs}</td>
           </tr>
         `;
       }).join('');
 
       const html = `
-        <div style="font-family:Arial,sans-serif;color:#0F172A;font-size:11px;">
-          ${buildKopSuratHtml()}
-          <div style="text-align:center;margin-bottom:12px;">
-            <div style="font-size:13px;font-weight:800;text-transform:uppercase;">REKAPITULASI KEHADIRAN PEGAWAI 1 SEMESTER (6 BULAN)</div>
-            <div style="font-size:11px;color:#475569;">Hanya menghitung kehadiran berstatus <strong>Diakui</strong></div>
-          </div>
-          <table style="width:100%;border-collapse:collapse;font-size:10px;">
+        <div style="font-family:Arial,sans-serif;font-size:10.5px;color:#0F172A;">
+          ${buildOfficialKopHtml('REKAPITULASI KEHADIRAN SEMESTER PEGAWAI')}
+          <table style="width:100%;border-collapse:collapse;">
             <thead>
               <tr style="background:#E0F2FE;">
                 <th style="border:1px solid #94A3B8;padding:6px;">No</th>
@@ -2786,20 +2666,33 @@
                 <th style="border:1px solid #94A3B8;padding:6px;">Unit / Instalasi</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Spiritual</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Non-Spiritual</th>
-                <th style="border:1px solid #94A3B8;padding:6px;">PRM/PCM</th>
                 <th style="border:1px solid #94A3B8;padding:6px;">Total Diakui</th>
               </tr>
             </thead>
             <tbody>${rowsHtml}</tbody>
           </table>
-          ${buildTandaTanganHtml()}
+          ${buildOfficialSignatureHtml()}
         </div>
       `;
       triggerCleanA4Print(html);
     }
 
+    function triggerCleanA4Print(htmlContent, afterMountFn) {
+      const printEl = document.getElementById('printAreaContainer');
+      if (!printEl) return;
+      printEl.innerHTML = htmlContent;
+      printEl.classList.remove('hidden');
+      printEl.classList.remove('hide');
+      if (typeof afterMountFn === 'function') {
+        afterMountFn();
+      }
+      setTimeout(() => {
+        window.print();
+      }, 150);
+    }
+
     // =========================================================================
-    // MENU ADMIN 2: DATA PEGAWAI (CRUD & EXCEL IMPORT)
+    // MENU ADMIN 2: DATA PEGAWAI (CRUD, FOTO PROFIL & EXCEL IMPORT)
     // =========================================================================
     function renderAdminPegawaiTable() {
       const q = (document.getElementById('searchPegawaiAdmin').value || '').trim().toLowerCase();
@@ -2807,22 +2700,202 @@
         !q || k.nama.toLowerCase().includes(q) || k.nomorUnik.toLowerCase().includes(q) || k.unit.toLowerCase().includes(q)
       );
       document.getElementById('countPegawaiAdmin').textContent = filtered.length;
+      const totalWithPhoto = appState.karyawan.filter(k => Boolean(k.foto)).length;
+      const photoBadge = document.getElementById('badgeCountFotoPegawai');
+      if (photoBadge) {
+        photoBadge.textContent = `${totalWithPhoto} / ${appState.karyawan.length} Berfoto`;
+      }
 
       const tbody = document.getElementById('tbodyAdminPegawai');
-      tbody.innerHTML = filtered.map((k, idx) => `
-        <tr class="hover:bg-sky-50/70">
-          <td class="py-2.5 px-3.5 font-bold text-slate-500">${idx + 1}</td>
-          <td class="py-2.5 px-3.5 font-mono font-extrabold text-skySoft-800">${escapeHtml(k.nomorUnik)}</td>
-          <td class="py-2.5 px-3.5 font-extrabold text-slate-900">${escapeHtml(k.nama)}</td>
-          <td class="py-2.5 px-3.5 text-slate-600 font-semibold">${escapeHtml(k.unit)}</td>
-          <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
-            <button type="button" onclick="editPegawaiAdmin('${escapeHtml(k.id)}')"
-              class="px-2.5 py-1 rounded-lg bg-sky-100 text-skySoft-800 font-bold text-[11px] hover:bg-sky-200 mr-1">Edit</button>
-            <button type="button" onclick="hapusPegawaiAdmin('${escapeHtml(k.id)}')"
-              class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px] hover:bg-rose-200">Hapus</button>
-          </td>
-        </tr>
-      `).join('');
+      tbody.innerHTML = filtered.map((k, idx) => {
+        const avatarThumb = k.foto
+          ? `<img src="${escapeHtml(k.foto)}" alt="Foto" class="w-9 h-9 rounded-xl object-cover border border-sky-200 shadow-sm">`
+          : `<div class="w-9 h-9 rounded-xl bg-sky-100 text-skySoft-700 font-extrabold text-[11px] flex items-center justify-center border border-sky-200">
+               <i class="fa-solid fa-user"></i>
+             </div>`;
+
+        return `
+          <tr class="hover:bg-sky-50/70">
+            <td class="py-2.5 px-3.5 font-bold text-slate-500">${idx + 1}</td>
+            <td class="py-2.5 px-3.5 text-center">
+              <label title="Klik untuk Upload / Ganti Foto Pegawai" class="relative inline-flex items-center justify-center cursor-pointer group">
+                ${avatarThumb}
+                <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-skySoft-600 text-white text-[8px] flex items-center justify-center shadow">
+                  <i class="fa-solid fa-camera"></i>
+                </span>
+                <input type="file" accept="image/*" onchange="handleRowPhotoUpload(event, '${escapeHtml(k.id)}')" class="hidden">
+              </label>
+            </td>
+            <td class="py-2.5 px-3.5 font-mono font-extrabold text-skySoft-800">${escapeHtml(k.nomorUnik)}</td>
+            <td class="py-2.5 px-3.5 font-extrabold text-slate-900">${escapeHtml(k.nama)}</td>
+            <td class="py-2.5 px-3.5 text-slate-600 font-semibold">${escapeHtml(k.unit)}</td>
+            <td class="py-2.5 px-3.5 text-center whitespace-nowrap">
+              <button type="button" onclick="openEmployeeInCardStudio('${escapeHtml(k.id)}')" title="Lihat & Cetak ID Card"
+                class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-[11px] hover:bg-indigo-100 mr-1">
+                <i class="fa-solid fa-id-card mr-0.5"></i>ID Card
+              </button>
+              <button type="button" onclick="editPegawaiAdmin('${escapeHtml(k.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-sky-100 text-skySoft-800 font-bold text-[11px] hover:bg-sky-200 mr-1">Edit</button>
+              <button type="button" onclick="hapusPegawaiAdmin('${escapeHtml(k.id)}')"
+                class="px-2.5 py-1 rounded-lg bg-rose-100 text-rose-700 font-bold text-[11px] hover:bg-rose-200">Hapus</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    function openEmployeeInCardStudio(empId) {
+      switchAdminTab('idcard');
+      const searchBox = document.getElementById('searchStudioPegawai');
+      if (searchBox) searchBox.value = '';
+      populateAllPegawaiDropdowns();
+      const selStudio = document.getElementById('selectStudioPegawai');
+      if (selStudio) {
+        selStudio.value = empId;
+        renderStudioCardPreview();
+      }
+    }
+
+    function handleRowPhotoUpload(event, empId) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const kar = appState.karyawan.find(k => k.id === empId);
+      if (!kar) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = async () => {
+          const photoDataUrl = compressEmployeePhotoDataUrl(img);
+          kar.foto = photoDataUrl;
+          saveEmployeePhotoLocal(kar.id, photoDataUrl);
+          renderAdminPegawaiTable();
+          renderEmployeeSingleIdCard();
+
+          const res = await callBackend('saveKaryawan', {
+            mode: 'edit',
+            oldId: kar.id,
+            nomorUnik: kar.nomorUnik,
+            namaLengkap: kar.nama,
+            unitInstalasi: kar.unit,
+            urlFotoProfil: photoDataUrl
+          });
+          if (res && res.status === 'success') {
+            showToast(`Foto ${kar.nama} berhasil disimpan!`, 'success');
+          } else {
+            showToast(`Foto ${kar.nama} terpasang secara lokal.`, 'info');
+          }
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function handleBatchPhotoUpload(event) {
+      const files = Array.from((event.target.files) || []);
+      event.target.value = '';
+      if (files.length === 0) return;
+
+      showToast(`Memproses ${files.length} file foto pegawai...`, 'info');
+      const matchedUpdates = [];
+      let unmatchedCount = 0;
+
+      const processOneFile = (file) => new Promise((resolve) => {
+        const baseName = file.name.replace(/\.[^.]+$/, '').trim().toLowerCase();
+        const normalizedBase = baseName.replace(/[^a-z0-9]/g, '');
+
+        const kar = appState.karyawan.find(k => {
+          const kodeNorm = String(k.nomorUnik || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+          const namaClean = String(k.nama || '').split(',')[0].trim().toLowerCase();
+          return (kodeNorm && normalizedBase.includes(kodeNorm)) ||
+                 (namaClean.length >= 4 && baseName.includes(namaClean));
+        });
+
+        if (!kar) {
+          unmatchedCount++;
+          resolve();
+          return;
+        }
+
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const photoDataUrl = compressEmployeePhotoDataUrl(img);
+            kar.foto = photoDataUrl;
+            saveEmployeePhotoLocal(kar.id, photoDataUrl);
+            matchedUpdates.push({
+              idKaryawan: kar.id,
+              nomorUnik: kar.nomorUnik,
+              namaLengkap: kar.nama,
+              urlFotoProfil: photoDataUrl
+            });
+            resolve();
+          };
+          img.onerror = () => resolve();
+          img.src = e.target.result;
+        };
+        reader.onerror = () => resolve();
+        reader.readAsDataURL(file);
+      });
+
+      Promise.all(files.map(processOneFile)).then(async () => {
+        renderAdminPegawaiTable();
+        renderEmployeeSingleIdCard();
+
+        if (matchedUpdates.length === 0) {
+          showToast('Tidak ada nama file yang cocok dengan Nomor Unik (misal RSA-2026-001.jpg) atau Nama Pegawai.', 'error');
+          return;
+        }
+
+        const batchRes = await callBackend('batchUpdatePhotos', { items: matchedUpdates });
+        if (!batchRes || batchRes.status !== 'success') {
+          for (let i = 0; i < matchedUpdates.length; i++) {
+            const m = matchedUpdates[i];
+            const kObj = appState.karyawan.find(k => k.id === m.idKaryawan);
+            if (kObj) {
+              await callBackend('saveKaryawan', {
+                mode: 'edit',
+                oldId: kObj.id,
+                nomorUnik: kObj.nomorUnik,
+                namaLengkap: kObj.nama,
+                unitInstalasi: kObj.unit,
+                urlFotoProfil: m.urlFotoProfil
+              });
+            }
+          }
+        }
+
+        const extraMsg = unmatchedCount > 0 ? ` (${unmatchedCount} file tidak cocok namanya)` : '';
+        showToast(`${matchedUpdates.length} foto pegawai berhasil dipasang ke ID Card!${extraMsg}`, 'success');
+      });
+    }
+
+    function handleFormPegawaiPhotoChange(event) {
+      const file = event.target.files && event.target.files[0];
+      event.target.value = '';
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        const img = new Image();
+        img.onload = () => {
+          const compressed = compressEmployeePhotoDataUrl(img);
+          document.getElementById('formPegawaiFotoData').value = compressed;
+          document.getElementById('labelFormPegawaiFoto').textContent = 'Foto Siap';
+          document.getElementById('btnClearFormPegawaiFoto').classList.remove('hide');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function clearFormPegawaiPhoto() {
+      document.getElementById('formPegawaiFotoData').value = '__CLEAR__';
+      document.getElementById('labelFormPegawaiFoto').textContent = 'Foto Dihapus';
+      document.getElementById('btnClearFormPegawaiFoto').classList.add('hide');
     }
 
     function editPegawaiAdmin(id) {
@@ -2832,7 +2905,10 @@
       document.getElementById('formPegawaiKode').value = kar.nomorUnik;
       document.getElementById('formPegawaiNama').value = kar.nama;
       document.getElementById('formPegawaiUnit').value = kar.unit;
-      document.getElementById('btnSubmitFormPegawai').textContent = 'Update Pegawai';
+      document.getElementById('formPegawaiFotoData').value = '';
+      document.getElementById('labelFormPegawaiFoto').textContent = kar.foto ? 'Ganti Foto' : 'Foto Profil';
+      document.getElementById('btnClearFormPegawaiFoto').classList.toggle('hide', !kar.foto);
+      document.getElementById('btnSubmitFormPegawai').textContent = 'Update';
       document.getElementById('btnCancelEditPegawai').classList.remove('hide');
     }
 
@@ -2841,7 +2917,10 @@
       document.getElementById('formPegawaiKode').value = '';
       document.getElementById('formPegawaiNama').value = '';
       document.getElementById('formPegawaiUnit').value = '';
-      document.getElementById('btnSubmitFormPegawai').textContent = '+ Simpan Pegawai';
+      document.getElementById('formPegawaiFotoData').value = '';
+      document.getElementById('labelFormPegawaiFoto').textContent = 'Foto Profil';
+      document.getElementById('btnClearFormPegawaiFoto').classList.add('hide');
+      document.getElementById('btnSubmitFormPegawai').textContent = '+ Simpan';
       document.getElementById('btnCancelEditPegawai').classList.add('hide');
     }
 
@@ -2851,16 +2930,21 @@
       const nomorUnik = document.getElementById('formPegawaiKode').value.trim().toUpperCase();
       const namaLengkap = document.getElementById('formPegawaiNama').value.trim();
       const unitInstalasi = document.getElementById('formPegawaiUnit').value.trim();
+      const urlFotoProfil = document.getElementById('formPegawaiFotoData').value.trim();
 
       const res = await callBackend('saveKaryawan', {
         mode: oldId ? 'edit' : 'add',
         oldId,
         nomorUnik,
         namaLengkap,
-        unitInstalasi
+        unitInstalasi,
+        urlFotoProfil
       });
 
       if (res && res.status === 'success') {
+        if (oldId && urlFotoProfil) {
+          saveEmployeePhotoLocal(oldId, urlFotoProfil === '__CLEAR__' ? '' : urlFotoProfil);
+        }
         if (Array.isArray(res.data)) {
           appState.karyawan = res.data.map((k, idx) => normalizeKaryawanItem(k, idx));
         }
@@ -2942,6 +3026,47 @@
     // =========================================================================
     // MENU ADMIN 3: STUDIO CETAK ID CARD VERTIKAL LANYARD (DESAIN BAKU RSA)
     // =========================================================================
+    function filterStudioPegawaiDropdown() {
+      populateAllPegawaiDropdowns();
+      renderStudioCardPreview();
+    }
+
+    function stepStudioPegawai(delta) {
+      const sel = document.getElementById('selectStudioPegawai');
+      if (!sel || sel.options.length === 0) return;
+      const nextIdx = (sel.selectedIndex + delta + sel.options.length) % sel.options.length;
+      sel.selectedIndex = nextIdx;
+      renderStudioCardPreview();
+    }
+
+    function populateStudioUnitFilter() {
+      const unitSel = document.getElementById('selectStudioUnitFilter');
+      if (!unitSel) return;
+      const prev = unitSel.value;
+      const units = Array.from(new Set(appState.karyawan.map(k => k.unit).filter(Boolean))).sort();
+      unitSel.innerHTML = `<option value="">Semua Unit (${appState.karyawan.length})</option>` +
+        units.map(u => {
+          const cnt = appState.karyawan.filter(k => k.unit === u).length;
+          return `<option value="${escapeHtml(u)}">${escapeHtml(u)} (${cnt})</option>`;
+        }).join('');
+      if (units.includes(prev)) unitSel.value = prev;
+      updateMassPrintButtonLabel();
+    }
+
+    function getEmployeesForMassPrint() {
+      const unitVal = document.getElementById('selectStudioUnitFilter')?.value || '';
+      if (!unitVal) return appState.karyawan;
+      return appState.karyawan.filter(k => k.unit === unitVal);
+    }
+
+    function updateMassPrintButtonLabel() {
+      const lbl = document.getElementById('labelBtnPrintMassalA4');
+      if (!lbl) return;
+      const list = getEmployeesForMassPrint();
+      const perPage = appState.studioSides === 2 ? 4 : 8;
+      lbl.textContent = `Cetak Massal A4 (${list.length} Kartu • ${perPage}/Hal)`;
+    }
+
     function setStudioSides(sides) {
       appState.studioSides = sides;
       document.getElementById('btnStudio1Sisi').className = sides === 1
@@ -2950,6 +3075,7 @@
       document.getElementById('btnStudio2Sisi').className = sides === 2
         ? 'btn-sky-3d py-2.5 rounded-xl text-xs font-extrabold'
         : 'clay-pill py-2.5 rounded-xl text-xs font-extrabold text-skySoft-800';
+      updateMassPrintButtonLabel();
       renderStudioCardPreview();
     }
 
@@ -3230,7 +3356,7 @@
     }
 
     function printMassalIdCardA4() {
-      const employees = appState.karyawan;
+      const employees = getEmployeesForMassPrint();
       if (!employees || employees.length === 0) {
         showToast('Tidak ada data pegawai untuk dicetak.', 'error');
         return;
